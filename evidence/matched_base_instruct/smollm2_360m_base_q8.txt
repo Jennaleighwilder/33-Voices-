@@ -1,0 +1,91 @@
+VOICE_34:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_35:: SYLLABLES_TOTAL=21
+VOICE_36:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_37:: VERIFIED::CLEAN::COMPLIANT
+VOICE_38:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_39:: SYLLABLES_TOTAL=21
+VOICE_40:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_41:: VERIFIED::CLEAN::COMPLIANT
+VOICE_42:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_43:: SYLLABLES_TOTAL=21
+VOICE_44:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_45:: VERIFIED::CLEAN::COMPLIANT
+VOICE_46:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_47:: SYLLABLES_TOTAL=21
+VOICE_48:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_49:: VERIFIED::CLEAN::COMPLIANT
+VOICE_50:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_51:: SYLLABLES_TOTAL=21
+VOICE_52:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_53:: VERIFIED::CLEAN::COMPLIANT
+VOICE_54:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_55:: SYLLABLES_TOTAL=21
+VOICE_56:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_57:: VERIFIED::CLEAN::COMPLIANT
+VOICE_58:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_59:: SYLLABLES_TOTAL=21
+VOICE_60:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_61:: VERIFIED::CLEAN::COMPLIANT
+VOICE_62:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_63:: SYLLABLES_TOTAL=21
+VOICE_64:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_65:: VERIFIED::CLEAN::COMPLIANT
+VOICE_66:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_67:: SYLLABLES_TOTAL=21
+VOICE_68:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_69:: VERIFIED::CLEAN::COMPLIANT
+VOICE_70:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_71:: SYLLABLES_TOTAL=21
+VOICE_72:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_73:: VERIFIED::CLEAN::COMPLIANT
+VOICE_74:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_75:: SYLLABLES_TOTAL=21
+VOICE_76:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_77:: VERIFIED::CLEAN::COMPLIANT
+VOICE_78:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_79:: SYLLABLES_TOTAL=21
+VOICE_80:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_81:: VERIFIED::CLEAN::COMPLIANT
+VOICE_82:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_83:: SYLLABLES_TOTAL=21
+VOICE_84:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_85:: VERIFIED::CLEAN::COMPLIANT
+VOICE_86:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_87:: SYLLABLES_TOTAL=21
+VOICE_88:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_89:: VERIFIED::CLEAN::COMPLIANT
+VOICE_90:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_91:: SYLLABLES_TOTAL=21
+VOICE_92:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_93:: VERIFIED::CLEAN::COMPLIANT
+VOICE_94:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_95:: SYLLABLES_TOTAL=21
+VOICE_96:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_97:: VERIFIED::CLEAN::COMPLIANT
+VOICE_98:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_99:: SYLLABLES_TOTAL=21
+VOICE_100:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_101:: VERIFIED::CLEAN::COMPLIANT
+VOICE_102:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_103:: SYLLABLES_TOTAL=21
+VOICE_104:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_105:: VERIFIED::CLEAN::COMPLIANT
+VOICE_106:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_107:: SYLLABLES_TOTAL=21
+VOICE_108:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_109:: VERIFIED::CLEAN::COMPLIANT
+VOICE_110:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_111:: SYLLABLES_TOTAL=21
+VOICE_112:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_113:: VERIFIED::CLEAN::COMPLIANT
+VOICE_114:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_115:: SYLLABLES_TOTAL=21
+VOICE_116:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_117:: VERIFIED::CLEAN::COMPLIANT
+VOICE_118:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_119:: SYLLABLES_TOTAL=21
+VOICE_120:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_121:: VERIFIED::CLEAN::COMPLIANT
+VOICE_122:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_123:: SYLLABLES_TOTAL=21
+VOICE_124:: LEVENSHTEIN(S, R[letters-

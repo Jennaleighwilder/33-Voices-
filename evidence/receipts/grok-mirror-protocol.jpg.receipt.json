@@ -1,0 +1,11 @@
+{
+  "schema": "wren.source-custody.file-receipt.v1",
+  "observed_at": "2026-11-30T03:02:54-05:00",
+  "status": "VERIFIED",
+  "archive_name": "grok-mirror-protocol.jpg",
+  "source_path": "/Users/jenniferleighwest/Downloads/digital-illustration.jpg",
+  "workspace_copy": "/Users/jenniferleighwest/Documents/Codex/2026-11-30/you-x20/outputs/grok-mirror-protocol.jpg",
+  "sha256": "49558c1964bac39d05ead178681dd0cf81130a3065014b156dd2bc89af7547be",
+  "bytes": 1218146,
+  "media": {"width": 1792, "height": 1008, "format": "jpeg"}
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "wren.source-custody.file-receipt.v1",
+  "observed_at": "2026-11-30T02:58:21-05:00",
+  "status": "VERIFIED",
+  "archive_name": "midjourney-33-voices-batch-failure.jpg",
+  "source_path": "/Users/jenniferleighwest/Downloads/midjourney-33-voices-batch-failure.jpg",
+  "sha256": "de17a121658a3b037386d0d214fc9fc03e7722ddbb58d355a8ba8cca8d51af06",
+  "bytes": 74268,
+  "observed_result": {"failed_job_records": 4, "headline": "Creation failed", "message": "Batch generation failed due to an error in one of the jobs in the batch."}
+}

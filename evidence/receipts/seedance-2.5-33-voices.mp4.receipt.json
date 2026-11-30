@@ -1,0 +1,11 @@
+{
+  "schema": "wren.source-custody.file-receipt.v1",
+  "observed_at": "2026-11-30T03:02:54-05:00",
+  "status": "VERIFIED",
+  "archive_name": "seedance-2.5-33-voices.mp4",
+  "source_path": "/Users/jenniferleighwest/Documents/Codex/2026-11-30/you-x20/outputs/runway-33-voices.mp4",
+  "source_identification": "User identified this MP4 as the Seedance 2.5 exhibit; the local source filename used a prior runway label.",
+  "sha256": "9894746b212da760f372297500b4bde6500acd2bf2cb05469944306b7a924474",
+  "bytes": 7198320,
+  "media": {"duration_seconds": 10.041667, "width": 1920, "height": 1080, "fps": 24, "video_codec": "h264", "audio_stream": false}
+}

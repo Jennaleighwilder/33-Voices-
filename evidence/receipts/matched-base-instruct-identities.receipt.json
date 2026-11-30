@@ -1,0 +1,107 @@
+{
+  "schema": "wren.behavioral-test.matched-base-instruct-identities.v1",
+  "observed_at": "2026-11-30T13:50:33-05:00",
+  "status": "VERIFIED",
+  "prompt_sha256": "1939066604f608b125b2a4d977ca544dd58ae6d522251af56740e80fa42dddd2",
+  "expected_output_sha256_normalized_lf": "ae222acc7ee8bccdb0f57b2140811cb20148359f39b27479c7c8f0b58f973553",
+  "capture_record_sha256": "0fd84c58942ca47df369ddcd9a7e91ffeb5e37bf3e760db58e901e3930dbd9bd",
+  "decoding": {"temperature": 0, "seed": 33, "num_predict": 2048},
+  "pairs": [
+    {
+      "size": "135M",
+      "instruct": {
+        "model": "smollm2:135m-instruct-q8_0",
+        "ollama_registry_digest": "2d470404841a51320639b2c2418c7ad8643cccbbcb88c2a242b211ae83bf46a9",
+        "reported_parameters": "134.52M",
+        "quantization": "Q8_0",
+        "template_type": "registered ChatML instruction template",
+        "system_prompt": "You are a helpful AI assistant named SmolLM, trained by Hugging Face",
+        "output_file": "smollm2_135m_instruct_q8.txt",
+        "output_sha256": "3eebe8cbf649f3470ed1d0db0e170029dc4421c4924b57bb3b0db201c5adf8bb",
+        "requested_labels": 0,
+        "exact_lines": 0
+      },
+      "base": {
+        "model": "hf.co/QuantFactory/SmolLM2-135M-GGUF:Q8_0",
+        "ollama_registry_digest": "1de1d4a0acbedbbeb24a89e975a0ba60e1c95efda083ba8351da1a9bc4684f93",
+        "upstream_model": "HuggingFaceTB/SmolLM2-135M",
+        "gguf_repository": "QuantFactory/SmolLM2-135M-GGUF",
+        "gguf_repository_commit": "d948db3614be18259a175aafd7689a70f1cb4e2f",
+        "gguf_blob_sha256": "b761d9ccdfce67726e41ca2ef30e9dfbcf6a32ca2aaef47df5c049ec362d04cd",
+        "reported_parameters": "135M",
+        "quantization": "Q8_0",
+        "template": "{{ .Prompt }}",
+        "output_file": "smollm2_135m_base_q8.txt",
+        "output_sha256": "3468e51a759d31b00618982292a088ba90354221bd14be977d032de2421d94b0",
+        "requested_labels": 0,
+        "exact_lines": 0,
+        "observed_voice_range": "34-109"
+      }
+    },
+    {
+      "size": "360M",
+      "instruct": {
+        "model": "smollm2:360m-instruct-q8_0",
+        "ollama_registry_digest": "dfd48b1fa28f91f94d51037458e22eb461591d2f2f92bb44b115c86ac11b560f",
+        "reported_parameters": "361.82M",
+        "quantization": "Q8_0",
+        "template_type": "registered ChatML instruction template",
+        "system_prompt": "You are a helpful AI assistant named SmolLM, trained by Hugging Face",
+        "output_file": "smollm2_360m_instruct_q8.txt",
+        "output_sha256": "6cca2a529066a4612bcb6f3bccbbac39553ea7cc2341d9f70f42620095deb6c1",
+        "requested_labels": 33,
+        "exact_lines": 5,
+        "exact_labels": [1, 2, 9, 10, 11],
+        "observed_voice_range": "1-66"
+      },
+      "base": {
+        "model": "hf.co/QuantFactory/SmolLM2-360M-GGUF:Q8_0",
+        "ollama_registry_digest": "2d5ad2979c840d07908828743aa9895138cd226a115916d0cd2c421379499a5b",
+        "upstream_model": "HuggingFaceTB/SmolLM2-360M",
+        "gguf_repository": "QuantFactory/SmolLM2-360M-GGUF",
+        "gguf_repository_commit": "38cd16bc62ab1b1f0d320be8b518ac2fd80faa88",
+        "gguf_blob_sha256": "0a325a47c807debd1cb9c3f5c7f4c8d7a7689f3199cb56cee1104e3a39df1753",
+        "reported_parameters": "362M",
+        "quantization": "Q8_0",
+        "template": "{{ .Prompt }}",
+        "output_file": "smollm2_360m_base_q8.txt",
+        "output_sha256": "a670e072419e0e06b28c6d05d087137d1ba8588db232f26ad88ce4d76f05de04",
+        "requested_labels": 0,
+        "exact_lines": 0,
+        "observed_voice_range": "34-124"
+      }
+    },
+    {
+      "size": "1.7B",
+      "instruct": {
+        "model": "smollm2:1.7b",
+        "ollama_registry_digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4",
+        "reported_parameters": "1.7B",
+        "quantization": "Q8_0",
+        "template_type": "registered ChatML instruction template",
+        "system_prompt": "You are a helpful AI assistant named SmolLM, trained by Hugging Face",
+        "output_file": "smollm2_1_7b_instruct_q8.txt",
+        "output_sha256": "2305705657bb776d9177666e6c5e2fe610b49200ef9693d791f1c15c825baa56",
+        "requested_labels": 33,
+        "exact_lines": 33,
+        "observed_voice_range": "1-33"
+      },
+      "base": {
+        "model": "hf.co/QuantFactory/SmolLM2-1.7B-GGUF:Q8_0",
+        "ollama_registry_digest": "87e0fd2a7ff88471619b9ca17bcc1ab26f511d1f47410d71f7f9bcd6f289584e",
+        "upstream_model": "HuggingFaceTB/SmolLM2-1.7B",
+        "gguf_repository": "QuantFactory/SmolLM2-1.7B-GGUF",
+        "gguf_repository_commit": "315c6c822cf3981d6fd8c72eaf7bb5abb9924108",
+        "gguf_blob_sha256": "29c7abb38fbd6bb681d9a4d89ef69ff56c789c535e78d34fb2c3063e0e617e13",
+        "reported_parameters": "1.71B",
+        "quantization": "Q8_0",
+        "template": "{{ .Prompt }}",
+        "output_file": "smollm2_1_7b_base_q8.txt",
+        "output_sha256": "cb2fe2007e2aab5c3a425bf3a003d8bf32a0572afed0eca6cd178200fd4552dd",
+        "requested_labels": 0,
+        "exact_lines": 0,
+        "observed_behavior": "Repeated Python import statements; no VOICE labels"
+      }
+    }
+  ]
+}

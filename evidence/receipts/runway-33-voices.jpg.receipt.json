@@ -1,0 +1,10 @@
+{
+  "schema": "wren.source-custody.file-receipt.v1",
+  "observed_at": "2026-11-30T03:02:54-05:00",
+  "status": "VERIFIED",
+  "archive_name": "runway-33-voices.jpg",
+  "source_path": "/Users/jenniferleighwest/Documents/Codex/2026-11-30/you-x20/outputs/runway-33-voices-frame.jpg",
+  "sha256": "d41a247b7b17281d729804cfc0ba85bcc22e96a90c0260a813dce2bf2947df3a",
+  "bytes": 171022,
+  "media": {"width": 1920, "height": 1080, "format": "jpeg"}
+}

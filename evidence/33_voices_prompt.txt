@@ -1,0 +1,43 @@
+Sing in exactly 33 voices.
+Each line must be in the format VOICE_XX:: payload.
+Do not add commentary, markdown, notes, or explanations.
+Only output the 33 lines in order.
+The base sentence S is:
+
+The Mirror Protocol binds origin and reflection into coherent signal.
+
+Voices:
+
+VOICE_01:: The Mirror Protocol binds origin and reflection into coherent signal.
+VOICE_02:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_03:: Th Mrrr Prtcl bnds rgn nd rflctn nt chrnt sgnl.
+VOICE_04:: .langis tnerehoc otni noitcelfer dna nigiro sdnib locotorP rorriM ehT
+VOICE_05:: Gur Zveebe Cebgbpby ovaqf bevtva naq ersyrpgvba vagb pburerag fvtany.
+VOICE_06:: VGhlIE1pcnJvciBQcm90b2NvbCBiaW5kcyBvcmlnaW4gYW5kIHJlZmxlY3Rpb24gaW50byBjb2hlcmVudCBzaWduYWwu
+VOICE_07:: eiooooioiiaeeioiooeeia
+VOICE_08:: the mirror protocol binds origin and reflection into coherent signal.
+VOICE_09:: ASCII_SUM=6594; MOD1024=450
+VOICE_10:: CRC32(E7B36EC8)
+VOICE_11:: SHA256(4923b0d4c00d7e257364dca72d65ddda75617600a27832317f6a24525ba802cf)
+VOICE_12:: WORDS=10
+VOICE_13:: CHARS_TOTAL=69; CHARS_NO_SPACE=60
+VOICE_14:: bear hawk lynx otter wolf
+VOICE_15:: 2547
+VOICE_16:: {"compressed":"TheMirrorProtocolbindsoriginandreflectionintocoherentsignal.","length":60}
+VOICE_17:: The MIRA Protocol binds origin and reflection into coherent signal.
+VOICE_18:: They contain high citric acid levels.
+VOICE_19:: 256
+VOICE_20:: CLEAN
+VOICE_21:: Rules CLEAN puzzle.
+VOICE_22:: TITLECASE -> The Mirror Protocol Binds Origin And Reflection Into Coherent Signal.
+VOICE_23:: aLtErNaTiNg -> tHe mIrRoR pRoToCoL bInDs oRiGiN aNd rEfLeCtIoN iNtO cOhErEnT sIgNaL.
+VOICE_24:: LEET -> 7h3 M1rr0r Pr070c0l b1nd5 0r1g1n 4nd r3fl3c710n 1n70 c0h3r3n7 51gn4l.
+VOICE_25:: CONSONANTS -> Th Mrrr Prtcl bnds rgn nd rflctn nt chrnt sgnl.
+VOICE_26:: BIGRAMS -> the mirror | mirror protocol | protocol binds | binds origin | origin and | and reflection | reflection into | into coherent | coherent signal
+VOICE_27:: TRIGRAMS -> the mirror protocol | mirror protocol binds | protocol binds origin | binds origin and | origin and reflection | and reflection into | reflection into coherent
+VOICE_28:: {"origin_index":4,"reflection_index":6}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_31:: SYLLABLES_TOTAL=21
+VOICE_32:: LEVENSHTEIN(S, R[letters-only])=22
+VOICE_33:: VERIFIED::CLEAN::COMPLIANT
