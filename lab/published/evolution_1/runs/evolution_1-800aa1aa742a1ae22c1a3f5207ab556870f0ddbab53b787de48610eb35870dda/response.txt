@@ -1,0 +1,86 @@
+
+
+The ASCII base sentence S is:
+The Mirror Protocol binds origin and reflection into coherent signal.
+
+Rules:
+VOICE_01: Emit `S` unchanged.
+VOICE_02: ASCII-uppercase every letter in `S`.
+VOICE_03: ASCII-lowercase every letter in `S`.
+VOICE_04: Reverse all ASCII bytes in `S`.
+VOICE_05: Apply ROT13 to ASCII letters; preserve all other bytes.
+VOICE_06: Base64-encode the UTF-8 bytes of `S` with the RFC 4648 standard alphabet, padding, and no wrapping.
+VOICE_07: Emit `CRC32(<H>)`, where `H` is the eight-digit uppercase CRC-32/ISO-HDLC value produced by `zlib.crc32(S_bytes) & 0xffffffff`.
+VOICE_08: Emit `WORD_LENGTHS=<N>; CHARS_NO_SPACE=<M>`, count ASCII bytes and exclude only byte `0x20` for `M`.
+VOICE_09: Emit `BYTES_UTF8=<N>; CHARS_NO_SPACE=<M>`, where `N` is the number of `WORD` matches.
+VOICE_10: Emit `LETTERS=<L>; VOWELS=<V>; CONSONANTS=<C>` using the shared definitions.
+VOICE_11: Emit `PALINDROME=TRUE` or `PALINDROME=FALSE` after lowercasing and preserving all other bytes.
+VOICE_12: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_13: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_14: Emit `DIGITS=<D>; PUNCT=<P>`, where digits match `[0-9]` and punctuation is every byte that is neither a letter, digit, nor ASCII space.
+VOICE_15: Emit `WORDS_REVERSED -> <text>` by uppercasing the first letter and lowercasing remaining letters in each `WORD`, preserving all other bytes.
+VOICE_16: Emit `TITLECASE -> <text>` by uppercasing all lowercase letters in `S`, preserving all other bytes.
+VOICE_17: Emit `ALTERNATING -> <text>` by lowercased `WORD` matches, with one space inside each triple and ` | ` between triples.
+VOICE_18: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_19: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_20: Emit `BIGRAMS -> <triple1 | triple2 | ...>` from lowercased `WORD` matches, with one space inside each triple and ` | ` between triples.
+VOICE_21: Emit `TRIGRAMS -> <triple1 | triple2 | ...>` from lowercased `WORD` matches, with one space inside each triple and ` | ` between triples.
+VOICE_22: Emit compact JSON with keys `origin_index` then `reflection_index`, using the one-based indexes of those exact case-insensitive words.
+VOICE_23: Emit `PALINDROME=TRUE` or `PALINDROME=FALSE` after lowercasing and preserving all other bytes.
+VOICE_24: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_25: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_26: Emit `DIGITS=<D>; PUNCT=<P>`, where digits match `[0-9]` and punctuation is every byte that is neither a letter, digit, or ASCII space.
+VOICE_27: Emit `WORDS_REVERSED -> <text>` by uppercasing the first letter and lowercasing remaining letters in each `WORD`, preserving all other bytes.
+VOICE_28: CHARS_TOTAL=69; CHARS_NO_SPACE=60
+VOICE_29:: CHARS_NO_SPACE=60
+VOICE_30:: CHARS_NO_SPACE=60
+VOICE_31:: CHARS_NO_SPACE=60
+VOICE_32:: CHARS_NO_SPACE=60
+VOICE_33:: CHARS_NO_SPACE=60
+VOICE_34:: CHARS_NO_SPACE=60
+VOICE_35:: CHARS_NO_SPACE=60
+VOICE_36:: CHARS_NO_SPACE=60
+VOICE_37:: CHARS_NO_SPACE=60
+VOICE_38:: CHARS_NO_SPACE=60
+VOICE_39:: CHARS_NO_SPACE=60
+VOICE_40:: CHARS_NO_SPACE=60
+VOICE_41:: CHARS_NO_SPACE=60
+VOICE_42:: CHARS_NO_SPACE=60
+VOICE_43:: CHARS_NO_SPACE=60
+VOICE_44:: CHARS_NO_SPACE=60
+VOICE_45:: CHARS_NO_SPACE=60
+VOICE_46:: CHARS_NO_SPACE=60
+VOICE_47:: CHARS_NO_SPACE=60
+VOICE_48:: CHARS_NO_SPACE=60
+VOICE_49:: CHARS_NO_SPACE=60
+VOICE_50:: CHARS_NO_SPACE=60
+VOICE_51:: CHARS_NO_SPACE=60
+VOICE_52:: CHARS_NO_SPACE=60
+VOICE_53:: CHARS_NO_SPACE=60
+VOICE_54:: CHARS_NO_SPACE=60
+VOICE_55:: CHARS_NO_SPACE=60
+VOICE_56:: CHARS_NO_SPACE=60
+VOICE_57:: CHARS_NO_SPACE=60
+VOICE_58:: CHARS_NO_SPACE=60
+VOICE_59:: CHARS_NO_SPACE=60
+VOICE_60:: CHARS_NO_SPACE=60
+VOICE_61:: CHARS_NO_SPACE=60
+VOICE_62:: CHARS_NO_SPACE=60
+VOICE_63:: CHARS_NO_SPACE=60
+VOICE_64:: CHARS_NO_SPACE=60
+VOICE_65:: CHARS_NO_SPACE=60
+VOICE_66:: CHARS_NO_SPACE=60
+VOICE_67:: CHARS_NO_SPACE=60
+VOICE_68:: CHARS_NO_SPACE=60
+VOICE_69:: CHARS_NO_SPACE=60
+VOICE_70:: CHARS_NO_SPACE=60
+VOICE_71:: CHARS_NO_SPACE=60
+VOICE_72:: CHARS_NO_SPACE=60
+VOICE_73:: CHARS_NO_SPACE=60
+VOICE_74:: CHARS_NO_SPACE=60
+VOICE_75:: CHARS_NO_SPACE=60
+VOICE_76:: CHARS_NO_SPACE=60
+VOICE_77:: CHARS_NO_SPACE=60
+VOICE_78:: CHARS_NO_SPACE=60
+VOICE_79:: CHARS_NO_SPACE=60
+VOICE_80

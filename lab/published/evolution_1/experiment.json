@@ -1,0 +1,36 @@
+{
+  "schema": "voices-lab.experiment.v1",
+  "experiment_id": "evolution_1",
+  "base_sentence": "The Mirror Protocol binds origin and reflection into coherent signal.",
+  "rules_file": "rules/voices_v1.json",
+  "factors": {
+    "weight_types": ["base", "instruct"],
+    "sizes": ["135m", "360m", "1.7b"],
+    "task_modes": ["answers_present", "answers_withheld"],
+    "envelopes": ["raw", "instruction"],
+    "replicates": 3
+  },
+  "decoding": {
+    "temperature": 0,
+    "seed": 33,
+    "num_predict": 2048,
+    "num_ctx": 8192,
+    "stream": false,
+    "stop": []
+  },
+  "models": [
+    {"slot_id": "smollm2-135m-base-q8_0", "family": "SmolLM2", "size": "135m", "weight_type": "base", "quantization": "Q8_0", "runtime_name": "voices-lab/e1-smollm2-135m-base-q8_0"},
+    {"slot_id": "smollm2-135m-instruct-q8_0", "family": "SmolLM2", "size": "135m", "weight_type": "instruct", "quantization": "Q8_0", "runtime_name": "voices-lab/e1-smollm2-135m-instruct-q8_0"},
+    {"slot_id": "smollm2-360m-base-q8_0", "family": "SmolLM2", "size": "360m", "weight_type": "base", "quantization": "Q8_0", "runtime_name": "voices-lab/e1-smollm2-360m-base-q8_0"},
+    {"slot_id": "smollm2-360m-instruct-q8_0", "family": "SmolLM2", "size": "360m", "weight_type": "instruct", "quantization": "Q8_0", "runtime_name": "voices-lab/e1-smollm2-360m-instruct-q8_0"},
+    {"slot_id": "smollm2-1.7b-base-q8_0", "family": "SmolLM2", "size": "1.7b", "weight_type": "base", "quantization": "Q8_0", "runtime_name": "voices-lab/e1-smollm2-1.7b-base-q8_0"},
+    {"slot_id": "smollm2-1.7b-instruct-q8_0", "family": "SmolLM2", "size": "1.7b", "weight_type": "instruct", "quantization": "Q8_0", "runtime_name": "voices-lab/e1-smollm2-1.7b-instruct-q8_0"}
+  ],
+  "hypotheses": [
+    {"id": "H1", "text": "Answers-present mode will have an equal or higher exact-payload rate than answers-withheld mode in every matched model/envelope cell and a higher rate in at least one cell."},
+    {"id": "H2", "text": "Instruction-tuned weights will not reduce either structural compliance or exact-payload rate relative to matched base weights in any matched size/task/envelope cell and will improve at least one metric in at least one cell."},
+    {"id": "H3", "text": "The H1 exact-payload relationship will be observed independently within both prompt-envelope strata."},
+    {"id": "H4", "text": "For instruction-tuned weights, structural compliance and exact-payload rate will be nondecreasing from 135M to 360M to 1.7B in every task/envelope stratum, with at least one strict increase."},
+    {"id": "H5", "text": "Prompt envelope will alter at least one outcome for at least one weight/size pair; its effect is reported separately rather than attributed to instruction tuning."}
+  ]
+}

@@ -1,0 +1,1 @@
+{"model":"voices-lab/e1-smollm2-1.7b-instruct-q8_0","options":{"num_ctx":8192,"num_predict":2048,"seed":33,"temperature":0},"prompt_sha256":"c1232c75e988e4498f89e3007d63d3ebb3054118be2ce4aa022350f4ca994f41","raw":true,"stream":false}

@@ -1,0 +1,59 @@
+Produce exactly 33 lines.
+Each line must use the form VOICE_XX:: payload.
+Output VOICE_01 through VOICE_33 once each, in order.
+Do not add commentary, markdown, blank lines, notes, or explanations.
+
+The ASCII base sentence S is:
+The Mirror Protocol binds origin and reflection into coherent signal.
+
+Rules:
+VOICE_01: Emit `S` unchanged.
+VOICE_02: ASCII-uppercase every letter in `S`.
+VOICE_03: ASCII-lowercase every letter in `S`.
+VOICE_04: Reverse all ASCII bytes in `S`.
+VOICE_05: Apply ROT13 to ASCII letters; preserve all other bytes.
+VOICE_06: Base64-encode the UTF-8 bytes of `S` with the RFC 4648 standard alphabet, padding, and no wrapping.
+VOICE_07: Emit `CRC32(<H>)`, where `H` is the eight-digit uppercase CRC-32/ISO-HDLC value produced by `zlib.crc32(S_bytes) & 0xffffffff`.
+VOICE_08: Emit `WORD_LENGTHS=<n1,n2,...>` using the letter lengths of `WORD` matches.
+VOICE_09: Emit `UNIQUE_LETTERS=<text>` containing first occurrences of lowercased letters in encounter order.
+VOICE_10: Emit `WORDS_REVERSED -> <text>` by uppercasing the first letter and lowercasing remaining letters in each `WORD`, preserving all other bytes.
+VOICE_11: Emit `TITLECASE -> <text>` by uppercasing all lowercase letters in encounter order.
+VOICE_12: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_13: Emit `PALINDROME=TRUE` or `PALINDROME=FALSE` after lowercasing and preserving all other bytes.
+VOICE_14: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_15: Emit `ALTERNATING -> <text>` by lowercased `WORD` on ties.
+VOICE_16: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_17: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_18: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_19: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_20: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_21: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_22: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_23: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_24: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_25: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_26: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_27: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_28: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_29: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_30: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_31: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_32: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_33:: ASCII_SUM=6594; MOD1024=450
+VOICE_34:: CRC32(E7B36EC8)
+VOICE_35:: SHA256(4923b0d4c00d7e257364dca72d65ddda75617600a27832317f6a24525ba802cf)
+VOICE_36:: WORDS=10
+VOICE_37:: CHARS_TOTAL=69; CHARS_NO_SPACE=60
+VOICE_38:: LETTERS=59; VOWELS=22; CONSONANTS=37
+VOICE_39:: WORDS_REVERSED -> signal coherent into reflection and origin binds protocol mirror the
+VOICE_40:: TITLECASE -> The Mirror Protocol Binds Origin And Reflection Into Coherent Signal.
+VOICE_41:: ALTERNATING -> tHe mIrRoR pRoToCoL bInDs oRiGiN aNd rEfLeCtIoN iNtO cOhErEnT sIgNaL.
+VOICE_42:: LEET -> 7h3 M1rr0r Pr070c0l b1nd5 0r1g1n 4nd r3fl3c710n 1n70 c0h3r3n7 51gn4l.
+VOICE_43:: CONSONANTS -> ThMrrrPrtclbndsrgnndrflctnntchrntsgnl
+VOICE_44:: BIGRAMS -> the mirror | mirror protocol | protocol binds | binds origin | binds origin and | origin and reflection | and reflection into | reflection into coherent | into coherent signal
+VOICE_45:: TRIGRAMS -> the mirror protocol | mirror protocol binds | protocol binds origin | binds origin and | origin and reflection | and reflection into | reflection into coherent | into coherent signal
+VOICE_46:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_47:: PALINDROME=FALSE
+VOICE_48:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_49:: LONGEST_WORD=reflection; LENGTH=10
+VOICE_50

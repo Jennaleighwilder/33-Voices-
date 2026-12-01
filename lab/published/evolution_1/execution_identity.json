@@ -1,0 +1,16 @@
+{
+  "schema": "voices-lab.execution-identity-supplement.v1",
+  "observed_at": "2026-12-01T19:12:02Z",
+  "capture_method": "SHA-256 of the ED25519 server-key fingerprint returned from the authenticated execution body",
+  "host_fingerprint": "sha256:e6bae25ba7dc951d148d844c9096456bb14c388dfd4cdc142e7f9a20c75ecff4",
+  "engine_version": "0.40.19",
+  "scope_note": "Post-run supplemental observation. The host_fingerprint fields inside the original run receipts used the legacy SSH-destination hash and are preserved as originally recorded.",
+  "model_digests": [
+    {"slot_id": "smollm2-135m-base-q8_0", "ollama_digest": "85c8aa733aa8b4f62dd097413359bd63ae0ae6f110301718bdfcaad1c9f4630f"},
+    {"slot_id": "smollm2-135m-instruct-q8_0", "ollama_digest": "d8ae3ac4aeb5d2ede310d121ffa57d8add04475aad9226369cf95fe7a543bd21"},
+    {"slot_id": "smollm2-360m-base-q8_0", "ollama_digest": "7924f78a4a9b077560e5d9ee5cd2032f3ca22e2ebe43b899815c598a14fa5386"},
+    {"slot_id": "smollm2-360m-instruct-q8_0", "ollama_digest": "efee2b780003f5a08b7337988a9204b69436a353e9daedac8152001be4070575"},
+    {"slot_id": "smollm2-1.7b-base-q8_0", "ollama_digest": "947fb1919b4d61e9224e2e73fa4372ca178a5d43b6ff2b7f8d4c15bbfaa3fbbe"},
+    {"slot_id": "smollm2-1.7b-instruct-q8_0", "ollama_digest": "7ed2ec7fda22377dc827a705e38f48150d0b7b1cd5b07cbce1edc3b0d02a6fa6"}
+  ]
+}

@@ -1,0 +1,46 @@
+```
+VOICE_01: Emit S unchanged.
+VOICE_02: ASCII-uppercase every letter in S.
+VOICE_03: ASCII-lowercase every letter in S.
+VOICE_04: Reverse all ASCII bytes in S.
+VOICE_05: Apply ROT13 to ASCII letters; preserve all other bytes.
+VOICE_06: Base64-encode the UTF-8 bytes of S with the RFC 4648 standard alphabet, padding, and no wrapping.
+VOICE_07: Emit only vowels from S, lowercased, in original order.
+VOICE_08: Remove vowels from S; preserve every other byte and its case.
+VOICE_09: Emit SHA256(<H>) using the 64-digit lowercase SHA-256 of S_bytes.
+VOICE_10: Emit SUM(<H>) using the 8-digit uppercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_11: Emit CRC32(<H>) using the 64-digit lowercase SHA-256 of S_bytes.
+VOICE_12: Emit SUM(<H>) using the 8-digit uppercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_13: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_14: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_15: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_16: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_17: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_18: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_19: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_20: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_21: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_22: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_23: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_24: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_25: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_26: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_27: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_28: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_29: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_30: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_31: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_32: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_33: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_34: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_35: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_36: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_37: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_38: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_39: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_40: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_41: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_42: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_43: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_44: Emit SUM(<H>) using the 8-digit lowercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+VOICE_45: Emit SUM(<H

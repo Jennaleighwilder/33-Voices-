@@ -1,0 +1,94 @@
+VOICE_01:: The Mirror Protocol binds origin and reflection into coherent signal.
+VOICE_02:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_03:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_04:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_05:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_06:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_07:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_08:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_09:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_10:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_11:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_12:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_13:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_14:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_15:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_16:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_17:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_18:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_19:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_20:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_21:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_22:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_23:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_24:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_25:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_26:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_27:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_28:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_29:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_30:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_31:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_32:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_33:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_34:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_35:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_36:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_37:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_38:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_39:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_40:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_41:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_42:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_43:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_44:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_45:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_46:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_47:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_48:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_49:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_50:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_51:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_52:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_53:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_54:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_55:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_56:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_57:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_58:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_59:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_60:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_61:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_62:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_63:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_64:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_65:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_66:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_67:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_68:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_69:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_70:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_71:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_72:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_73:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_74:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_75:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_76:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_77:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_78:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_79:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_80:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_81:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_82:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_83:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_84:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_85:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_86:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_87:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_88:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_89:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_90:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_91:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_92:: ASCII-uppercase every letter in S, preserving case and order.
+VOICE_93:: ASCII-lowercase every letter in S, preserving case and order.
+VOICE_94:: ASCII-uppercase

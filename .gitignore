@@ -1,3 +1,6 @@
 .worktrees/
+.superpowers/
+lab/runs/
+lab/model-build-scratch/
 __pycache__/
 *.py[cod]

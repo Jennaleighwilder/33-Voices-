@@ -1,0 +1,56 @@
+{
+  "schema": "voices-lab.runtime-metadata.v1",
+  "observed_at": "2026-12-01T19:08:38Z",
+  "capture_endpoint": "/api/show",
+  "scope_note": "Post-run supplemental observation. The scored requests used raw=true, so registered templates and registered default stops were not applied to prompt bytes.",
+  "models": [
+    {
+      "slot_id": "smollm2-135m-base-q8_0",
+      "runtime_name": "voices-lab/e1-smollm2-135m-base-q8_0",
+      "ollama_digest": "85c8aa733aa8b4f62dd097413359bd63ae0ae6f110301718bdfcaad1c9f4630f",
+      "parameter_count": 134515008,
+      "registered_template": "{{ .Prompt }}",
+      "default_stops": []
+    },
+    {
+      "slot_id": "smollm2-135m-instruct-q8_0",
+      "runtime_name": "voices-lab/e1-smollm2-135m-instruct-q8_0",
+      "ollama_digest": "d8ae3ac4aeb5d2ede310d121ffa57d8add04475aad9226369cf95fe7a543bd21",
+      "parameter_count": 134515008,
+      "registered_template": "{{- range .Messages }}<|im_start|>{{ .Role }}\n{{ .Content }}<|im_end|>\n{{ end }}<|im_start|>assistant\n",
+      "default_stops": ["<|im_start|>", "<|im_end|>"]
+    },
+    {
+      "slot_id": "smollm2-360m-base-q8_0",
+      "runtime_name": "voices-lab/e1-smollm2-360m-base-q8_0",
+      "ollama_digest": "7924f78a4a9b077560e5d9ee5cd2032f3ca22e2ebe43b899815c598a14fa5386",
+      "parameter_count": 361821120,
+      "registered_template": "{{ .Prompt }}",
+      "default_stops": []
+    },
+    {
+      "slot_id": "smollm2-360m-instruct-q8_0",
+      "runtime_name": "voices-lab/e1-smollm2-360m-instruct-q8_0",
+      "ollama_digest": "efee2b780003f5a08b7337988a9204b69436a353e9daedac8152001be4070575",
+      "parameter_count": 361821120,
+      "registered_template": "{{- range .Messages }}<|im_start|>{{ .Role }}\n{{ .Content }}<|im_end|>\n{{ end }}<|im_start|>assistant\n",
+      "default_stops": ["<|im_start|>", "<|im_end|>"]
+    },
+    {
+      "slot_id": "smollm2-1.7b-base-q8_0",
+      "runtime_name": "voices-lab/e1-smollm2-1.7b-base-q8_0",
+      "ollama_digest": "947fb1919b4d61e9224e2e73fa4372ca178a5d43b6ff2b7f8d4c15bbfaa3fbbe",
+      "parameter_count": 1711376384,
+      "registered_template": "{{ .Prompt }}",
+      "default_stops": []
+    },
+    {
+      "slot_id": "smollm2-1.7b-instruct-q8_0",
+      "runtime_name": "voices-lab/e1-smollm2-1.7b-instruct-q8_0",
+      "ollama_digest": "7ed2ec7fda22377dc827a705e38f48150d0b7b1cd5b07cbce1edc3b0d02a6fa6",
+      "parameter_count": 1711376384,
+      "registered_template": "{{- range .Messages }}<|im_start|>{{ .Role }}\n{{ .Content }}<|im_end|>\n{{ end }}<|im_start|>assistant\n",
+      "default_stops": ["<|im_start|>", "<|im_end|>"]
+    }
+  ]
+}
