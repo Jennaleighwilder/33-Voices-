@@ -1,0 +1,33 @@
+VOICE_01:: At noon twelve quiet engines align; quiet bells answer west.
+VOICE_02:: AT NOON TWELVE QUIET ENGINES ALIGN; QUIET BELLS ANSWER WEST.
+VOICE_03:: at noon twelve quiet engines align; quiet bells answer west.
+VOICE_04:: .tsew rewsna slleb teiuq ;ngila senigne teiuq evlewt noon tA
+VOICE_05:: Ng abba gjryir dhvrg ratvarf nyvta; dhvrg oryyf nafjre jrfg.
+VOICE_06:: QXQgbm9vbiB0d2VsdmUgcXVpZXQgZW5naW5lcyBhbGlnbjsgcXVpZXQgYmVsbHMgYW5zd2VyIHdlc3Qu
+VOICE_07:: aooeeuieeieaiuieeaee
+VOICE_08:: t nn twlv qt ngns lgn; qt blls nswr wst.
+VOICE_09:: ASCII_SUM=5688; MOD1024=568
+VOICE_10:: CRC32(AA7422D4)
+VOICE_11:: SHA256(dda1081a68c12a254d3ac4d78766298356bba942f653af2b5022111137ea11eb)
+VOICE_12:: WORDS=10
+VOICE_13:: CHARS_TOTAL=60; CHARS_NO_SPACE=51
+VOICE_14:: BYTES_UTF8=60
+VOICE_15:: LETTERS=49; VOWELS=20; CONSONANTS=29
+VOICE_16:: {"compressed":"Atnoontwelvequietenginesalign;quietbellsanswerwest.","length":51}
+VOICE_17:: WORD_LENGTHS=2,4,6,5,7,5,5,5,6,4
+VOICE_18:: UNIQUE_LETTERS=atnowelvquigsbr
+VOICE_19:: SORTED_UNIQUE_LETTERS=abegilnoqrstuvw
+VOICE_20:: DIGITS=0; PUNCT=2
+VOICE_21:: WORDS_REVERSED -> west answer bells quiet align engines quiet twelve noon at
+VOICE_22:: TITLECASE -> At Noon Twelve Quiet Engines Align; Quiet Bells Answer West.
+VOICE_23:: ALTERNATING -> aT nOoN tWeLvE qUiEt eNgInEs aLiGn; qUiEt bElLs aNsWeR wEsT.
+VOICE_24:: LEET -> 47 n00n 7w3lv3 qu137 3ng1n35 4l1gn; qu137 b3ll5 4n5w3r w357.
+VOICE_25:: CONSONANTS -> tnntwlvqtngnslgnqtbllsnswrwst
+VOICE_26:: BIGRAMS -> at noon | noon twelve | twelve quiet | quiet engines | engines align | align quiet | quiet bells | bells answer | answer west
+VOICE_27:: TRIGRAMS -> at noon twelve | noon twelve quiet | twelve quiet engines | quiet engines align | engines align quiet | align quiet bells | quiet bells answer | bells answer west
+VOICE_28:: {"word":"quiet","indexes":[4,7]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"at noon","pivot":"quiet","tail":["align","west"]}
+VOICE_31:: LONGEST_WORD=engines; LENGTH=7
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=38
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

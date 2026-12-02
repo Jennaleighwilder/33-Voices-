@@ -9,10 +9,17 @@ import re
 import uuid
 from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 from .sealing import assert_portable, canonical_json
 from .types import RunCondition
+
+if TYPE_CHECKING:
+    from .evolution2.types import RunConditionV2
+else:
+    RunConditionV2 = RunCondition
+
+RunConditionLike: TypeAlias = RunCondition | RunConditionV2
 
 
 RECEIPT_SCHEMA = "voices-lab.run-receipt.v1"
@@ -55,7 +62,7 @@ class RunState:
 @dataclasses.dataclass(frozen=True, slots=True)
 class CompletedRunBundle:
     run_id: str
-    condition: RunCondition
+    condition: RunConditionLike
     model: Mapping[str, Any]
     prompt: bytes
     request: Mapping[str, Any]
@@ -235,6 +242,29 @@ class ArtifactStore:
             "started_at": started_at,
             "ended_at": ended_at,
         }
+        reason_code = getattr(error, "safe_reason_code", None)
+        detail_sha256 = getattr(error, "detail_sha256", None)
+        http_status = getattr(error, "http_status", None)
+        endpoint = getattr(error, "endpoint", None)
+        if any(value is not None for value in (reason_code, detail_sha256, http_status, endpoint)):
+            if (
+                not isinstance(reason_code, str)
+                or re.fullmatch(r"[a-z][a-z0-9_]*", reason_code) is None
+                or not isinstance(detail_sha256, str)
+                or re.fullmatch(r"[0-9a-f]{64}", detail_sha256) is None
+                or not isinstance(http_status, int)
+                or not 400 <= http_status <= 599
+                or not isinstance(endpoint, str)
+                or re.fullmatch(r"/api/[a-z0-9_-]+", endpoint) is None
+            ):
+                raise ValueError("attempt classification metadata is incomplete or unsafe")
+            record.update(
+                schema="voices-lab.attempt.v2",
+                reason_code=reason_code,
+                detail_sha256=detail_sha256,
+                http_status=http_status,
+                endpoint=endpoint,
+            )
         payload = canonical_json(record)
         directory = self.attempts_root / run_id
         directory.mkdir(parents=True, exist_ok=True)

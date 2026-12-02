@@ -1,0 +1,11 @@
+{
+  "schema": "voices-lab.sentences.v2",
+  "sentences": [
+    {"sentence_id": "W01", "role": "example", "text": "Seven copper lanterns mark seven quiet boats before dawn."},
+    {"sentence_id": "T01", "role": "target", "text": "Four silver rivers cross four old valleys before sunrise."},
+    {"sentence_id": "T02", "role": "target", "text": "Signal 27 returns through amber gates, signal fades twice."},
+    {"sentence_id": "T03", "role": "target", "text": "Mirrors catch bright storms; mirrors guide calm birds above."},
+    {"sentence_id": "T04", "role": "target", "text": "At noon twelve quiet engines align; quiet bells answer west."},
+    {"sentence_id": "T05", "role": "target", "text": "Echoes from red rooms meet blue roads; echoes return."}
+  ]
+}

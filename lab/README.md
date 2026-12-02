@@ -1,6 +1,6 @@
 # 33 Voices Laboratory
 
-This directory contains the frozen contracts and software for Evolution 1 of the 33 Voices behavioral study. The original `evidence/` archive remains unchanged.
+This directory contains the frozen contracts, software, and sealed publications for Evolution 1, Evolution 2, and Extreme 1 of the 33 Voices behavioral study. The original `evidence/` archive remains unchanged.
 
 The intended operator flow is:
 
@@ -8,7 +8,42 @@ The intended operator flow is:
 validate-spec → generate-gold → inventory-models → run → score → report → seal → verify
 ```
 
-The experiment has not been executed by the presence of these files. Results become reportable only after all run receipts and the published SHA-256 manifest verify.
+Source files alone do not make a result reportable. Each published study is reported only from verified run or classified-attempt records under its published SHA-256 manifest.
+
+## Evolution 2 staged workflow
+
+Evolution 2 has a separate command surface and preserves the Evolution 1 publication unchanged:
+
+```text
+validate-spec → generate-gold → inventory-models → dry-run/run stage_a
+→ report-stage-a → seal-stage-a → select → dry-run/run stage_b
+→ report-stage-b → seal-stage-b → publish → verify
+```
+
+Invoke it from the repository root with `PYTHONPATH=lab/src python3 -m voices_lab.evolution2`. Stage A must verify and seal before `select`; the selection receipt hashes the exact Stage A manifest. Stage B metadata hashes that exact selection receipt. The final root manifest includes both nested manifests and all public evidence bytes. Completed run bundles are immutable, failed attempts remain outside the completed run tree, and no `--force`, overwrite, or deletion mode exists.
+
+The staged dry runs are:
+
+```sh
+PYTHONPATH=lab/src python3 -m voices_lab.evolution2 dry-run --stage stage_a --json
+PYTHONPATH=lab/src python3 -m voices_lab.evolution2 dry-run --stage stage_b --json
+```
+
+The first enumerates 72 screening runs. With three successful family selections, the second enumerates 180 semantic conditions: 18 sealed Stage A references and 162 new executions.
+
+## Extreme 1 exploratory workflow
+
+Extreme 1 keeps Evolution 1 and Evolution 2 sealed and byte-identical. It freezes 12 stress sentences, the four existing Evolution 2 prompt modes, three replicates, and the selected Qwen 2.5 3B Q8_0 identity for 144 conditions. The corpus covers punctuation, digits, mixed case, instruction-like text, JSON-like text, a letters-only palindrome, delimiter pressure, quotes and backslashes, long input, longest-word ties, and high word count.
+
+The sealed study contains 144 semantic conditions: 141 completed run bundles and 3 classified attempt records. Its 48 condition cells resolve to 40 repeatable, 7 unstable, and 1 blocked. The report preserves these outcomes separately and does not assign a causal model mechanism.
+
+Run, publish, and verify from the repository root with:
+
+```sh
+PYTHONPATH=lab/src python3 -m voices_lab.extreme run --ssh-host "$VOICES_LAB_SSH_TARGET" --resume
+PYTHONPATH=lab/src python3 -m voices_lab.extreme publish
+PYTHONPATH=lab/src python3 -m voices_lab.extreme verify
+```
 
 Run tests from the repository root:
 

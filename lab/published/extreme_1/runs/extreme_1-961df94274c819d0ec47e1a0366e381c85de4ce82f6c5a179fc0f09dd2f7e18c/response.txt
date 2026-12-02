@@ -1,0 +1,33 @@
+VOICE_01:: Signal crosses northern ridges beside amber valleys while observers record shifting weather through instruments, documenting pressure, cloud motion, distant thunder, electric color, and quiet drift before sunrise; signal returns across southern stations.
+VOICE_02:: SIGNAL CROSSES NORTHERN RIDGES BESIDE AMBER VALLEYS WHILE OBSERVERS RECORD SHIFTING WEATHER THROUGH INSTRUMENTS, DOCUMENTING PRESSURE, CLOUD MOTION, DISTANT THUNDER, ELECTRIC COLOR, AND QUIET DRIFT BEFORE SUNRISE; SIGNAL RETURNS ACROSS SOUTHERN STATIONS.
+VOICE_03:: signal crosses northern ridges beside amber valleys while observers record shifting weather through instruments, documenting pressure, cloud motion, distant thunder, electric color, and quiet drift before sunrise; signal returns across southern stations.
+VOICE_04:: .snoitats nrehtuos ssorca snruter langis ;esirnus erofeb tfird teiuq dna ,roloc cirtcele ,rednuht tnatsid ,noitom duolc ,erusserp gnitnemucod ,stnemurtsni hguorht rehtaew gnitfihs drocer srevresbo elihw syellav rebma ediseb segdir nrehtron sessorc langiS
+VOICE_05:: FVTANY PEFFBFR ABEGUREA EVQTRF ORFVQR NZORE INYYRLF JUVYR BOFREEF ERPBEQ FUVSGVAT JRNGBRE GUEBHTU VAFGEHZRAF, QBPHZRAVAT CERFFHER, PYBHQ ZBGVBA, QVFGNAG GUHAQRE, RYPGEVP PBYBE, NAQ DHVRG QEVSG ORSB FHAVFR; FVTANY ERFHEAF NPEFF FBHGUREA FGNGVBAF.
+VOICE_06:: U2LNBMFSIGNYBNZYZZVGNBMRZIGJLYBURCMKZ2VZIGJLC2LKZ2YCBHBWJLCIIB2N1BWVUDGHLCLCB2XVPRZXZIHDOAWEFJRNUSEROFEB TFIRD TEIUQ DNA ,ROLOC CIRTCELE ,REDNUHT TNATSID ,NOITOM DUOLC ,ERUSSERP GNITNEMUCOD ,STNEMURTSNI HGUORHT REHTAEW GNITFIHS DROCER SREVERESBO ELIHW SYELLAV REBMA EDISEB SEGDIR NREHTRON SESSORC LANGI
+VOICE_07:: IAEOEIEEIEAEAEIEOEEOEUOEIOUEOUEIOUEOIAUEEEOAUIEIEOUIEIAEUAOUEAIO
+VOICE_08:: SGNL CRSSS NRTHRN RDGS BSD MBR VLYS WHLB SRVR SRCRD SHFTNG WTHR THRGH NSTRMNTS, DCMNTNG PRSSR, CLD MOTN, DSTNT THNDR, LCTR CLR, ND QT DRFT BFR SNRS; SGNL RTRNS CRSSS STHRN STTN
+VOICE_09:: ASCII_SUM=24713; MOD1024=137
+VOICE_10:: CRC32(63207BD4)
+VOICE_11:: SHA256(d9f721594a6dbc6ab4302d5dc0b3ca7599f454ab15468e1d497a931c13f0886f)
+VOICE_12:: WORDS=32
+VOICE_13:: CHARS_TOTAL=254; CHARS_NO_SPACE=223
+VOICE_14:: BYTES_UTF8=254
+VOICE_15:: LETTERS=216; VOWELS=76; CONSONANTS=140
+VOICE_16:: {"compressed":"Signalcrossesnorthernridgesbesideambervalleyswhileobserversrecordshiftingweatherthroughinstruments,documentingpressure,cloudmotion,distantthunder,electriccolor,andquietdriftbeforesunrise;signalreturnsacrosssouthernstations.","length":223}
+VOICE_17:: WORD_LENGTHS=6,7,8,6,6,5,7,5,9,6,8,7,7,11,11,8,5,6,7,7,8,5,3,5,5,6,7,6,7,6,8,8
+VOICE_18:: UNIQUE_LETTERS=signalcroethdbmvywfupq
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefghilmnopqrstuvwy
+VOICE_20:: DIGITS=0; PUNCT=7
+VOICE_21:: WORDS_REVERSED -> stations southern across returns signal sunrise before drift quiet and color electric thunder distant motion cloud pressure documenting instruments through weather shifting record observers while valleys amber beside ridges northern crosses signal
+VOICE_22:: TITLECASE -> Signal Crosses Northern Ridges Beside Amber Valleys While Observers Record Shifting Weather Through Instruments, Documenting Pressure, Cloud Motion, Distant Thunder, Electric Color, And Quiet Drift Before Sunrise; Signal Returns Across Southern Stations.
+VOICE_23:: ALTERNATING -> sIgNaL cRoSsEs nOrThErN rIdGeS bEsIdE aMbEr vAlLeYs wHiLe oBsErVeRs rEcOrD sHiFtInG wEaThEr tHrOuGh iNsTrUmEnTs, dOcUmEnTiNg pReSsUrE, cLoUd mOtIoN, dIsTaNt tHuNdEr, eLeCtRiC cOlOr, aNd qUiEt dRiFt bEfOrE sUnRiSe; sIgNaL rEtUrNs aCrOsS sOuThErN sTaTiOnS.
+VOICE_24:: LEET -> 51gn4l cr05535 n0r7h3rn r1dg35 b351d3 4mb3r v4ll3y5 wh1l3 0b53rv3r5 r3c0rd 5h1f71ng w347h3r 7hr0ugh 1n57rum3n75, d0cum3n71ng pr355ur3, cl0ud m0710n, d1574n7 7hund3r, 3l3c7r1c c0l0r, 4nd qu137 dr1f7 b3f0r3 5unr153; 51gn4l r37urn5 4cr055 50u7h3rn 574710n5.
+VOICE_25:: CONSONANTS -> Sgnlcrsssnrthrnrdgsbsdmbrvllyswhlbsrvrsrcrdshftngwthrthrghnstrmntsdcmntngprssrcldmtndstntthndrlctrcclrndqtdrftbfrsnrs
+VOICE_26:: BIGRAMS -> signal crosses | crosses northern | northern ridges | ridges beside | beside amber | amber valleys | valleys while | while observers | observers record | record shifting | shifting weather | weather through | through instruments | instruments documenting | documenting pressure | pressure cloud | cloud motion | motion distant | distant thunder | thunder electric | electric color | color and | and quiet | quiet drift | drift before | before sunrise | sunrise signal | signal returns | returns across | across southern | southern stations
+VOICE_27:: TRIGRAMS -> signal crosses northern | crosses northern ridges | northern ridges beside | ridges beside amber | beside amber valleys | amber valleys while | valleys while observers | while observers record | observers record shifting | record shifting weather | shifting weather through | weather through instruments | through instruments documenting | instruments documenting pressure | documenting pressure cloud | pressure cloud motion | cloud motion distant | motion distant thunder | distant thunder electric | thunder electric color | electric color and | color and quiet | and quiet drift | quiet drift before | drift before sunrise | before sunrise signal | sunrise signal returns | signal returns across | returns across southern | across southern stations
+VOICE_28:: {"word":"signal","indexes":[1,28]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"signal crosses","pivot":"ridges","tail":["amber","stations"]}
+VOICE_31:: LONGEST_WORD=instruments; LENGTH=11
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=176
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

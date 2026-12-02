@@ -1,0 +1,33 @@
+VOICE_01:: S
+VOICE_02:: s
+VOICE_03:: s
+VOICE_04:: .S
+VOICE_05:: srmC, lls! gnig? srmC: mmsm; ngn.
+VOICE_06:: SGWQZMFMKXUOJNQVTHLPSRDIYBCEGAFKUOJNQVTHLPSRDIYBCEGA
+VOICE_07:: l
+VOICE_08:: s
+VOICE_09:: ASCII_SUM=124; MOD1024=124
+VOICE_10:: CRC32(5F6E6573)
+VOICE_11:: SHA256(5F6E6573)
+VOICE_12:: WORDS=4
+VOICE_13:: CHARS_TOTAL=38; CHARS_NO_SPACE=34
+VOICE_14:: BYTES_UTF8=38
+VOICE_15:: LETTERS=38; VOWELS=10; CONSONANTS=28
+VOICE_16:: {"compressed":"SGWQZMFMKXUOJNQVTHLPSRDIYBCEGAFKUOJNQVTHLPSRDIYBCEGA","length":38}
+VOICE_17:: WORD_LENGTHS=5,4,5,4,5,4
+VOICE_18:: UNIQUE_LETTERS=aeiou
+VOICE_19:: SORTED_UNIQUE_LETTERS=aegioprsu
+VOICE_20:: DIGITS=0; PUNCT=32
+VOICE_21:: WORDS_REVERSED -> srmC: mmsm; ngn, lls! gnig? srmC
+VOICE_22:: titlecase -> SrmC: Mmsm; Ngn, Lls! Gnig? SrmC
+VOICE_23:: alternating -> srmC: mmsm; ngn, lls! gnig? srmC
+VOICE_24:: leet -> srmC: mmsm; ngn, lls! gnig? srmC
+VOICE_25:: consonants -> rmC: mmsm; ngn, lls! gnig? rmC
+VOICE_26:: bigrams -> rmC: mmsm; ngn, lls! gnig? rmC
+VOICE_27:: trigrams -> rmC: mmsm; ngn, lls! gnig? rmC
+VOICE_28:: {"word":"srmC: mmsm; ngn, lls! gnig? srmC","indexes":[1,2,3,4,5,6]}
+VOICE_29:: palindrome=FALSE
+VOICE_30:: head->srmC; pivot->mmsm; tail->gnig? srmC
+VOICE_31:: longest_word=gnig; length=5
+VOICE_32:: levenstein(letters,reversed)=14
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

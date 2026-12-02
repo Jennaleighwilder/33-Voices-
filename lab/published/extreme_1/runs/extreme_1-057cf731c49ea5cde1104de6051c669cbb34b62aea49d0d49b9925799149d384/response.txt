@@ -1,0 +1,33 @@
+VOICE_01:: Alpha | beta :: gamma; alpha [delta] meets epsilon.
+VOICE_02:: ALPHA | BETA :: GAMMA; ALPHA [DELTA] MEETS EPSILON.
+VOICE_03:: alpha | beta :: gamma ; alpha [delta] meets epsilon.
+VOICE_04:: .gninE | ytpaB :: EMAGG ; ENAHA [ELATD] FETS IPESEN
+VOICE_05:: GmEFA | YtpaB :: Emagg ; EnahA [Elatd] Fets Ipesen.
+VOICE_06:: U2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_07:: aeaeaeaeeuaeaea
+VOICE_08:: Alpha | beta :: gamma ; alpha [delta] meets epsilon.
+VOICE_09:: ASCII_SUM=56; MOD1024=340
+VOICE_10:: CRC32(66C08162)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=7
+VOICE_13:: CHARS_TOTAL=50; CHARS_NO_SPACE=42
+VOICE_14:: BYTES_UTF8=50
+VOICE_15:: LETTERS=42; VOWELS=14; CONSONANTS=28
+VOICE_16:: {"compressed":"AlphaBETA::GAMMA;ALPHA[DELTA]MEETSEPSILON.","length":42}
+VOICE_17:: WORD_LENGTHS=5,3,5,5,5,5,9
+VOICE_18:: UNIQUE_LETTERS=aeimnpqrstvwxyz
+VOICE_19:: SORTED_UNIQUE_LETTERS=aefilmnpqrsvwxy
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> epsilon meets delta alpha [gamma] :: beta alpha
+VOICE_22:: TITLECASE -> Alpha | Beta :: Gamma ; Alpha [Delta] Meets Epsilon.
+VOICE_23:: ALTERNATING -> aLPHA | bETA :: gAMMA ; aLPHA [DELTA] MEETS EPSILON.
+VOICE_24:: LEET -> 51PHA | YTPA | 51GAMM ; 51PHA [ELATD] FETS IPESEN.
+VOICE_25:: CONSONANTS -> ALPHABETA::GAMMA;ALPHA[DELTA]MEETSEPSILON
+VOICE_26:: BIGRAMS -> alpha :: gamma ; alpha [delta] meets epsilon
+VOICE_27:: TRIGRAMS -> alpha :: gamma ; alpha [delta] meets epsilon
+VOICE_28:: {"word":"alpha","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"alpha :: gamma ","pivot":"alpha [delta]","tail":["meets","epsilon"]}
+VOICE_31:: LONGEST_WORD=gamma; LENGTH=5
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

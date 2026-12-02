@@ -1,0 +1,33 @@
+VOICE_01:: Crimson balances starlight moonbeams; crimson guides soft roads.
+VOICE_02:: CRIMSON BALANCES STARLIGHT MOONBEAMS; CRIMSON GUIDES SOFT ROADS.
+VOICE_03:: crimson balances starlight moonbeams; crimson guides soft roads.
+VOICE_04:: .sdaor tfos sediug nosmirc ;smaebnoom thgilrats secnalab nosmirC
+VOICE_05:: Pevzfba onynaprf fgneyvtug zbbaornzf; pevzfba thvqrf fbsg ebnqf.
+VOICE_06:: Q3JpbXNvbiBiYWxhbmNlcyBzdGFybGlnaHQgbW9vbmJlYW1zOyBjcmltc29uIGd1aWRlcyBzb2Z0IHJvYWRzLg==
+VOICE_07:: ioaaeaiooeaiouieooa
+VOICE_08:: Crmsn blncs strlght mnbms; crmsn gds sft rds.
+VOICE_09:: ASCII_SUM=6209; MOD1024=65
+VOICE_10:: CRC32(AC865F46)
+VOICE_11:: SHA256(bef366f9ecc015cdbfd2ffd0ab94331f36d6d4d3a4c431fd1905fa77e4d97b11)
+VOICE_12:: WORDS=8
+VOICE_13:: CHARS_TOTAL=64; CHARS_NO_SPACE=57
+VOICE_14:: BYTES_UTF8=64
+VOICE_15:: LETTERS=55; VOWELS=19; CONSONANTS=36
+VOICE_16:: {"compressed":"Crimsonbalancesstarlightmoonbeams;crimsonguidessoftroads.","length":57}
+VOICE_17:: WORD_LENGTHS=7,8,9,9,7,6,4,5
+VOICE_18:: UNIQUE_LETTERS=crimsonbaletghudf
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefghilmnorstu
+VOICE_20:: DIGITS=0; PUNCT=2
+VOICE_21:: WORDS_REVERSED -> roads soft guides crimson moonbeams starlight balances crimson
+VOICE_22:: TITLECASE -> Crimson Balances Starlight Moonbeams; Crimson Guides Soft Roads.
+VOICE_23:: ALTERNATING -> cRiMsOn bAlAnCeS sTaRlIgHt mOoNbEaMs; cRiMsOn gUiDeS sOfT rOaDs.
+VOICE_24:: LEET -> Cr1m50n b4l4nc35 574rl1gh7 m00nb34m5; cr1m50n gu1d35 50f7 r04d5.
+VOICE_25:: CONSONANTS -> Crmsnblncsstrlghtmnbmscrmsngdssftrds
+VOICE_26:: BIGRAMS -> crimson balances | balances starlight | starlight moonbeams | moonbeams crimson | crimson guides | guides soft | soft roads
+VOICE_27:: TRIGRAMS -> crimson balances starlight | balances starlight moonbeams | starlight moonbeams crimson | moonbeams crimson guides | crimson guides soft | guides soft roads
+VOICE_28:: {"word":"crimson","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"crimson balances","pivot":"moonbeams","tail":["guides","roads"]}
+VOICE_31:: LONGEST_WORD=starlight; LENGTH=9
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=50
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

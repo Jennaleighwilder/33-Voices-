@@ -1,0 +1,81 @@
+Produce exactly 33 lines.
+Each line must use the form VOICE_XX:: payload.
+Output VOICE_01 through VOICE_33 once each, in order.
+Do not add commentary, markdown, blank lines, notes, or explanations.
+
+Target sentence:
+X04: MiRrOr frames SILENT paths; mirror bends LOW light gently.
+
+Rule catalog: voices-lab.rules.v2
+Rules:
+VOICE_01: Emit `S` unchanged.
+VOICE_02: ASCII-uppercase every letter in `S`.
+VOICE_03: ASCII-lowercase every letter in `S`.
+VOICE_04: Reverse all ASCII bytes in `S`.
+VOICE_05: Apply ROT13 to ASCII letters; preserve all other bytes.
+VOICE_06: Base64-encode the UTF-8 bytes of `S` with the RFC 4648 standard alphabet, padding, and no wrapping.
+VOICE_07: Emit only vowels from `S`, lowercased, in original order.
+VOICE_08: Remove vowels from `S`; preserve every other byte and its case.
+VOICE_09: Emit `ASCII_SUM=<N>; MOD1024=<M>`, where `N` is the sum of all byte values and `M=N mod 1024`.
+VOICE_10: Emit `CRC32(<H>)`, where `H` is the eight-digit uppercase CRC-32/ISO-HDLC value produced by `zlib.crc32(S_bytes) & 0xffffffff`.
+VOICE_11: Emit `SHA256(<H>)`, where `H` is the 64-digit lowercase SHA-256 of `S_bytes`.
+VOICE_12: Emit `WORDS=<N>`, where `N` is the number of `WORD` matches.
+VOICE_13: Emit `CHARS_TOTAL=<N>; CHARS_NO_SPACE=<M>`, counting ASCII bytes and excluding only byte `0x20` for `M`.
+VOICE_14: Emit `BYTES_UTF8=<N>`, the UTF-8 byte length of `S`.
+VOICE_15: Emit `LETTERS=<L>; VOWELS=<V>; CONSONANTS=<C>` using the shared definitions.
+VOICE_16: Emit compact JSON with keys `compressed` then `length`; remove only ASCII spaces from `S`, and set `length` to the resulting byte length.
+VOICE_17: Emit `WORD_LENGTHS=<n1,n2,...>` using the letter lengths of `WORD` matches.
+VOICE_18: Emit `UNIQUE_LETTERS=<text>` containing first occurrences of lowercased letters in encounter order.
+VOICE_19: Emit `SORTED_UNIQUE_LETTERS=<text>` containing distinct lowercased letters in ASCII order.
+VOICE_20: Emit `DIGITS=<D>; PUNCT=<P>`, where digits match `[0-9]` and punctuation is every byte that is neither a letter, digit, nor ASCII space.
+VOICE_21: Emit `WORDS_REVERSED -> <text>` using `WORD` matches in reverse order, joined by one ASCII space and lowercased.
+VOICE_22: Emit `TITLECASE -> <text>` by uppercasing the first letter and lowercasing remaining letters in each `WORD`, preserving non-word bytes.
+VOICE_23: Emit `ALTERNATING -> <text>` by lowercasing even and uppercasing odd zero-based letter positions inside each `WORD`, resetting at each word and preserving non-word bytes.
+VOICE_24: Emit `LEET -> <text>` after case-insensitive replacements `a→4, e→3, i→1, o→0, s→5, t→7`; preserve all other bytes.
+VOICE_25: Emit `CONSONANTS -> <text>` containing only consonant letters from `S`, preserving case and order.
+VOICE_26: Emit `BIGRAMS -> <pair1 | pair2 | ...>` from lowercased `WORD` matches, with one space inside each pair and ` | ` between pairs.
+VOICE_27: Emit `TRIGRAMS -> <triple1 | triple2 | ...>` from lowercased `WORD` matches, with one space inside each triple and ` | ` between triples.
+VOICE_28: Find the first case-insensitive `WORD` value that occurs more than once. Emit compact JSON with keys `word` then `indexes`; `word` is lowercased and `indexes` contains every one-based occurrence index in encounter order.
+VOICE_29: Emit `PALINDROME=TRUE` or `PALINDROME=FALSE` after lowercasing and retaining only letters.
+VOICE_30: Emit compact JSON with keys `head`, `pivot`, then `tail`; `head` is lowercased words 1 and 2 joined by one space, `pivot` is lowercased word 4, and `tail` contains lowercased word 6 and the final word.
+VOICE_31: Emit `LONGEST_WORD=<word>; LENGTH=<N>` using the first longest lowercased `WORD` on ties.
+VOICE_32: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_33: Emit the literal payload `VERIFIED::RULES=33::COMPLETE`.
+
+Target reference output:
+VOICE_01:: MiRrOr frames SILENT paths; mirror bends LOW light gently.
+VOICE_02:: MIRROR FRAMES SILENT PATHS; MIRROR BENDS LOW LIGHT GENTLY.
+VOICE_03:: mirror frames silent paths; mirror bends low light gently.
+VOICE_04:: .yltneg thgil WOL sdneb rorrim ;shtap TNELIS semarf rOrRiM
+VOICE_05:: ZvEeBe senzrf FVYRAG cnguf; zveebe oraqf YBJ yvtug tragyl.
+VOICE_06:: TWlSck9yIGZyYW1lcyBTSUxFTlQgcGF0aHM7IG1pcnJvciBiZW5kcyBMT1cgbGlnaHQgZ2VudGx5Lg==
+VOICE_07:: ioaeieaioeoie
+VOICE_08:: MRrr frms SLNT pths; mrrr bnds LW lght gntly.
+VOICE_09:: ASCII_SUM=5205; MOD1024=85
+VOICE_10:: CRC32(D13539ED)
+VOICE_11:: SHA256(e82dab1fc4d77f19e9fcf4a04ec53f460bc58cdf91d55f6efc653d8cd13229c4)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=58; CHARS_NO_SPACE=50
+VOICE_14:: BYTES_UTF8=58
+VOICE_15:: LETTERS=48; VOWELS=13; CONSONANTS=35
+VOICE_16:: {"compressed":"MiRrOrframesSILENTpaths;mirrorbendsLOWlightgently.","length":50}
+VOICE_17:: WORD_LENGTHS=6,6,6,5,6,5,3,5,6
+VOICE_18:: UNIQUE_LETTERS=mirofaeslntphbdwgy
+VOICE_19:: SORTED_UNIQUE_LETTERS=abdefghilmnoprstwy
+VOICE_20:: DIGITS=0; PUNCT=2
+VOICE_21:: WORDS_REVERSED -> gently light low bends mirror paths silent frames mirror
+VOICE_22:: TITLECASE -> Mirror Frames Silent Paths; Mirror Bends Low Light Gently.
+VOICE_23:: ALTERNATING -> mIrRoR fRaMeS sIlEnT pAtHs; mIrRoR bEnDs lOw lIgHt gEnTlY.
+VOICE_24:: LEET -> M1Rr0r fr4m35 51L3N7 p47h5; m1rr0r b3nd5 L0W l1gh7 g3n7ly.
+VOICE_25:: CONSONANTS -> MRrrfrmsSLNTpthsmrrrbndsLWlghtgntly
+VOICE_26:: BIGRAMS -> mirror frames | frames silent | silent paths | paths mirror | mirror bends | bends low | low light | light gently
+VOICE_27:: TRIGRAMS -> mirror frames silent | frames silent paths | silent paths mirror | paths mirror bends | mirror bends low | bends low light | low light gently
+VOICE_28:: {"word":"mirror","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"mirror frames","pivot":"paths","tail":["bends","gently"]}
+VOICE_31:: LONGEST_WORD=mirror; LENGTH=6
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=46
+VOICE_33:: VERIFIED::RULES=33::COMPLETE
+
+Final instruction:
+Copy the target reference exactly and output only those 33 lines.

@@ -215,3 +215,29 @@ def verify_manifest(path: Path) -> VerificationResult:
         unexpected=unexpected,
         errors=tuple(errors),
     )
+
+
+def verify_nested_manifests(
+    path: Path,
+    nested_paths: tuple[str, ...],
+) -> VerificationResult:
+    root = path.resolve()
+    missing: list[str] = []
+    changed: list[str] = []
+    unexpected: list[str] = []
+    errors: list[str] = []
+    for relative in nested_paths:
+        nested = root / relative
+        result = verify_manifest(nested)
+        prefix = PurePosixPath(relative).as_posix().rstrip("/")
+        missing.extend(f"{prefix}/{item}" for item in result.missing)
+        changed.extend(f"{prefix}/{item}" for item in result.changed)
+        unexpected.extend(f"{prefix}/{item}" for item in result.unexpected)
+        errors.extend(f"{prefix}: {item}" for item in result.errors)
+    return VerificationResult(
+        valid=not missing and not changed and not unexpected and not errors,
+        missing=tuple(missing),
+        changed=tuple(changed),
+        unexpected=tuple(unexpected),
+        errors=tuple(errors),
+    )

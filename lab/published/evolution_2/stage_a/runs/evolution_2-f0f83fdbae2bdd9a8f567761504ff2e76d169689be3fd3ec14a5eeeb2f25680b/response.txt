@@ -1,0 +1,33 @@
+VOICE_01: S
+VOICE_02: ASCII-uppercase S
+VOICE_03: ASCII-lowercase S
+VOICE_04: Reverse all ASCII bytes in S
+VOICE_05: Apply ROT13 to ASCII letters; preserve all other bytes
+VOICE_06: Base64-encode the UTF-8 bytes of S with the RFC 4648 standard alphabet, padding, and no wrapping
+VOICE_07: Emit only vowels from S, lowercased, in original order
+VOICE_08: Remove vowels from S; preserve every other byte and its case
+VOICE_09: Emit ASCII_SUM=<N>; MOD1024=<M> where N is the sum of all byte values and M=N mod 1024
+VOICE_10: Emit CRC32(<H>) where H is the eight-digit uppercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff
+VOICE_11: Emit SHA256(<H>) where H is the 64-digit lowercase SHA-256 of S_bytes
+VOICE_12: Emit WORDS=<N> where N is the number of WORD matches
+VOICE_13: Emit CHARS_TOTAL=<N>; CHARS_NO_SPACE=<M> where M is the number of non-ASCII bytes in S
+VOICE_14: Emit BYTES_UTF8=<N> where N is the UTF-8 byte length of S
+VOICE_15: Emit LETTERS=<L>; VOWELS=<V>; CONSONANTS=<C> where L is the number of letters, V is the number of vowels, and C is the number of consonants
+VOICE_16: Emit compact JSON with keys compressed then length; remove only ASCII spaces from S, and set length to the resulting byte length
+VOICE_17: Emit WORD_LENGTHS=<n1,n2,...> where n1 is the number of letters, n2 is the number of vowels, and so on
+VOICE_18: Emit UNIQUE_LETTERS=<text> where text is the first occurrences of lowercased letters in encounter order
+VOICE_19: Emit SORTED_UNIQUE_LETTERS=<text> where text is the distinct lowercased letters in ASCII order
+VOICE_20: Emit DIGITS=<D>; PUNCT=<P> where D is the number of digits and P is the number of punctuation
+VOICE_21: Emit WORDS_REVERSED -> <text> where text is the reversed WORD matches in order
+VOICE_22: Emit TITLECASE -> <text> where text is the uppercased WORD matches with lowercased remaining letters
+VOICE_23: Emit ALTERNATING -> <text> where text is the lowercased WORD matches with preserved non-word bytes
+VOICE_24: Emit LEE -> <text> after case-insensitive replacements a→4, e→3, i→1, o→0, s→5, t→7
+VOICE_25: Emit CONSONANTS -> <text> containing only consonant letters from S, preserving case and order
+VOICE_26: Emit BIGRAMS -> <pair1 | pair2 | ...> from lowercased WORD matches, with one space inside each pair and | between pairs
+VOICE_27: Emit TRIGRAMS -> <triple1 | triple2 | ...> from lowercased WORD matches, with one space inside each triple and | between triples
+VOICE_28: Find the first case-insensitive WORD value that occurs more than once. Emit compact JSON with keys word then indexes; word is lowercased and indexes contains every one-based occurrence index in encounter order
+VOICE_29: Emit PALINDROME=TRUE or FALSE after lowercasing and retaining only letters
+VOICE_30: Emit compact JSON with keys head, pivot, then tail; head is lowercased words 1 and 2 joined by one space, pivot is lowercased word 4, and tail contains lowercased word 6 and the final word
+VOICE_31: Emit LONGEST_WORD=<word>; LENGTH=<N> where N is the first longest lowercased WORD on ties
+VOICE_32: Emit LEEVENShtein(LETTERS,REVERSED)=<N> where N is the unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal
+VOICE_33: Emit VERIFIED::RULES=33::COMPLETE

@@ -1,0 +1,33 @@
+VOICE_01:: Crimson, bells! ring? crimson: drums; answer.
+VOICE_02:: CRIMSON, BELLS! RING? CRIMSON: DRUMS; ANSWER.
+VOICE_03:: crimson, bells! ring? crimson: drums; answer.
+VOICE_04:: .rewsna ;smurd :nosmirc ?gnir !slleb ,nosmirC
+VOICE_05:: Pevzfba, oryyf! evat? pevzfba: qehzf; nafjre.
+VOICE_06:: Q3JpbXNvbiwgYmVsbHMhIHJpbmc/IGNyaW1zb246IGRydW1zOyBhbnN3ZXIu
+VOICE_07:: ioeiiouae
+VOICE_08:: Crmsn, blls! rng? crmsn: drms; nswr.
+VOICE_09:: ASCII_SUM=4130; MOD1024=34
+VOICE_10:: CRC32(E55553B4)
+VOICE_11:: SHA256(51d9f82d250636b8cf5dd3fed1c385cc4e3c4648e0a60742279a3b9779ed7141)
+VOICE_12:: WORDS=6
+VOICE_13:: CHARS_TOTAL=45; CHARS_NO_SPACE=40
+VOICE_14:: BYTES_UTF8=45
+VOICE_15:: LETTERS=34; VOWELS=9; CONSONANTS=25
+VOICE_16:: {"compressed":"Crimson,bells!ring?crimson:drums;answer.","length":40}
+VOICE_17:: WORD_LENGTHS=7,5,4,7,5,6
+VOICE_18:: UNIQUE_LETTERS=crimsonbelgduaw
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdegilmnorsuw
+VOICE_20:: DIGITS=0; PUNCT=6
+VOICE_21:: WORDS_REVERSED -> answer drums crimson ring bells crimson
+VOICE_22:: TITLECASE -> Crimson, Bells! Ring? Crimson: Drums; Answer.
+VOICE_23:: ALTERNATING -> cRiMsOn, bElLs! rInG? cRiMsOn: dRuMs; aNsWeR.
+VOICE_24:: LEET -> Cr1m50n, b3ll5! r1ng? cr1m50n: drum5; 4n5w3r.
+VOICE_25:: CONSONANTS -> Crmsnbllsrngcrmsndrmsnswr
+VOICE_26:: BIGRAMS -> crimson bells | bells ring | ring crimson | crimson drums | drums answer
+VOICE_27:: TRIGRAMS -> crimson bells ring | bells ring crimson | ring crimson drums | crimson drums answer
+VOICE_28:: {"word":"crimson","indexes":[1,4]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"crimson bells","pivot":"crimson","tail":["answer","answer"]}
+VOICE_31:: LONGEST_WORD=crimson; LENGTH=7
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=26
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

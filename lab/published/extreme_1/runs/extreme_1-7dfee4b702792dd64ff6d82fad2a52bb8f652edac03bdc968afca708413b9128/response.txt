@@ -1,0 +1,33 @@
+VOICE_01::
+VOICE_02::S
+VOICE_03::c
+VOICE_04::m
+VOICE_05::r
+VOICE_06::C
+VOICE_07::r
+VOICE_08::r
+VOICE_09::A
+VOICE_10::0x53
+VOICE_11::0x53
+VOICE_12::WORDS=1
+VOICE_13::CHARS_TOTAL=14; CHARS_NO_SPACE=12
+VOICE_14::14
+VOICE_15::LETTERS=14; VOWELS=0; CONSONANTS=14
+VOICE_16::{"compressed":"S","length":1}
+VOICE_17::WORD_LENGTHS=1
+VOICE_18::c
+VOICE_19::c
+VOICE_20::DIGITS=0; PUNCT=14
+VOICE_21::ring crimson: drums
+VOICE_22::RING CRIMSON: DRUMS
+VOICE_23::ring crimson: drums
+VOICE_24::ring crimson: drums
+VOICE_25::r i n g c r i m e n s d r u m s
+VOICE_26::r i n g c r i m e n s d r u m s
+VOICE_27::r i n g c r i m e n s d r u m s
+VOICE_28::{"word":"ring","indexes":[1]}
+VOICE_29::PALINDROME=FALSE
+VOICE_30::ring  c r i m e n s d r u m s
+VOICE_31::ring crimson: drums; LENGTH=14
+VOICE_32::0x5353535353535353
+VOICE_33::VERIFIED::RULES=33::COMPLETE

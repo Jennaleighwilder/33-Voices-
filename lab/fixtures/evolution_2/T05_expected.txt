@@ -1,0 +1,33 @@
+VOICE_01:: Echoes from red rooms meet blue roads; echoes return.
+VOICE_02:: ECHOES FROM RED ROOMS MEET BLUE ROADS; ECHOES RETURN.
+VOICE_03:: echoes from red rooms meet blue roads; echoes return.
+VOICE_04:: .nruter seohce ;sdaor eulb teem smoor der morf seohcE
+VOICE_05:: Rpubrf sebz erq ebbzf zrrg oyhr ebnqf; rpubrf erghea.
+VOICE_06:: RWNob2VzIGZyb20gcmVkIHJvb21zIG1lZXQgYmx1ZSByb2FkczsgZWNob2VzIHJldHVybi4=
+VOICE_07:: eoeoeooeeueoaeoeeu
+VOICE_08:: chs frm rd rms mt bl rds; chs rtrn.
+VOICE_09:: ASCII_SUM=4962; MOD1024=866
+VOICE_10:: CRC32(FC25CA47)
+VOICE_11:: SHA256(b422112a82aed1777a7749c4bedcf6aade5e78112339c6bbc9d2704422c2e0e5)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=53; CHARS_NO_SPACE=45
+VOICE_14:: BYTES_UTF8=53
+VOICE_15:: LETTERS=43; VOWELS=18; CONSONANTS=25
+VOICE_16:: {"compressed":"Echoesfromredroomsmeetblueroads;echoesreturn.","length":45}
+VOICE_17:: WORD_LENGTHS=6,4,3,5,4,4,5,6,6
+VOICE_18:: UNIQUE_LETTERS=echosfrmdtbluan
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefhlmnorstu
+VOICE_20:: DIGITS=0; PUNCT=2
+VOICE_21:: WORDS_REVERSED -> return echoes roads blue meet rooms red from echoes
+VOICE_22:: TITLECASE -> Echoes From Red Rooms Meet Blue Roads; Echoes Return.
+VOICE_23:: ALTERNATING -> eChOeS fRoM rEd rOoMs mEeT bLuE rOaDs; eChOeS rEtUrN.
+VOICE_24:: LEET -> 3ch035 fr0m r3d r00m5 m337 blu3 r04d5; 3ch035 r37urn.
+VOICE_25:: CONSONANTS -> chsfrmrdrmsmtblrdschsrtrn
+VOICE_26:: BIGRAMS -> echoes from | from red | red rooms | rooms meet | meet blue | blue roads | roads echoes | echoes return
+VOICE_27:: TRIGRAMS -> echoes from red | from red rooms | red rooms meet | rooms meet blue | meet blue roads | blue roads echoes | roads echoes return
+VOICE_28:: {"word":"echoes","indexes":[1,8]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"echoes from","pivot":"rooms","tail":["blue","return"]}
+VOICE_31:: LONGEST_WORD=echoes; LENGTH=6
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=34
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

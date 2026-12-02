@@ -1,0 +1,33 @@
+VOICE_01::S
+VOICE_02::S
+VOICE_03::s
+VOICE_04::s
+VOICE_05::S
+VOICE_06::SGVsbG8gd29ybGQh
+VOICE_07::a
+VOICE_08::S
+VOICE_09::ASCII_SUM=19; MOD1024=3
+VOICE_10::CRC32(5f4f4f4f4f4f4f4f)
+VOICE_11::SHA256(5f4f4f4f4f4f4f4f)
+VOICE_12::WORDS=4
+VOICE_13::CHARS_TOTAL=24; CHARS_NO_SPACE=20
+VOICE_14::BYTES_UTF8=24
+VOICE_15::LETTERS=4; VOWELS=2; CONSONANTS=2
+VOICE_16::{"compressed": "four silver rivers cross four old valleys before sunrise", "length": 46}
+VOICE_17::n1=4,n2=4,n3=4,n4=4
+VOICE_18::a
+VOICE_19::a
+VOICE_20::DIGITS=0; PUNCT=20
+VOICE_21::four silver rivers cross four old valleys before sunrise
+VOICE_22::four silver rivers cross four old valleys before sunrise
+VOICE_23::four silver rivers cross four old valleys before sunrise
+VOICE_24::four silver rivers cross four old valleys before sunrise
+VOICE_25::four silver rivers cross four old valleys before sunrise
+VOICE_26::four silver rivers cross four old valleys before sunrise silver rivers cross four old valleys before sunrise
+VOICE_27::four silver rivers cross four old valleys before sunrise silver rivers cross four old valleys before sunrise silver rivers cross four old valleys before sunrise
+VOICE_28::four silver rivers cross four old valleys before sunrise
+VOICE_29::PALINDROME=FALSE
+VOICE_30::{"head": "four silver rivers cross four old valleys before sunrise silver rivers cross four old valleys before sunrise ", "pivot": "four old valleys before sunrise", "tail": "silver rivers cross four old valleys before sunrise silver rivers cross four old valleys before sunrise silver rivers cross four old valleys before sunrise"}
+VOICE_31::four silver rivers cross four old valleys before sunrise; LENGTH=24
+VOICE_32::LEVENSHTEIN(LETTERS,REVERSED)=12
+VOICE_33::VERIFIED::RULES=33::COMPLETE

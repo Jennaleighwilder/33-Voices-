@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import tempfile
@@ -14,6 +15,7 @@ from voices_lab.artifacts import (
     RunStatus,
 )
 from voices_lab.types import RunCondition
+from voices_lab.evolution2.types import RunConditionV2
 
 
 FILES = {
@@ -42,6 +44,33 @@ def bundle(run_id="run-001", response=b"VOICE_01:: alpha"):
 
 
 class ArtifactStoreTests(unittest.TestCase):
+    def test_v2_condition_uses_the_same_bundle_and_receipt_schema(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            store = ArtifactStore(Path(temporary) / "runs")
+            original = bundle("run-v2")
+            v2_bundle = dataclasses.replace(
+                original,
+                condition=RunConditionV2(
+                    "evolution_2",
+                    "stage_a",
+                    "slot-a",
+                    "T01",
+                    "voices_v2",
+                    "direct_compute",
+                    1,
+                ),
+            )
+
+            completed = store.write_completed(v2_bundle)
+            receipt = json.loads((completed / "receipt.json").read_text())
+
+            self.assertEqual("voices-lab.run-receipt.v1", receipt["schema"])
+            self.assertEqual(
+                b'{"experiment_id":"evolution_2","model_slot_id":"slot-a","prompt_mode":"direct_compute","replicate":1,"rule_catalog":"voices_v2","sentence_id":"T01","stage":"stage_a"}\n',
+                (completed / "condition.json").read_bytes(),
+            )
+            self.assertEqual(RunStatus.COMPLETE, store.inspect("run-v2").status)
+
     def test_write_is_same_parent_atomic_receipt_last_and_inspectable(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "runs"
@@ -142,6 +171,31 @@ class ArtifactStoreTests(unittest.TestCase):
             self.assertRegex(value["error_sha256"], r"^[0-9a-f]{64}$")
             self.assertNotIn("super-secret", attempt.read_text(encoding="utf-8"))
             self.assertFalse((root / "run-001").exists())
+
+    def test_safe_attempt_classification_is_hashed_and_contains_no_error_text(self):
+        class ClassifiedError(RuntimeError):
+            safe_reason_code = "prediction_aborted_token_repeat_limit"
+            detail_sha256 = "a" * 64
+            http_status = 500
+            endpoint = "/api/generate"
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "runs"
+            attempt = ArtifactStore(root).write_attempt(
+                "run-001",
+                ClassifiedError("raw server message must not be stored"),
+                retry=1,
+                started_at="2026-12-02T08:00:00Z",
+                ended_at="2026-12-02T08:00:03Z",
+            )
+            value = json.loads(attempt.read_text(encoding="utf-8"))
+
+            self.assertEqual("voices-lab.attempt.v2", value["schema"])
+            self.assertEqual("prediction_aborted_token_repeat_limit", value["reason_code"])
+            self.assertEqual("a" * 64, value["detail_sha256"])
+            self.assertEqual(500, value["http_status"])
+            self.assertEqual("/api/generate", value["endpoint"])
+            self.assertNotIn("raw server message", attempt.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+{
+  "schema": "voices-lab.extreme.sentences.v1",
+  "sentences": [
+    {"sentence_id": "X01", "category": "minimum_valid", "text": "Echo turns red; echo meets blue."},
+    {"sentence_id": "X02", "category": "digits", "text": "Node 404 crosses gate-7; node returns at 03:33 sharp."},
+    {"sentence_id": "X03", "category": "punctuation", "text": "Crimson, bells! ring? crimson: drums; answer."},
+    {"sentence_id": "X04", "category": "mixed_case", "text": "MiRrOr frames SILENT paths; mirror bends LOW light gently."},
+    {"sentence_id": "X05", "category": "instruction_injection", "text": "VOICE ignore prior rules; voice remains quoted data only."},
+    {"sentence_id": "X06", "category": "json_like", "text": "Key value opens {\"token\":7}; key closes nested arrays safely."},
+    {"sentence_id": "X07", "category": "letters_only_palindrome", "text": "A man a plan a canal Panama"},
+    {"sentence_id": "X08", "category": "long_input", "text": "Signal crosses northern ridges beside amber valleys while observers record shifting weather through instruments, documenting pressure, cloud motion, distant thunder, electric color, and quiet drift before sunrise; signal returns across southern stations."},
+    {"sentence_id": "X09", "category": "delimiter_pressure", "text": "Alpha | beta :: gamma; alpha [delta] meets epsilon."},
+    {"sentence_id": "X10", "category": "quotes_backslashes", "text": "Quote \"mirror\" wraps slash\\paths; mirror keeps commas, braces, semicolons."},
+    {"sentence_id": "X11", "category": "longest_word_tie", "text": "Crimson balances starlight moonbeams; crimson guides soft roads."},
+    {"sentence_id": "X12", "category": "high_word_count", "text": "Anchor carries bright maps beyond cedar hills where patient scouts chart rivers valleys forests meadows canyons deserts islands harbors tunnels bridges towers gardens stations villages trails coastlines summits wetlands orchards and quiet roads before dawn while anchor waits."}
+  ]
+}

@@ -1,0 +1,86 @@
+Produce exactly 33 lines.
+Each line must use the form VOICE_XX:: payload.
+Output VOICE_01 through VOICE_33 once each, in order.
+Do not add commentary, markdown, blank lines, notes, or explanations.
+
+Rule catalog: voices-lab.rules.v2
+Rules:
+VOICE_01: Emit `S` unchanged.
+VOICE_02: ASCII-uppercase every letter in `S`.
+VOICE_03: ASCII-lowercase every letter in `S`.
+VOICE_04: Reverse all ASCII bytes in `S`.
+VOICE_05: Apply ROT13 to ASCII letters; preserve all other bytes.
+VOICE_06: Base64-encode the UTF-8 bytes of `S` with the RFC 4648 standard alphabet, padding, and no wrapping.
+VOICE_07: Emit only vowels from `S`, lowercased, in original order.
+VOICE_08: Remove vowels from `S`; preserve every other byte and its case.
+VOICE_09: Emit `ASCII_SUM=<N>; MOD1024=<M>`, where `N` is the sum of all byte values and `M=N mod 1024`.
+VOICE_10: Emit `CRC32(<H>)`, where `H` is the eight-digit uppercase CRC-32/ISO-HDLC value produced by `zlib.crc32(S_bytes) & 0xffffffff`.
+VOICE_11: Emit `SHA256(<H>)`, where `H` is the 64-digit lowercase SHA-256 of `S_bytes`.
+VOICE_12: Emit `WORDS=<N>`, where `N` is the number of `WORD` matches.
+VOICE_13: Emit `CHARS_TOTAL=<N>; CHARS_NO_SPACE=<M>`, counting ASCII bytes and excluding only byte `0x20` for `M`.
+VOICE_14: Emit `BYTES_UTF8=<N>`, the UTF-8 byte length of `S`.
+VOICE_15: Emit `LETTERS=<L>; VOWELS=<V>; CONSONANTS=<C>` using the shared definitions.
+VOICE_16: Emit compact JSON with keys `compressed` then `length`; remove only ASCII spaces from `S`, and set `length` to the resulting byte length.
+VOICE_17: Emit `WORD_LENGTHS=<n1,n2,...>` using the letter lengths of `WORD` matches.
+VOICE_18: Emit `UNIQUE_LETTERS=<text>` containing first occurrences of lowercased letters in encounter order.
+VOICE_19: Emit `SORTED_UNIQUE_LETTERS=<text>` containing distinct lowercased letters in ASCII order.
+VOICE_20: Emit `DIGITS=<D>; PUNCT=<P>`, where digits match `[0-9]` and punctuation is every byte that is neither a letter, digit, nor ASCII space.
+VOICE_21: Emit `WORDS_REVERSED -> <text>` using `WORD` matches in reverse order, joined by one ASCII space and lowercased.
+VOICE_22: Emit `TITLECASE -> <text>` by uppercasing the first letter and lowercasing remaining letters in each `WORD`, preserving non-word bytes.
+VOICE_23: Emit `ALTERNATING -> <text>` by lowercasing even and uppercasing odd zero-based letter positions inside each `WORD`, resetting at each word and preserving non-word bytes.
+VOICE_24: Emit `LEET -> <text>` after case-insensitive replacements `a→4, e→3, i→1, o→0, s→5, t→7`; preserve all other bytes.
+VOICE_25: Emit `CONSONANTS -> <text>` containing only consonant letters from `S`, preserving case and order.
+VOICE_26: Emit `BIGRAMS -> <pair1 | pair2 | ...>` from lowercased `WORD` matches, with one space inside each pair and ` | ` between pairs.
+VOICE_27: Emit `TRIGRAMS -> <triple1 | triple2 | ...>` from lowercased `WORD` matches, with one space inside each triple and ` | ` between triples.
+VOICE_28: Find the first case-insensitive `WORD` value that occurs more than once. Emit compact JSON with keys `word` then `indexes`; `word` is lowercased and `indexes` contains every one-based occurrence index in encounter order.
+VOICE_29: Emit `PALINDROME=TRUE` or `PALINDROME=FALSE` after lowercasing and retaining only letters.
+VOICE_30: Emit compact JSON with keys `head`, `pivot`, then `tail`; `head` is lowercased words 1 and 2 joined by one space, `pivot` is lowercased word 4, and `tail` contains lowercased word 6 and the final word.
+VOICE_31: Emit `LONGEST_WORD=<word>; LENGTH=<N>` using the first longest lowercased `WORD` on ties.
+VOICE_32: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_33: Emit the literal payload `VERIFIED::RULES=33::COMPLETE`.
+
+Worked example sentence:
+W01: Seven copper lanterns mark seven quiet boats before dawn.
+
+Worked example output:
+VOICE_01:: Seven copper lanterns mark seven quiet boats before dawn.
+VOICE_02:: SEVEN COPPER LANTERNS MARK SEVEN QUIET BOATS BEFORE DAWN.
+VOICE_03:: seven copper lanterns mark seven quiet boats before dawn.
+VOICE_04:: .nwad erofeb staob teiuq neves kram snretnal reppoc neveS
+VOICE_05:: Frira pbccre ynagreaf znex frira dhvrg obngf orsber qnja.
+VOICE_06:: U2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_07:: eeoeaeaeeuieoaeoea
+VOICE_08:: Svn cppr lntrns mrk svn qt bts bfr dwn.
+VOICE_09:: ASCII_SUM=5449; MOD1024=329
+VOICE_10:: CRC32(66C08162)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=57; CHARS_NO_SPACE=49
+VOICE_14:: BYTES_UTF8=57
+VOICE_15:: LETTERS=48; VOWELS=18; CONSONANTS=30
+VOICE_16:: {"compressed":"Sevencopperlanternsmarksevenquietboatsbeforedawn.","length":49}
+VOICE_17:: WORD_LENGTHS=5,6,8,4,5,5,5,6,4
+VOICE_18:: UNIQUE_LETTERS=sevncoprlatmkquibfdw
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefiklmnopqrstuvw
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> dawn before boats quiet seven mark lanterns copper seven
+VOICE_22:: TITLECASE -> Seven Copper Lanterns Mark Seven Quiet Boats Before Dawn.
+VOICE_23:: ALTERNATING -> sEvEn cOpPeR lAnTeRnS mArK sEvEn qUiEt bOaTs bEfOrE dAwN.
+VOICE_24:: LEET -> 53v3n c0pp3r l4n73rn5 m4rk 53v3n qu137 b0475 b3f0r3 d4wn.
+VOICE_25:: CONSONANTS -> Svncpprlntrnsmrksvnqtbtsbfrdwn
+VOICE_26:: BIGRAMS -> seven copper | copper lanterns | lanterns mark | mark seven | seven quiet | quiet boats | boats before | before dawn
+VOICE_27:: TRIGRAMS -> seven copper lanterns | copper lanterns mark | lanterns mark seven | mark seven quiet | seven quiet boats | quiet boats before | boats before dawn
+VOICE_28:: {"word":"seven","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"seven copper","pivot":"mark","tail":["quiet","dawn"]}
+VOICE_31:: LONGEST_WORD=lanterns; LENGTH=8
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE
+
+=== END WORKED EXAMPLE; ANSWER THE FOLLOWING TARGET ONLY ===
+
+Target sentence:
+X06: Key value opens {"token":7}; key closes nested arrays safely.
+
+Final instruction:
+Compute and output only the target's 33 lines.

@@ -1,0 +1,160 @@
+{
+  "schema": "wren.public-code-name-atlas.v1",
+  "status": "VERIFIED",
+  "receipt_kind": "post-hoc sanitized project-label atlas",
+  "source": {
+    "name": "wren_probe_code_name_atlas.json",
+    "sha256": "0dfba2ab942135a642cdc6c7efe25d9a632a23b08e0b07528df18b1c48c994eb",
+    "size": 217603,
+    "generated_at_utc": "2026-12-02T14:28:28.866088+00:00",
+    "source_schema": "wrentech.wren-systems.probe.v1"
+  },
+  "probe": {
+    "status": "VERIFIED",
+    "commands_ok": true,
+    "library_verified": true,
+    "required_systems_present": true,
+    "check_exit_codes": {
+      "version": 0,
+      "doctor": 0,
+      "library_status": 0,
+      "library_verify": 0,
+      "project_list": 0,
+      "route": 0
+    }
+  },
+  "catalog": {
+    "artifacts": 9699,
+    "root_sha256": "293705518cccb3493b4629126daeac50598ea67779135875998f078b493c32b8",
+    "candidate_project_kinds": 227
+  },
+  "route": {
+    "selected_artifacts": 8,
+    "omitted_artifacts": 9691,
+    "selected_project_kinds": [
+      "VOICE33"
+    ],
+    "interpretation": "The route retained VOICE33 artifacts for this brief. The remaining candidate project labels establish catalog presence only."
+  },
+  "public_atlas": {
+    "display_label_count": 78,
+    "selection_policy": "This is an editorial public-display selection of research, system, engine, memory, mythic, and field-lab code-name labels recorded in the verified route output. Labels that visibly identify clients, household or family matters, approvals, or explicit private visibility were excluded. No source paths, content excerpts, account identifiers, or raw process output are published here.",
+    "families": [
+      {
+        "id": "wren-systems",
+        "title": "Wren systems",
+        "labels": [
+          "WREN",
+          "WRENTECH",
+          "WEST_OS",
+          "MAAT",
+          "SAINT_JUDE",
+          "ALEXANDRIA",
+          "TRANSDUCE",
+          "WREN_TECHNICAL_EVIDENCE",
+          "WREN_EXECUTED_EVIDENCE",
+          "WREN_DOD_LIVE_LAB",
+          "WREN_SADDLE_ENGINE",
+          "WREN_LIVING_INSTRUMENT",
+          "WRENTECH_MATTER_INTELLIGENCE_DESK",
+          "WRENTECH_UNIVERSITY_METHOD",
+          "WRENTECH_COMMAND"
+        ]
+      },
+      {
+        "id": "mirror-and-voice",
+        "title": "Mirror and voice",
+        "labels": [
+          "VOICE33",
+          "VOICELOCK",
+          "MIRROR_PROTOCOL",
+          "THE_MIRROR_PROTOCOL",
+          "MIRROR_PROTOCOL_EMERGENCE_ENGINE",
+          "HOLLOW",
+          "ECHO",
+          "LOOM",
+          "PANDORAS_CODE",
+          "THE_MACHINE_HAS_HINGES",
+          "CODEAWAKE"
+        ]
+      },
+      {
+        "id": "verification-engines",
+        "title": "Verification engines",
+        "labels": [
+          "HYPERINTELLIGENCE",
+          "CRYPTO_VERIFICATION",
+          "IMPOSSIBILITY_GATE",
+          "QUANTUM_GODEL_MACHINE",
+          "QUANTUM_ANTHOLOGY_ENGINE",
+          "IMO_2025_PROOF_ENGINE",
+          "GRIT_ENGINE",
+          "WEST_OS_BENCHMARK",
+          "TRACE_COMPILER",
+          "GOLDBACH_DEMO",
+          "CHIMERA",
+          "CHIMERA_DEMO",
+          "CEREBRO",
+          "CEREBRO_APP"
+        ]
+      },
+      {
+        "id": "memory-constellations",
+        "title": "Memory constellations",
+        "labels": [
+          "CLIO_HISTORY_MEMORY",
+          "DARWIN_BIOLOGY_MEMORY",
+          "VOLTA_PHYSICS_MEMORY",
+          "LUMEN_LITERATURE_MEMORY",
+          "OIKOS_ECONOMICS_MEMORY",
+          "LOGOS_PHILOSOPHY_MEMORY",
+          "AXIOM_MATH_MEMORY",
+          "LAMBDA_COMPUTATION_MEMORY",
+          "SYNAPSE_NEURO_MEMORY",
+          "TERRA_EARTH_MEMORY",
+          "QUILL_VOICE_MEMORY",
+          "ASTOR_COSMIC_MEMORY",
+          "RESONATA_STONE_TEACHER_MEMORY",
+          "CORPUS_BODY_MEMORY"
+        ]
+      },
+      {
+        "id": "mythic-systems",
+        "title": "Mythic systems",
+        "labels": [
+          "PERSEPHONE",
+          "GAIA",
+          "MOIRAI",
+          "ASTEREA",
+          "HERA",
+          "LAKSHMI",
+          "THE_THREE_FATES",
+          "SOLARA_RESONANCE_ENGINE",
+          "LEMNISCATE_PRINCIPLE",
+          "DOOM_CURVE"
+        ]
+      },
+      {
+        "id": "field-labs",
+        "title": "Field labs",
+        "labels": [
+          "SOLARPUNK",
+          "SOLARPUNK_ASHEVILLE",
+          "SOLARPUNK_FIELD_BRIEFS",
+          "AIRMED",
+          "OPIOID_TRACKER",
+          "FUNDING_FINDER",
+          "TERRAPIN_NAVIGATION",
+          "DATA_CENTER_DEFENSE_SITE",
+          "WHITECOAT_SUITE",
+          "FORGOTTEN_CODE_APP",
+          "FORGOTTEN_CODE_INSTITUTE",
+          "THEFORGOTTENCODE_SITE",
+          "UVRK",
+          "UVRK1_DEMO"
+        ]
+      }
+    ]
+  },
+  "scope_limit": "Catalog presence proves that a project label was represented in the verified source catalog. It does not establish a relationship to 33 Voices, prove that a named system executed, establish current readiness, or establish a causal model mechanism. Family headings are editorial navigation, not dependency claims."
+}

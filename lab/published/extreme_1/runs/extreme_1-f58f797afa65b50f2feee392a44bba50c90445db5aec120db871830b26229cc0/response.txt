@@ -1,0 +1,33 @@
+VOICE_01:: S
+VOICE_02:: s
+VOICE_03:: s
+VOICE_04:: .P
+VOICE_05:: mrR frsS; mrR bndg lgt gntly.
+VOICE_06:: cG9wZXI=
+VOICE_07:: ss
+VOICE_08:: sss
+VOICE_09:: ASCII_SUM=123; MOD1024=15
+VOICE_10:: CRC32(0x1a5f4d4c)
+VOICE_11:: SHA256(0x1a5f4d4c)
+VOICE_12:: WORDS=4
+VOICE_13:: CHARS_TOTAL=19; CHARS_NO_SPACE=17
+VOICE_14:: BYTES_UTF8=19
+VOICE_15:: LETTERS=19; VOWELS=6; CONSONANTS=13
+VOICE_16:: {"compressed":"s","length":19}
+VOICE_17:: WORD_LENGTHS=1 1 1 2 1 1
+VOICE_18:: UNIQUE_LETTERS=aeirsstt
+VOICE_19:: SORTED_UNIQUE_LETTERS=aestrstt
+VOICE_20:: DIGITS=0; PUNCT=32
+VOICE_21:: WORDS_REVERSED -> s t s
+VOICE_22:: titlecase -> S T S
+VOICE_23:: alternating -> s t s
+VOICE_24:: leet -> s t s
+VOICE_25:: consonants -> sst
+VOICE_26:: bigrams -> sr rs
+VOICE_27:: trigrams -> rrs rss
+VOICE_28:: {"word":"s","indexes":[1,2,3,4,5,6]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: head->s t s; pivot->t; tail->s
+VOICE_31:: LONGEST_WORD=t; LENGTH=1
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=1
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

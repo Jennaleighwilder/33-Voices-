@@ -1,0 +1,33 @@
+VOICE_01:: At noon twelve quiet engines align; quiet bells answer west.
+VOICE_02:: AT NOON TWELVE QUIET ENGINES ALIGN; QUIET BELLS ANSWER WEST.
+VOICE_03:: at noon twelve quiet engines align; quiet bells answer west.
+VOICE_04:: .htd gninuq ytnelg egnitqet neknoq ytnelg elbqiq tsetnaw
+VOICE_05:: T2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_06:: A2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_07:: at noon twelve qtnq engnst algn; qtnq bls nsnrset wst.
+VOICE_08:: Tn no wn ttw lq qtnq engnst algn; qtnq bls nsnrset wst.
+VOICE_09:: ASCII_SUM=5437; MOD1024=327
+VOICE_10:: CRC32(66C08162)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=57; CHARS_NO_SPACE=49
+VOICE_14:: BYTES_UTF8=57
+VOICE_15:: LETTERS=48; VOWELS=18; CONSONANTS=30
+VOICE_16:: {"compressed":"Atnoontwelvecqtnqengnstaqlgn;qtnqblsnrsntsetwst.","length":49}
+VOICE_17:: WORD_LENGTHS=5,6,8,4,5,5,5,6,4
+VOICE_18:: UNIQUE_LETTERS=atnoontwelvecqtnqengnstaqlgnrsntsetwst
+VOICE_19:: SORTED_UNIQUE_LETTERS=aecdfghilmnopqrstvwxy
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> west answer bells quiet align engines twelve noon at
+VOICE_22:: TITLECASE -> At Noon Twelve Quiet Engines Align; Quiet Bells Answer West.
+VOICE_23:: ALTERNATING -> aT NOON TWELVE QTNQ ENGNST ALGN; QTNQ BLS NSNRSET WST.
+VOICE_24:: LEET -> 53t 66C08162
+VOICE_25:: CONSONANTS -> Tnnoontwelvecqtnqengnstaqlgnrsntsetwst
+VOICE_26:: BIGRAMS -> at noon | noon twelve | twelve quiet | quiet engines | engines align | align; | ;quiet | ;bells | bells answer | answer west
+VOICE_27:: TRIGRAMS -> at noon twel | noon twelve qtnq | twelve quiet en | quiet engines al | engines align ne | align; quiet a | ;quiet bells a | ;bells answer w | ;answer west e
+VOICE_28:: {"word":"at","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"at noon twelvecqtnqengnstaqlgnrsntsetwst","pivot":"","tail":["quiet","west"]}
+VOICE_31:: LONGEST_WORD=twelve; LENGTH=8
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

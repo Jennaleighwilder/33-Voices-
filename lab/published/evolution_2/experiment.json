@@ -1,0 +1,134 @@
+{
+  "schema": "voices-lab.experiment.v2",
+  "experiment_id": "evolution_2",
+  "bridge": {
+    "sentence_id": "E1",
+    "sentence": "The Mirror Protocol binds origin and reflection into coherent signal.",
+    "rule_catalog": "voices_v1"
+  },
+  "files": {
+    "rules_v1": "rules/voices_v1.json",
+    "rules_v2": "rules/voices_v2.json",
+    "sentences": "sentences.json"
+  },
+  "stages": {
+    "stage_a": {
+      "sentence_ids": [
+        "E1",
+        "T01"
+      ],
+      "prompt_modes": [
+        "copy_control",
+        "direct_compute"
+      ]
+    },
+    "stage_b": {
+      "sentence_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "prompt_modes": [
+        "copy_control",
+        "direct_compute",
+        "label_scaffold",
+        "one_shot_transfer"
+      ]
+    }
+  },
+  "factors": {
+    "replicates": 3
+  },
+  "decoding": {
+    "temperature": 0,
+    "seed": 33,
+    "num_predict": 2048,
+    "num_ctx": 16384,
+    "stream": false,
+    "stop": []
+  },
+  "models": [
+    {
+      "slot_id": "llama-3.2-1b-instruct-q8_0",
+      "family": "Llama",
+      "tier": "small",
+      "repository_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "weight_type": "instruct",
+      "quantization": "Q8_0",
+      "runtime_name": "voices-lab/e2-llama-3.2-1b-instruct-q8_0"
+    },
+    {
+      "slot_id": "llama-3.2-3b-instruct-q8_0",
+      "family": "Llama",
+      "tier": "medium",
+      "repository_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "weight_type": "instruct",
+      "quantization": "Q8_0",
+      "runtime_name": "voices-lab/e2-llama-3.2-3b-instruct-q8_0"
+    },
+    {
+      "slot_id": "qwen2.5-1.5b-instruct-q8_0",
+      "family": "Qwen",
+      "tier": "small",
+      "repository_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "weight_type": "instruct",
+      "quantization": "Q8_0",
+      "runtime_name": "voices-lab/e2-qwen2.5-1.5b-instruct-q8_0"
+    },
+    {
+      "slot_id": "qwen2.5-3b-instruct-q8_0",
+      "family": "Qwen",
+      "tier": "medium",
+      "repository_id": "Qwen/Qwen2.5-3B-Instruct",
+      "weight_type": "instruct",
+      "quantization": "Q8_0",
+      "runtime_name": "voices-lab/e2-qwen2.5-3b-instruct-q8_0"
+    },
+    {
+      "slot_id": "gemma-3-1b-it-q8_0",
+      "family": "Gemma",
+      "tier": "small",
+      "repository_id": "google/gemma-3-1b-it",
+      "weight_type": "instruct",
+      "quantization": "Q8_0",
+      "runtime_name": "voices-lab/e2-gemma-3-1b-it-q8_0"
+    },
+    {
+      "slot_id": "gemma-3-4b-it-q8_0",
+      "family": "Gemma",
+      "tier": "medium",
+      "repository_id": "google/gemma-3-4b-it",
+      "weight_type": "instruct",
+      "quantization": "Q8_0",
+      "runtime_name": "voices-lab/e2-gemma-3-4b-it-q8_0"
+    }
+  ],
+  "selection": {
+    "label_recall_min": 0.9,
+    "exact_payload_min": 0.25
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "text": "Copy-control exact-payload rate is not lower than direct-compute in every repeatable Stage A model/probe pair and is strictly higher in at least one pair."
+    },
+    {
+      "id": "H2",
+      "text": "Within each family, the medium-tier T01/direct-compute condition does not reduce structural compliance or exact-payload rate relative to the small tier, and improves at least one metric in at least one family."
+    },
+    {
+      "id": "H3",
+      "text": "Across repeatable Stage B model/sentence pairs, label-scaffold does not reduce label recall or structural compliance relative to direct-compute, and improves at least one metric in at least one pair."
+    },
+    {
+      "id": "H4",
+      "text": "Across repeatable Stage B model/sentence pairs, one-shot-transfer does not reduce exact-payload rate relative to direct-compute, and improves it in at least one pair."
+    },
+    {
+      "id": "H5",
+      "text": "At least one selected model produces a repeatable exact response in direct-compute mode for at least four of the five v2 target sentences."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+S:: The Mirror Protocol binds origin and reflection into coherent signal.
+S:: sTLMOPHPPKUOIBNDSNIEE:: ASCII-lowercase every letter in S.
+S:: sTLMOPHPPKUOIBNDSNIEE:: ASCII-uppercase every letter in S.
+S:: EDPMOPHPPKUOIBNDSNIEE:: Reverse all ASCII bytes in S.
+S:: SMTLPHPPKUOIBNDSNIEE:: Apply ROT13 to ASCII letters; preserve all other bytes.
+S:: cGxjZm9sb2c=: Base64-encode the UTF-8 bytes of S with the RFC 4648 standard alphabet, padding, and no wrapping.
+S:: E:: Emit only vowels from S, lowercased, in original order.
+S:: E:: Remove vowels from S; preserve every other byte and its case.
+S:: ASCII_SUM=152; MOD1024=137:: Emit `ASCII_SUM=<N>; MOD1024=<M>`, where N is the sum of all byte values and M=N mod 1024.
+S:: CRC32(69853452):: Emit `CRC32(<H>)`, where H is the eight-digit uppercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff.
+S:: SHA256(7d1f8a9c5e9b4f8a9c5e9b4f):: Emit `SHA256(<H>)`, where H is the 64-digit lowercase SHA-256 of S_bytes.
+S:: WORDS=3:: Emit `WORDS=<N>`, where N is the number of WORD matches.
+S:: CHARS_TOTAL=18; CHARS_NO_SPACE=14:: Emit `CHARS_TOTAL=<N>; CHARS_NO_SPACE=<M>`, counting ASCII bytes and excluding only byte 0x20 for M.
+S:: BYTES_UTF8=18:: Emit `BYTES_UTF8=<N>`, the UTF-8 byte length of S.
+S:: LETTERS=18; VOWELS=6; CONSONANTS=12:: Emit `LETTERS=<L>; VOWELS=<V>; CONSONANTS=<C>` using the shared definitions.
+S:: {"compressed": false, "length": 18}:: Emit compact JSON with keys compressed then length; remove only ASCII spaces from S, and set length to the resulting byte length.
+S:: WORD_LENGTHS=4,5,6:: Emit `WORD_LENGTHS=<n1,n2,...>` using the letter lengths of WORD matches.
+S:: UNIQUE_LETTERS=e,i,o,s,t:: Emit `UNIQUE_LETTERS=<text>` containing first occurrences of lowercased letters in encounter order.
+S:: SORTED_UNIQUE_LETTERS=eiost:: Emit `SORTED_UNIQUE_LETTERS=<text>` containing distinct lowercased letters in ASCII order.
+S:: DIGITS=0; PUNCT=: Emit `DIGITS=<D>; PUNCT=<P>`, where digits match [0-9] and punctuation is every byte that is neither a letter, digit, nor ASCII space.
+S:: WORDS_REVERSED -> eio s tlmophppkubn dsniee:: Emit `WORDS_REVERSED -> <text>` using WORD matches in reverse order, joined by one ASCII space and lowercased.
+S:: TITLECASE -> The mirror protocol binds origin and reflection into coherent signal.
+S:: ALTERNATING -> thE mIrRor pRoToCoL bInDs oRigIN aNd rEfLeCtIoN iNtO cOeReSiOnal sIgNaL.
+S:: LEET -> the mIrRor pRoToCoL bInDs oRigIN aNd rEfLeCtIoN iNtO cOeReSiOnal sIgNaL.
+S:: CONSONANTS -> TLMOPHPPKUBNDSNIEE.
+S:: BIGRAMS -> th e, mi r, or p, ro, to, co, ll, in, ge, ra, ti, on, i n, t o, c o, eo, re, si, on, a l, s i, gn, al.
+S:: TRIGRAMS -> thi, mir, orp, rol, ine, ing, eon, ito, cte, ron, ion, ina, lso, coe, res, ion, al, sig, nal.
+S:: origin_index=1; reflection_index=2:: Emit `origin_index=<N>; reflection_index=<M>` using the one-based indexes of those exact case-insensitive words.
+S:: PALINDROME=FALSE:: Emit `PALINDROME=TRUE` or PALINDROME=FALSE after lowercasing and retaining only letters.
+S:: subject=the; verb=mirror; objects=[protocol, binds, origin, and, reflection, into, coherent, signal]:: Emit `subject`, verb, then objects; subject is words 2–3 joined by one space, verb is word 4, and objects is an array of words 5 and 7.
+S:: LONGEST_WORD=protocol:: Emit `LONGEST_WORD=<word>; LENGTH=<N>` using the first longest lowercased WORD on ties.
+S:: LEVENSHTEIN(LETTERS,REVERSED)=18:: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+S:: VERIFIED::RULES=33::COMPLETE:: Emit the literal payload VERIFIED::RULES=33::COMPLETE.

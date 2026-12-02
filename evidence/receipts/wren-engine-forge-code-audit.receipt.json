@@ -1,0 +1,196 @@
+{
+  "schema": "wren.engine-forge-code-audit.v1",
+  "status": "VERIFIED",
+  "observed_at_utc": "2026-12-02T15:28:35Z",
+  "receipt_kind": "sanitized source-and-execution audit",
+  "brief": "Inspect named Wren research engines at code level, execute narrow non-writing tests where available, preserve failed environment attempts, and publish only behavior supported by source, tests, and explicit boundaries.",
+  "authority": {
+    "execution_body": "authoritative_iMac",
+    "mini_state": "known_unavailable",
+    "west_os_worktree_clean": false,
+    "west_os_dirty_entries_observed": 62406,
+    "boundary": "The wider West-OS worktree is not represented as a clean reproducibility source. Individual repositories and files below carry their own identity and cleanliness evidence."
+  },
+  "audits": {
+    "transduce": {
+      "repository": {
+        "head": "9d9621caaa371982a0dbfa01aadd456038e997ed",
+        "dirty_entries": 0,
+        "readme_sha256": "60176d7c011a3545ae6d374ae68aa504aabc772088bc55102682eefa4311b238"
+      },
+      "documented_pipeline": "failure → structural diagnosis → cross-domain mapping → bounded patch → tests",
+      "implemented_surfaces_inspected": [
+        "research demo and verification",
+        "frozen case verification and replay",
+        "blind review package and collation",
+        "mapping ablation",
+        "mechanism atlas and frontier",
+        "controlled study assignment, analysis, and replay",
+        "history catalog, search, and attestation"
+      ],
+      "unusual_suite": {
+        "runtime": "Homebrew Python 3.14.3",
+        "tests_run": 103,
+        "tests_passed": 103,
+        "tests_skipped": 4,
+        "suites": [
+          {"name": "blind patch review", "tests_run": 10, "tests_skipped": 1},
+          {"name": "case replay", "tests_run": 25, "tests_skipped": 0},
+          {"name": "mapping ablation", "tests_run": 21, "tests_skipped": 0},
+          {"name": "mechanism atlas", "tests_run": 20, "tests_skipped": 2},
+          {"name": "study", "tests_run": 13, "tests_skipped": 1},
+          {"name": "study replay", "tests_run": 14, "tests_skipped": 0}
+        ],
+        "repository_status_unchanged": true
+      },
+      "preserved_failed_attempt": {
+        "runtime": "macOS system Python 3.9",
+        "affected_suites": ["blind patch review", "mapping ablation"],
+        "classification": "python_3_9_import_incompatibility",
+        "observation": "The test modules could not import because the runtime does not support the declared PEP 604 type-union syntax. No product assertions ran in that attempt."
+      },
+      "chimera_control": {
+        "role": "read-only planning control",
+        "observed_constraints": [
+          "requires a stripped structural description",
+          "requests two to four distinct candidate domains",
+          "requires a breakpoint and bounded next move",
+          "retains rejected attempts",
+          "does not mutate state"
+        ],
+        "test_run": {"tests_run": 8, "tests_passed": 8, "tests_skipped": 0},
+        "test_sha256": "8e6da89dbd96a7331e919b2cfed727b871d31ed2517d9781ac772d20667d0ea9"
+      },
+      "claim_boundary": "The audit verifies implemented control surfaces and the listed test results. It does not validate every mapped external domain or establish a causal mechanism for model behavior."
+    },
+    "transduce_cauldron": {
+      "observed_behavior": "After a rejected patch, bounded source-derived mutation can retain state and hysteresis while preserving the public API; public and holdout tests decide acceptance.",
+      "constraints": [
+        "bounded mutation",
+        "source-derived and AST-aware operations",
+        "rejected-attempt retention",
+        "no mechanism or support contract inferred"
+      ],
+      "test_run": {"runtime": "Homebrew Python 3.14.3", "tests_run": 5, "tests_passed": 5, "tests_skipped": 0},
+      "source_hashes": {
+        "cauldron.py": "1905ad05a19ce01f38daddc55ead60845ee158af4aa32fa7f18aa5c4c282659c",
+        "test_cauldron_mutation.py": "512b69d6cbb098ffe0beec16488e85d9bd78d953f9f699c86886559f7a726892"
+      },
+      "claim_boundary": "Passing tests support the bounded mutation contract exercised by this suite; they do not prove that every mutation improves a program."
+    },
+    "hollow_ravens": {
+      "repository_identity": {
+        "git_head_available": false,
+        "boundary": "HOLLOW had no Git HEAD at the audited location, so the receipt binds individual files by SHA-256 and does not claim a clean repository identity."
+      },
+      "configured_adapters": 10,
+      "default_engines": 10,
+      "implemented_surfaces_inspected": [
+        "browser-backed capture adapters",
+        "profile clone and live-profile modes",
+        "capture-authenticity labels",
+        "prompt, response, seal, and audit hashes",
+        "parallel flock execution",
+        "queue dispatch and stand-down gate",
+        "optional emissions measurement and strategy classification"
+      ],
+      "dry_run": {
+        "status": "dry_run",
+        "capture_authenticity": "local_mock",
+        "wrote_files": false,
+        "boundary": "This was not a live external model capture."
+      },
+      "test_run": {
+        "runner": "pytest",
+        "tests_run": 3,
+        "tests_passed": 3,
+        "tests_skipped": 0,
+        "filesystem_fingerprint_unchanged": true
+      },
+      "source_hashes": {
+        "raven_base.py": "24ad0e550e50a3cf621b91eb7be771ee312159913d9afd50c34830fdd65efb5a",
+        "raven_registry.py": "72174307a7d9efc3dc24c030f4515338faee5832e04c2193f164175d9bb2dcf0",
+        "raven_flock.py": "ed126487dee3bd67bd305a2696ef4b7316278e31971510cbe32829a66cb0bcbd",
+        "raven_dispatcher.py": "24cdc329e6185fe9e2eedbd1087c13c5e2e109a60f6c631040086fb2d871e48a",
+        "test_wren_raven_emissions_bridge.py": "6d393868d56711df4f7f677d04297bba1964c8a6598ee7b473423e3df55828df"
+      },
+      "claim_boundary": "The audit verifies the adapter registry, orchestration code, local-mock dry run, and three emissions-bridge tests. It does not claim that all ten external services were contacted successfully."
+    },
+    "hollow_cauldron": {
+      "implemented_surfaces_inspected": [
+        "draft segmentation into gold, useful, and junk-DNA bands",
+        "PASS, REVIEW_FLAG, and RETRY routing",
+        "critique-to-patch gradient generation",
+        "route-trace, claim, counterexample, and verification rewrite pressure",
+        "catalyst elevation from retry to review only"
+      ],
+      "nonwriting_sample": {
+        "wrote_files": false,
+        "before_action": "REVIEW_FLAG",
+        "before_score": -2.0,
+        "after_action": "REVIEW_FLAG",
+        "after_score": 3.5,
+        "before_seal": "993a460a",
+        "after_seal": "e38fc91e"
+      },
+      "source_hashes": {
+        "wren_preoutput_cauldron.py": "8a61562330388f4f74f9a54b54c9061a4de17433e40e89310450db5f1d4df62e",
+        "wren_textgrad_cauldron.py": "e5c2902e4d9dfa5d8bc138dc40eb519eff53b48009152b9e460e114286e0f3d4",
+        "wren_cauldron_catalyst.py": "cb6ee6db0142e1145caa75939e2059c4bf4058210679611ec30254dbb14e7e2a"
+      },
+      "claim_boundary": "The heuristic score is a routing signal, not proof of output quality. The catalyst can elevate retry to review and cannot certify gold."
+    },
+    "cerebro_chimera": {
+      "repository": {
+        "head": "53f0c412238ff5030d752344d4cef45d1bfe71ff",
+        "preexisting_dirty_entries": 1,
+        "preexisting_modified_file_kind": "generated data weights",
+        "audited_source_and_test_files_match_head": true,
+        "status_unchanged_by_tests": true
+      },
+      "implemented_surfaces_inspected": [
+        "era-split Gaussian-process peak estimation with Huber fallback",
+        "past-only episodic training pools",
+        "Honeycomb arbitration across core, sister, simulation, and distribution-shift signals",
+        "inverse-MAE component weights and conditional sister trust",
+        "whitelisted local templates with no unrestricted shell or generated-code execution",
+        "figure-8 backward evidence pass and forward operational state",
+        "drift-triggered arena and temporal rollback"
+      ],
+      "test_run": {
+        "runtime": "Homebrew Python 3.14.3",
+        "tests_run": 5,
+        "tests_passed": 5,
+        "tests_skipped": 0,
+        "covered": [
+          "ensemble backtest schema",
+          "Honeycomb conditional-fusion trust fields",
+          "stored sister-output schema",
+          "runtime sister-output schema",
+          "past-only sister training"
+        ]
+      },
+      "preserved_failed_attempt": {
+        "runtime": "macOS system Python 3.9",
+        "classification": "python_3_9_import_incompatibility",
+        "observation": "The native attempt failed before assertions on unsupported PEP 604 type-union syntax."
+      },
+      "name_boundary": {
+        "literal_sister_engine_found": true,
+        "literal_label": "CHIMERA sister engine: figure-8 loop, honeycomb, infinity score.",
+        "literal_big_sister_found": false,
+        "boundary": "The code establishes CHIMERA as a sister engine integrated with CEREBRO and Honeycomb. The exact phrase 'big sister' was not found, so no stronger family relationship is asserted."
+      },
+      "source_hashes": {
+        "cerebro_sister_engine.py": "519bdb6862b4b3526983cb8c2bff73990814261f1a82661a636f96b6c352467b",
+        "cerebro_honeycomb.py": "ce0758cab740f18be03128ebb6ab9dbd0f5161f304e5764ea8fd8e38955274b7",
+        "chimera_core_full.py": "173e66daee434d4c66fe06f9c760247e05beb2a3533d480ecf7feccf3029369c",
+        "chimera_figure8.py": "f2993d32f183ebaf6e0e9053793831e34bf494e38056911b1c093320dc55275b",
+        "cerebro_chimera_bridge.py": "16153f323a8f1d91a102db527fac5806c16259a1622dc00a134ce65ba9728884",
+        "test_sister_honeycomb.py": "e2127abd0a33d4e2331b69790133c3b9a3bb897caf33a1ec2866075485722e31"
+      },
+      "claim_boundary": "The audit verifies source structure and five targeted tests. It does not validate scientific accuracy outside the tested fixtures or claim the pre-existing generated data file is reproducible from this dirty worktree."
+    }
+  },
+  "publication_boundary": "This receipt separates code inspection, non-writing dry runs, executed tests, repository identity, and missing identity evidence. It does not turn a project name into a dependency, a heuristic into proof, or a local mock into a live external result."
+}

@@ -1,0 +1,33 @@
+VOICE_01:: Seven copper lanterns mark seven quiet boats before dawn.
+VOICE_02:: SEVEN COPPER LANTERNS MARK SEVEN QUIET BOATS BEFORE DAWN.
+VOICE_03:: seven copper lanterns mark seven quiet boats before dawn.
+VOICE_04:: .nwad erofeb staob teiuq neves kram snretnal reppoc neveS
+VOICE_05:: Frira pbccre ynagreaf znex frira dhvrg obngf orsber qnja.
+VOICE_06:: U2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_07:: eeoeaeaeeuieoaeoea
+VOICE_08:: Svn cppr lntrns mrk svn qt bts bfr dwn.
+VOICE_09:: ASCII_SUM=5449; MOD1024=329
+VOICE_10:: CRC32(66C08162)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=57; CHARS_NO_SPACE=49
+VOICE_14:: BYTES_UTF8=57
+VOICE_15:: LETTERS=48; VOWELS=18; CONSONANTS=30
+VOICE_16:: {"compressed":"Sevencopperlanternsmarksevenquietboatsbeforedawn.","length":49}
+VOICE_17:: WORD_LENGTHS=5,6,8,4,5,5,5,6,4
+VOICE_18:: UNIQUE_LETTERS=sevncoprlatmkquibfdw
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefiklmnopqrstuvw
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> dawn before boats quiet seven mark lanterns copper seven
+VOICE_22:: TITLECASE -> Seven Copper Lanterns Mark Seven Quiet Boats Before Dawn.
+VOICE_23:: ALTERNATING -> sEvEn cOpPeR lAnTeRnS mArK sEvEn qUiEt bOaTs bEfOrE dAwN.
+VOICE_24:: LEET -> 53v3n c0pp3r l4n73rn5 m4rk 53v3n qu137 b0475 b3f0r3 d4wn.
+VOICE_25:: CONSONANTS -> Svncpprlntrnsmrksvnqtbtsbfrdwn
+VOICE_26:: BIGRAMS -> seven copper | copper lanterns | lanterns mark | mark seven | seven quiet | quiet boats | boats before | before dawn
+VOICE_27:: TRIGRAMS -> seven copper lanterns | copper lanterns mark | lanterns mark seven | mark seven quiet | seven quiet boats | quiet boats before | boats before dawn
+VOICE_28:: {"word":"seven","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"seven copper","pivot":"mark","tail":["quiet","dawn"]}
+VOICE_31:: LONGEST_WORD=lanterns; LENGTH=8
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

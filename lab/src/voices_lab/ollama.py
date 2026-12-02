@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import http.client
 import json
 import re
@@ -19,7 +20,20 @@ class OllamaError(RuntimeError):
 
 
 class OllamaTransportError(OllamaError):
-    pass
+    def __init__(
+        self,
+        message: str,
+        *,
+        safe_reason_code: str | None = None,
+        detail_sha256: str | None = None,
+        http_status: int | None = None,
+        endpoint: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.safe_reason_code = safe_reason_code
+        self.detail_sha256 = detail_sha256
+        self.http_status = http_status
+        self.endpoint = endpoint
 
 
 class OllamaProtocolError(OllamaError):
@@ -114,8 +128,26 @@ class OllamaClient:
             with self._opener(request, timeout=self.timeout) as response:
                 body = response.read()
         except urllib.error.HTTPError as exc:
+            body = exc.read()
+            status = exc.code
             exc.close()
-            raise OllamaTransportError(f"Ollama {endpoint} returned HTTP {exc.code}") from None
+            reason_code = None
+            try:
+                error_value = json.loads(body.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                error_value = None
+            if (
+                isinstance(error_value, dict)
+                and error_value.get("error") == "prediction aborted, token repeat limit reached"
+            ):
+                reason_code = "prediction_aborted_token_repeat_limit"
+            raise OllamaTransportError(
+                f"Ollama {endpoint} returned HTTP {status}",
+                safe_reason_code=reason_code,
+                detail_sha256=hashlib.sha256(body).hexdigest() if reason_code else None,
+                http_status=status if reason_code else None,
+                endpoint=endpoint if reason_code else None,
+            ) from None
         except (urllib.error.URLError, TimeoutError, socket.timeout, OSError, http.client.HTTPException):
             raise OllamaTransportError(f"Ollama {endpoint} transport failed") from None
         try:
@@ -188,6 +220,62 @@ class OllamaClient:
             "model": model,
             "prompt": prompt_text,
             "raw": True,
+            "stream": False,
+            "options": {
+                "temperature": settings.temperature,
+                "seed": settings.seed,
+                "num_predict": settings.num_predict,
+                "num_ctx": settings.num_ctx,
+            },
+        }
+        started = self._monotonic_ns()
+        value = self._json("POST", "/api/generate", request)
+        transport_duration_ns = self._monotonic_ns() - started
+        response = value.get("response")
+        if not isinstance(response, str):
+            raise OllamaProtocolError("Ollama generation response is missing response text")
+        if value.get("done") is not True:
+            raise OllamaProtocolError("Ollama generation response is not done")
+        runtime_model = value.get("model")
+        if runtime_model is not None and str(runtime_model).removesuffix(":latest") != model.removesuffix(":latest"):
+            raise IdentityMismatch(f"Ollama generation returned a different model than {model}")
+        done_reason = value.get("done_reason")
+        if done_reason is not None and not isinstance(done_reason, str):
+            raise OllamaProtocolError("Ollama done_reason must be a string")
+        try:
+            response_bytes = response.encode("utf-8", errors="strict")
+        except UnicodeEncodeError:
+            raise OllamaProtocolError("Ollama response text is not valid UTF-8") from None
+        return GenerationResult(
+            response_bytes=response_bytes,
+            done_reason=done_reason,
+            total_duration=_optional_int(value, "total_duration"),
+            load_duration=_optional_int(value, "load_duration"),
+            prompt_eval_count=_optional_int(value, "prompt_eval_count"),
+            prompt_eval_duration=_optional_int(value, "prompt_eval_duration"),
+            eval_count=_optional_int(value, "eval_count"),
+            eval_duration=_optional_int(value, "eval_duration"),
+            transport_duration_ns=transport_duration_ns,
+            runtime_json=dict(value),
+        )
+
+    def generate_native(
+        self,
+        model: str,
+        task: bytes,
+        settings: DecodingSpec,
+    ) -> GenerationResult:
+        if not model:
+            raise ValueError("model must not be empty")
+        prompt_text = task.decode("utf-8", errors="strict")
+        if settings.stream:
+            raise ValueError("stream must be false for Evolution 2")
+        if settings.stop:
+            raise ValueError("stop must be empty so frozen model-native defaults remain active")
+        request = {
+            "model": model,
+            "prompt": prompt_text,
+            "raw": False,
             "stream": False,
             "options": {
                 "temperature": settings.temperature,

@@ -1,0 +1,33 @@
+VOICE_01:: Alpha | beta :: gamma; alpha [delta] meets epsilon.
+VOICE_02:: ALPHA | BETA :: GAMMA; ALPHA [DELTA] MEETS EPSILON.
+VOICE_03:: alpha | beta :: gamma; alpha [delta] meets epsilon.
+VOICE_04:: .nolispe steem ]atled[ ahpla ;ammag :: ateb | ahplA
+VOICE_05:: Nycun | orgn :: tnzzn; nycun [qrygn] zrrgf rcfvyba.
+VOICE_06:: QWxwaGEgfCBiZXRhIDo6IGdhbW1hOyBhbHBoYSBbZGVsdGFdIG1lZXRzIGVwc2lsb24u
+VOICE_07:: aaeaaaaaeaeeeio
+VOICE_08:: lph | bt :: gmm; lph [dlt] mts psln.
+VOICE_09:: ASCII_SUM=4542; MOD1024=446
+VOICE_10:: CRC32(118D85E4)
+VOICE_11:: SHA256(9f8d19da1056bf13805e512ebd3c5145d5ff8130c270ba5de7218322b267af10)
+VOICE_12:: WORDS=7
+VOICE_13:: CHARS_TOTAL=51; CHARS_NO_SPACE=43
+VOICE_14:: BYTES_UTF8=51
+VOICE_15:: LETTERS=36; VOWELS=15; CONSONANTS=21
+VOICE_16:: {"compressed":"Alpha|beta::gamma;alpha[delta]meetsepsilon.","length":43}
+VOICE_17:: WORD_LENGTHS=5,4,5,5,5,5,7
+VOICE_18:: UNIQUE_LETTERS=alphbetgmdsion
+VOICE_19:: SORTED_UNIQUE_LETTERS=abdeghilmnopst
+VOICE_20:: DIGITS=0; PUNCT=7
+VOICE_21:: WORDS_REVERSED -> epsilon meets delta alpha gamma beta alpha
+VOICE_22:: TITLECASE -> Alpha | Beta :: Gamma; Alpha [Delta] Meets Epsilon.
+VOICE_23:: ALTERNATING -> aLpHa | bEtA :: gAmMa; aLpHa [dElTa] mEeTs ePsIlOn.
+VOICE_24:: LEET -> 4lph4 | b374 :: g4mm4; 4lph4 [d3l74] m3375 3p51l0n.
+VOICE_25:: CONSONANTS -> lphbtgmmlphdltmtspsln
+VOICE_26:: BIGRAMS -> alpha beta | beta gamma | gamma alpha | alpha delta | delta meets | meets epsilon
+VOICE_27:: TRIGRAMS -> alpha beta gamma | beta gamma alpha | gamma alpha delta | alpha delta meets | delta meets epsilon
+VOICE_28:: {"word":"alpha","indexes":[1,4]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"alpha beta","pivot":"alpha","tail":["meets","epsilon"]}
+VOICE_31:: LONGEST_WORD=epsilon; LENGTH=7
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=28
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

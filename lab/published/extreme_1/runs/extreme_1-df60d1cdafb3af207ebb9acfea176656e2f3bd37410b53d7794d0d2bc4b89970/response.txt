@@ -1,0 +1,33 @@
+VOICE_01:: Echo turns red; echo meets blue.
+VOICE_02:: ECHO TURNS RED; ECHO MEETS BLUE.
+VOICE_03:: echo turns red; echo meets blue.
+VOICE_04:: .wdeeh ot nred; ehoo mtb elu
+VOICE_05:: ECHO TURNE RED; ECHO MEET BLU.
+VOICE_06:: U2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_07:: eeho tnrred; ehoo mtb lu
+VOICE_08:: Eho turns red; echo meets blue.
+VOICE_09:: ASCII_SUM=56; MOD1024=336
+VOICE_10:: CRC32(66C08162)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=6
+VOICE_13:: CHARS_TOTAL=34; CHARS_NO_SPACE=26
+VOICE_14:: BYTES_UTF8=34
+VOICE_15:: LETTERS=30; VOWELS=10; CONSONANTS=20
+VOICE_16:: {"compressed":"Eho turns red; echo meets blue.","length":26}
+VOICE_17:: WORD_LENGTHS=5,5,5,5,5,5
+VOICE_18:: UNIQUE_LETTERS=ehto
+VOICE_19:: SORTED_UNIQUE_LETTERS=aeht
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> blue meets echo turns red;
+VOICE_22:: TITLECASE -> Echo Turns Red; Echo Meets Blue.
+VOICE_23:: ALTERNATING -> eHo tRns reD; eHo mEtB lu
+VOICE_24:: LEET -> EHO TURNS RED; EHO MEETS BLU.
+VOICE_25:: CONSONANTS -> Eho turns red; echo meets
+VOICE_26:: BIGRAMS -> turns red; | red; echo | echo meets | meets blue.
+VOICE_27:: TRIGRAMS -> turns red; red; echo | echo meets | meets blue.
+VOICE_28:: {"word":"red","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"echo turns","pivot":"","tail":["meets","blue"]}
+VOICE_31:: LONGEST_WORD=echo; LENGTH=5
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=4
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

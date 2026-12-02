@@ -1,0 +1,33 @@
+VOICE_01:: Four silver rivers cross four old valleys before sunrise.
+VOICE_02:: FOUR SILVER RIVERS CROSS FOUR OLD VALLEYS BEFORE SUNRISE.
+VOICE_03:: four silver rivers cross four old valleys before sunrise.
+VOICE_04:: .esirnus erofeb syellav dlo ruof ssorc srevir revlis ruoF
+VOICE_05:: Sbhe fvyire eviref pebff sbhe byq inyyrlf orsber fhaevfr.
+VOICE_06:: Rm91ciBzaWx2ZXIgcml2ZXJzIGNyb3NzIGZvdXIgb2xkIHZhbGxleXMgYmVmb3JlIHN1bnJpc2Uu
+VOICE_07:: ouieieoouoaeeoeuie
+VOICE_08:: Fr slvr rvrs crss fr ld vllys bfr snrs.
+VOICE_09:: ASCII_SUM=5531; MOD1024=411
+VOICE_10:: CRC32(B010A6E2)
+VOICE_11:: SHA256(e914d1104c4d8af6f37c23235e45c893b8d01b5d2dddc029767a61a9ad96fa0d)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=57; CHARS_NO_SPACE=49
+VOICE_14:: BYTES_UTF8=57
+VOICE_15:: LETTERS=48; VOWELS=18; CONSONANTS=30
+VOICE_16:: {"compressed":"Foursilverriverscrossfouroldvalleysbeforesunrise.","length":49}
+VOICE_17:: WORD_LENGTHS=4,6,6,5,4,3,7,6,7
+VOICE_18:: UNIQUE_LETTERS=foursilvecdaybn
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefilnorsuvy
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> sunrise before valleys old four cross rivers silver four
+VOICE_22:: TITLECASE -> Four Silver Rivers Cross Four Old Valleys Before Sunrise.
+VOICE_23:: ALTERNATING -> fOuR sIlVeR rIv3rS cRo5s fOuR oLd vAlLeYs bEf0rE sUnRiSe.
+VOICE_24:: LEET -> F0ur 51lv3r r1v3r5 cr05s f0ur 0ld v4ll3y5 b3f0r3 5unr153.
+VOICE_25:: CONSONANTS -> Frslvrrvrscrssfrldvllysbfrsnrs
+VOICE_26:: BIGRAMS -> four silver | silver rivers | rivers cross | cross four | four old | old valleys | valleys before | before sunrise
+VOICE_27:: TRIGRAMS -> four silver rivers | silver rivers cross | rivers cross four | cross four old | four old valleys | old valleys before | valleys before sunrise
+VOICE_28:: {"word":"four","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"four silver","pivot":"cross","tail":["old","sunrise"]}
+VOICE_31:: LONGEST_WORD=valleys; LENGTH=7
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

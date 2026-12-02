@@ -1,0 +1,33 @@
+VOICE_01::
+VOICE_02::S
+VOICE_03::s
+VOICE_04::.P
+VOICE_05::G
+VOICE_06::dXQw==
+VOICE_07::SP
+VOICE_08::S
+VOICE_09::ASCII_SUM=192; MOD1024=192
+VOICE_10::31D4B7F0E5
+VOICE_11::a2d6f4e5b7c8
+VOICE_12::WORDS=4
+VOICE_13::CHARS_TOTAL=10; CHARS_NO_SPACE=8
+VOICE_14::BYTES_UTF8=10
+VOICE_15::LETTERS=1; VOWELS=0; CONSONANTS=1
+VOICE_16::{compressed: "S", length: 1}
+VOICE_17::WORD_LENGTHS=1,1
+VOICE_18::s
+VOICE_19::s
+VOICE_20::DIGITS=0; PUNCT=32
+VOICE_21::echoes -> from red rooms meet blue roads ; echoes return.
+VOICE_22::Echoes -> From Red Rooms Meet Blue Roads ; Echoes Return.
+VOICE_23::Eocees -> Foed Rdm Rset Mte Blb Rdos ; Eocees Retn.
+VOICE_24::e4c3s -> e4c3s
+VOICE_25::e4c3s
+VOICE_26::eo ce es fo ed r dm rs et m te b lb rd os e eo ce es
+VOICE_27::eo ce es fo ed r dm rs et m te b lb rd os
+VOICE_28::{word: "from", indexes: [1]}
+VOICE_29::PALINDROME=FALSE
+VOICE_30::head -> fo ed; pivot -> r dm; tail -> et m te b lb rd os e eo ce es
+VOICE_31::longest_word=echoes; LENGTH=5
+VOICE_32::LEVENSHTEIN(LETTERS,REVERSED)=14
+VOICE_33::VERIFIED::RULES=33::COMPLETE.

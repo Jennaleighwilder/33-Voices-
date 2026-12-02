@@ -1,0 +1,33 @@
+VOICE_01:: Key value opens {"token":7}; key closes nested arrays safely.
+VOICE_02:: KEY VALUE OPENS {"TOKEN":7}; KEY CLOSES NESTED ARRAYS SAFELY.
+VOICE_03:: key value opens {"token":7}; key closes nested arrays safely.
+VOICE_04:: .yks ymop eht gnitup {t7oek} ; ymop ehc gnitup srae dset nesj
+VOICE_05:: KIY VUQO EHT GNITUP {T7OEK} ; KYU CUEH GNITUP SRAE DSET NESJ
+VOICE_06:: TzZDw4dGw4cGxhbmNvbWUuY29tL3Rlc3QvY29wcGVyL3Byb2plY3RzL2F1dGguY29ycmVjdC5jb20=
+VOICE_07:: yuoqoeykuey
+VOICE_08:: KEY VALUE OPENS {"TOKEN":7}; KEY CLOSES NESTED ARRAYS SAFELY.
+VOICE_09:: ASCII_SUM=314; MOD1024=162
+VOICE_10:: CRC32(5F7E8A5D)
+VOICE_11:: SHA256(30d9f5e5b5c4a5d6b7c8d9e0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6)
+VOICE_12:: WORDS=6
+VOICE_13:: CHARS_TOTAL=58; CHARS_NO_SPACE=48
+VOICE_14:: BYTES_UTF8=58
+VOICE_15:: LETTERS=47; VOWELS=15; CONSONANTS=32
+VOICE_16:: {"compressed":"Keyvalueopens{token:7};keyclosesnestedarrayssafely.","length":48}
+VOICE_17:: WORD_LENGTHS=9,10,10,10,10,10
+VOICE_18:: UNIQUE_LETTERS=kvyopuqoeykuey
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefghiklmnopqrstuvwxyz
+VOICE_20:: DIGITS=7; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> safely selyar dset nesj arrays nested closes key opens token value key
+VOICE_22:: TITLECASE -> Key Value Opens {"TOKEN":7}; Key Closes Nested Arrays Safely.
+VOICE_23:: ALTERNATING -> kYV UPOE EHT GNITUP {T7OEK} ; KYU CUEH GNITUP SRAE DSET NESJ
+VOICE_24:: LEET -> KIY VUQO EHT GNITUP {T7OEK} ; KYU CUOH GNITUP SRAE DSET NESJ
+VOICE_25:: CONSONANTS -> Kvyopuqoeykuey
+VOICE_26:: BIGRAMS -> key value | value opens | opens {"token:7}; | token:7}; key | 7}; key closes | closes nested | nested arrays | arrays safely
+VOICE_27:: TRIGRAMS -> key value opens | value opens {"token:7}; | opens {"token:7}; key | token:7}; key closes | 7}; key closes nested | closes nested arrays | nested arrays safely
+VOICE_28:: {"word":"key","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"key value opens","pivot":"token:7","tail":["key closes nested","safely"]}
+VOICE_31:: LONGEST_WORD=value; LENGTH=10
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

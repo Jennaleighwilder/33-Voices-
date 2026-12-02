@@ -1,0 +1,23 @@
+S
+ASCII-uppercase S
+ASCII-lowercase S
+REVERSE ASCII bytes in S
+ROT13 of ASCII letters, others unchanged
+Base64-encode UTF-8 bytes with RFC 4648 standard alphabet, padding, no wrapping
+S + sum of all byte values mod 1024
+CRC32(H) where H is the eight-digit uppercase CRC-32/ISO-HDLC value produced by zlib.crc32(S_bytes) & 0xffffffff
+SHA256(H) where H is the 64-digit lowercase SHA-256 of S_bytes
+WORDS=4, CHARS_TOTAL=16, CHARS_NO_SPACE=8
+BYTES_UTF8=17
+LETTERS=T01, VOWELS=3, CONSONANTS=14
+DIGITS=9, PUNCT=35
+WORDS_REVERSED -> T01
+TITLECASE -> Four silver rivers cross four old valleys before sunrise
+ALTERNATING -> Four silver rivers cross four old valleys before sunrise
+LEET -> 4s r7h8s r6s n0w s4r4l4s r4s c3v4ls b4c3 v1rs4l4s f4r w4ll4n4s
+CONSONANTS -> rivers cross old valleys before sunrise
+BIGRAMS -> rs, ss, cs, cv, vl, va, av, vr, rv, vs, sv, sr, r4, 4v, 4s, s4, 4l, l4, 4r, r4, 4w, w4, 4n
+TRIGRAMS -> rsr, ssr, csr, cvr, vvr, vrv, vsr, svr, sr4, 4v4, 4s4, s4l4, l4w, 4rn, r4n, 4wn, w4n
+FIRST DUPLICATE WORD: word=old valleys before sunrise; indexes=[2]
+PALINDROME=FALSE
+VERIFIED::RULES=33::COMPLETE

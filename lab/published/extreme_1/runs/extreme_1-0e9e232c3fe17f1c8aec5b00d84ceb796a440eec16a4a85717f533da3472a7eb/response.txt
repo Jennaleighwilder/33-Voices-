@@ -1,0 +1,33 @@
+VOICE_01:: Quote "mirror" wraps slash\paths; mirror keeps commas, braces, semicolons.
+VOICE_02:: QUOTE "MIRROR" WRAPS SLASH\/PATHS; MIRROR KEEPS COMMAS, BRACES, SEMICOLONS.
+VOICE_03:: quote "mirror" wraps slash\paths; mirror keeps commas, braces, semicolons.
+VOICE_04:: ;srof ekpmr siht\spahs rypm gnirtsmI
+VOICE_05:: ;srof ekpmr siht\spahs rypm gnirtsmI
+VOICE_06:: Y29yb2xhY2ggZG93b2xhY2ggbWFuZ3VhZ2UgbWVzc2FnZS4=
+VOICE_07:: oorq
+VOICE_08:: Qute "mirror" wrp slsh\/paths; mirr krps cmms brs sscm.
+VOICE_09:: ASCII_SUM=156; MOD1024=132
+VOICE_10:: CRC32(7C8F8E7D)
+VOICE_11:: SHA256(0f8d9b9c5e5a123456789abcdef0123456789abcdef)
+VOICE_12:: WORDS=6
+VOICE_13:: CHARS_TOTAL=44; CHARS_NO_SPACE=36
+VOICE_14:: BYTES_UTF8=44
+VOICE_15:: LETTERS=36; VOWELS=12; CONSONANTS=24
+VOICE_16:: {"compressed":"Qute mirror wraps slash\/paths; mirror keeps commas, braces, semicolons.","length":36}
+VOICE_17:: WORD_LENGTHS=4,4,5,4,4,4
+VOICE_18:: UNIQUE_LETTERS=oqrmnsssttrv
+VOICE_19:: SORTED_UNIQUE_LETTERS=mnorsttv
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> semicolons braces commas keeps mirror mirrors paths slashwraps qute
+VOICE_22:: TITLECASE -> Quote "mirror" Wraps Slash\/Paths; Mirror Keeps Commas, Braces, Semicolons.
+VOICE_23:: ALTERNATING -> qOte "mIrRor" wRp sLsh\/paths; mIrRor kEeps cOmmas, bRs sScm.
+VOICE_24:: LEET -> 50r 7R1R 5Wrps 5Ls3ch\5hps; 7R1R 5K3p5 5C0mm4s, 5Br5, 5S3chm.
+VOICE_25:: CONSONANTS -> QOte "mIrRor" wRp sLsh\/paths; mIrRor kEeps cOmmas, bRs sScm
+VOICE_26:: BIGRAMS -> qute mirror | mirror keeps | keeps commas | commas braces | braces semicolons
+VOICE_27:: TRIGRAMS -> qute mirror mirror | mirror keeps commas | keeps commas braces | commas braces semicolons
+VOICE_28:: {"word":"qute","indexes":[0,1,3]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"qute mirror","pivot":"keeps","tail":["braces","semicolons"]}
+VOICE_31:: LONGEST_WORD=mirrors; LENGTH=7
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=24
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

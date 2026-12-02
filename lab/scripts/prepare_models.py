@@ -24,6 +24,15 @@ CMAKE_VERSION = "3.31.10"
 REMOTE_PYTHON = "/opt/homebrew/bin/python3"
 REMOTE_PYTHON_VERSION = "3.14.3"
 MINIMUM_FREE_BYTES = 12 * 1024**3
+CONVERSION_WORKING_SET_MULTIPLIER = 3
+CONVERSION_OVERHEAD_BYTES = 4 * 1024**3
+UNUSED_WEIGHT_FORMATS = (
+    "onnx/*",
+    "*.bin",
+    "*.pt",
+    "*.pth",
+    "*.gguf",
+)
 OLLAMA = "/Applications/Ollama.app/Contents/Resources/ollama"
 DEFAULT_REMOTE_SCRATCH_PARENT = PurePosixPath("/private/tmp/model-build-scratch")
 CHILD_CLEANUP_CODE = (
@@ -88,7 +97,58 @@ OFFICIAL_MODELS = (
         "runtime_name": "voices-lab/e1-smollm2-1.7b-instruct-q8_0",
     },
 )
-OFFICIAL_SLOT_IDS = tuple(item["slot_id"] for item in OFFICIAL_MODELS)
+EVOLUTION_2_OFFICIAL_MODELS = (
+    {
+        "slot_id": "llama-3.2-1b-instruct-q8_0",
+        "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+        "size": "1b",
+        "weight_type": "instruct",
+        "runtime_name": "voices-lab/e2-llama-3.2-1b-instruct-q8_0",
+    },
+    {
+        "slot_id": "llama-3.2-3b-instruct-q8_0",
+        "repo_id": "meta-llama/Llama-3.2-3B-Instruct",
+        "size": "3b",
+        "weight_type": "instruct",
+        "runtime_name": "voices-lab/e2-llama-3.2-3b-instruct-q8_0",
+    },
+    {
+        "slot_id": "qwen2.5-1.5b-instruct-q8_0",
+        "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "size": "1.5b",
+        "weight_type": "instruct",
+        "runtime_name": "voices-lab/e2-qwen2.5-1.5b-instruct-q8_0",
+    },
+    {
+        "slot_id": "qwen2.5-3b-instruct-q8_0",
+        "repo_id": "Qwen/Qwen2.5-3B-Instruct",
+        "size": "3b",
+        "weight_type": "instruct",
+        "runtime_name": "voices-lab/e2-qwen2.5-3b-instruct-q8_0",
+    },
+    {
+        "slot_id": "gemma-3-1b-it-q8_0",
+        "repo_id": "google/gemma-3-1b-it",
+        "size": "1b",
+        "weight_type": "instruct",
+        "runtime_name": "voices-lab/e2-gemma-3-1b-it-q8_0",
+    },
+    {
+        "slot_id": "gemma-3-4b-it-q8_0",
+        "repo_id": "google/gemma-3-4b-it",
+        "size": "4b",
+        "weight_type": "instruct",
+        "runtime_name": "voices-lab/e2-gemma-3-4b-it-q8_0",
+    },
+)
+PANELS = {
+    "evolution_1": OFFICIAL_MODELS,
+    "evolution_2": EVOLUTION_2_OFFICIAL_MODELS,
+}
+PANEL_SCRATCH_PREFIXES = {
+    "evolution_1": "voices-lab-e1.",
+    "evolution_2": "voices-lab-e2.",
+}
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -197,14 +257,15 @@ def _default_resolve_git(url: str) -> str:
     return output.split()[0]
 
 
-def resolve_manifest(
+def _resolve_manifest(
+    official_models: Sequence[dict[str, str]],
     *,
     fetch_model: Callable[[str], dict[str, Any]] = _default_fetch_model,
     resolve_git: Callable[[str], str] = _default_resolve_git,
 ) -> ModelSourceManifest:
     converter_revision = _hex(resolve_git(CONVERTER_URL).strip().lower(), 40, "converter revision")
     models: list[ModelSource] = []
-    for item in OFFICIAL_MODELS:
+    for item in official_models:
         value = fetch_model(item["repo_id"])
         revision = _hex(str(value.get("sha", "")).lower(), 40, f"{item['repo_id']} revision")
         siblings = value.get("siblings")
@@ -253,6 +314,85 @@ def resolve_manifest(
         remote_python_version=REMOTE_PYTHON_VERSION,
         models=tuple(models),
     )
+
+
+def resolve_manifest(
+    *,
+    fetch_model: Callable[[str], dict[str, Any]] = _default_fetch_model,
+    resolve_git: Callable[[str], str] = _default_resolve_git,
+) -> ModelSourceManifest:
+    return _resolve_manifest(
+        OFFICIAL_MODELS,
+        fetch_model=fetch_model,
+        resolve_git=resolve_git,
+    )
+
+
+def _panel_value(item: Any, name: str) -> str:
+    if isinstance(item, dict):
+        value = item.get(name)
+    else:
+        value = getattr(item, name, None)
+    if not isinstance(value, str):
+        raise ValueError(f"panel model {name} must be text")
+    return value
+
+
+def _validate_evolution_2_panel(panel: Sequence[Any]) -> None:
+    expected = tuple(
+        (
+            item["slot_id"],
+            item["repo_id"],
+            item["weight_type"],
+            "Q8_0",
+            item["runtime_name"],
+        )
+        for item in EVOLUTION_2_OFFICIAL_MODELS
+    )
+    actual = tuple(
+        (
+            _panel_value(item, "slot_id"),
+            _panel_value(item, "repository_id"),
+            _panel_value(item, "weight_type"),
+            _panel_value(item, "quantization"),
+            _panel_value(item, "runtime_name"),
+        )
+        for item in panel
+    )
+    if actual != expected:
+        raise ValueError("experiment does not contain the official Evolution 2 panel")
+
+
+def resolve_manifest_for_panel(
+    panel: Sequence[Any],
+    *,
+    fetch_model: Callable[[str], dict[str, Any]] = _default_fetch_model,
+    resolve_git: Callable[[str], str] = _default_resolve_git,
+) -> ModelSourceManifest:
+    _validate_evolution_2_panel(panel)
+    return _resolve_manifest(
+        EVOLUTION_2_OFFICIAL_MODELS,
+        fetch_model=fetch_model,
+        resolve_git=resolve_git,
+    )
+
+
+def load_panel(panel_name: str, experiment_path: Path | None) -> tuple[Any, ...]:
+    if panel_name == "evolution_1":
+        return tuple(OFFICIAL_MODELS)
+    if panel_name != "evolution_2":
+        raise ValueError(f"unsupported model panel: {panel_name}")
+    if experiment_path is None:
+        raise ValueError("the evolution_2 panel requires --experiment")
+
+    source_root = Path(__file__).resolve().parents[1] / "src"
+    if str(source_root) not in sys.path:
+        sys.path.insert(0, str(source_root))
+    from voices_lab.evolution2.config import load_experiment_v2
+
+    models = tuple(load_experiment_v2(experiment_path).models)
+    _validate_evolution_2_panel(models)
+    return models
 
 
 def write_manifest(path: Path, manifest: ModelSourceManifest) -> None:
@@ -342,6 +482,7 @@ def read_manifest(path: Path) -> ModelSourceManifest:
 def _validate_scratch_root(
     root: PurePosixPath,
     parent: PurePosixPath | None = None,
+    panel_name: str | None = None,
 ) -> None:
     if not root.is_absolute() or ".." in root.parts:
         raise ValueError("scratch root must be an absolute normalized path")
@@ -349,12 +490,18 @@ def _validate_scratch_root(
         not parent.is_absolute() or ".." in parent.parts or root.parent != parent
     ):
         raise ValueError("scratch root is outside the supplied build parent")
-    if root.parent.name != "model-build-scratch" or not root.name.startswith("voices-lab-e1."):
-        raise ValueError("scratch root is outside the Evolution 1 build boundary")
+    prefixes = (
+        (PANEL_SCRATCH_PREFIXES[panel_name],)
+        if panel_name is not None
+        else tuple(PANEL_SCRATCH_PREFIXES.values())
+    )
+    if root.parent.name != "model-build-scratch" or not root.name.startswith(prefixes):
+        boundary = panel_name or "official panel"
+        raise ValueError(f"scratch root is outside the {boundary} build boundary")
 
 
-def _validate_official_models(manifest: ModelSourceManifest) -> None:
-    expected = tuple(
+def _official_panel_identity(models: Sequence[dict[str, str]]) -> tuple[tuple[str, ...], ...]:
+    return tuple(
         (
             item["slot_id"],
             item["repo_id"],
@@ -363,8 +510,11 @@ def _validate_official_models(manifest: ModelSourceManifest) -> None:
             item["runtime_name"],
             "Q8_0",
         )
-        for item in OFFICIAL_MODELS
+        for item in models
     )
+
+
+def _validate_official_models(manifest: ModelSourceManifest) -> str:
     actual = tuple(
         (
             model.slot_id,
@@ -376,11 +526,47 @@ def _validate_official_models(manifest: ModelSourceManifest) -> None:
         )
         for model in manifest.models
     )
-    if actual != expected or any(
+    panel_name = next(
+        (
+            name
+            for name, models in PANELS.items()
+            if actual == _official_panel_identity(models)
+        ),
+        None,
+    )
+    if panel_name is None or any(
         re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,99}", model.slot_id) is None
         for model in manifest.models
     ):
         raise ValueError("manifest must contain the six official model slots exactly")
+    return panel_name
+
+
+def required_free_bytes(
+    manifest: ModelSourceManifest,
+    selected_slots: frozenset[str] | None = None,
+) -> int:
+    panel_name = _validate_official_models(manifest)
+    models = manifest.models
+    if selected_slots is not None:
+        manifest_slots = {model.slot_id for model in models}
+        unknown_selected = sorted(selected_slots - manifest_slots)
+        if unknown_selected:
+            raise ValueError(f"unknown selected model slots: {unknown_selected}")
+        if not selected_slots:
+            raise ValueError("selected model slots must not be empty")
+        models = tuple(model for model in models if model.slot_id in selected_slots)
+    if panel_name == "evolution_1":
+        return MINIMUM_FREE_BYTES
+    largest_source = max(
+        (sum(source.size for source in model.source_files) for model in models),
+        default=0,
+    )
+    return max(
+        MINIMUM_FREE_BYTES,
+        largest_source * CONVERSION_WORKING_SET_MULTIPLIER
+        + CONVERSION_OVERHEAD_BYTES,
+    )
 
 
 def _model_commands(manifest: ModelSourceManifest, model: ModelSource, scratch: PurePosixPath) -> tuple[tuple[str, ...], ...]:
@@ -407,7 +593,7 @@ def _model_commands(manifest: ModelSourceManifest, model: ModelSource, scratch: 
             "--revision",
             model.source_revision,
             "--exclude",
-            "onnx/*",
+            *UNUSED_WEIGHT_FORMATS,
             "--local-dir",
             str(source),
         ),
@@ -434,13 +620,27 @@ def plan_build(
     manifest: ModelSourceManifest,
     free_bytes: int,
     scratch_root: PurePosixPath,
+    selected_slots: frozenset[str] | None = None,
 ) -> tuple[BuildStep, ...]:
-    _validate_official_models(manifest)
-    if free_bytes < MINIMUM_FREE_BYTES:
+    panel_name = _validate_official_models(manifest)
+    minimum = required_free_bytes(manifest, selected_slots)
+    if free_bytes < minimum:
+        minimum_label = "12 GiB" if minimum == MINIMUM_FREE_BYTES else f"{minimum} bytes"
         raise InsufficientDiskSpace(
-            f"model preparation requires at least 12 GiB free; found {free_bytes} bytes"
+            f"model preparation requires at least {minimum_label} free; found {free_bytes} bytes"
         )
-    _validate_scratch_root(scratch_root)
+    _validate_scratch_root(scratch_root, panel_name=panel_name)
+    models = manifest.models
+    if panel_name == "evolution_2":
+        models = tuple(
+            sorted(
+                models,
+                key=lambda model: (
+                    -sum(source.size for source in model.source_files),
+                    model.slot_id,
+                ),
+            )
+        )
     return tuple(
         BuildStep(
             slot_id=model.slot_id,
@@ -450,7 +650,7 @@ def plan_build(
             cleanup_target=scratch_root / model.slot_id,
             commands=_model_commands(manifest, model, scratch_root / model.slot_id),
         )
-        for model in manifest.models
+        for model in models
     )
 
 
@@ -487,6 +687,7 @@ def execute_build(
     build_one: Callable[[BuildStep], BuildReceipt],
     cleanup: Callable[[PurePosixPath], None],
     completed_receipts: Sequence[BuildReceipt] = (),
+    selected_slots: frozenset[str] | None = None,
 ) -> ModelInventory:
     completed = {receipt.slot_id: receipt for receipt in completed_receipts}
     if len(completed) != len(completed_receipts):
@@ -495,12 +696,18 @@ def execute_build(
     unknown_slots = sorted(set(completed) - manifest_slots)
     if unknown_slots:
         raise ValueError(f"completed receipts contain unknown model slots: {unknown_slots}")
+    if selected_slots is not None:
+        unknown_selected = sorted(selected_slots - manifest_slots)
+        if unknown_selected:
+            raise ValueError(f"unknown selected model slots: {unknown_selected}")
     receipts: list[BuildReceipt] = []
-    for step in plan_build(manifest, free_bytes, scratch_root):
+    for step in plan_build(manifest, free_bytes, scratch_root, selected_slots):
         if step.slot_id in completed:
             receipt = completed[step.slot_id]
             validate_receipt(step, receipt, manifest)
             receipts.append(receipt)
+            continue
+        if selected_slots is not None and step.slot_id not in selected_slots:
             continue
         try:
             receipt = build_one(step)
@@ -537,6 +744,21 @@ def _remote_free_bytes(host: str, scratch_parent: PurePosixPath) -> int:
     output = _ssh(host, ("df", "-Pk", str(scratch_parent.parent)))
     fields = output.strip().splitlines()[-1].split()
     return int(fields[3]) * 1024
+
+
+def _remote_allocated_bytes(
+    host: str,
+    scratch_root: PurePosixPath,
+    panel_name: str,
+    *,
+    run_remote: Callable[..., str] = _ssh,
+) -> int:
+    _validate_scratch_root(scratch_root, panel_name=panel_name)
+    output = run_remote(host, ("du", "-sk", str(scratch_root)))
+    fields = output.strip().splitlines()[-1].split()
+    if not fields or not fields[0].isdigit():
+        raise ValueError("remote scratch allocation was not an integer KiB value")
+    return int(fields[0]) * 1024
 
 
 def _sha256_from_output(output: str, context: str) -> str:
@@ -665,8 +887,14 @@ def execute_remote(
     write_receipt: Callable[[Path, BuildReceipt], None] = _write_receipt_durable,
     prepare_toolchain: bool = True,
     completed_receipts: Sequence[BuildReceipt] = (),
+    selected_slots: frozenset[str] | None = None,
 ) -> ModelInventory:
-    steps = plan_build(manifest, free_bytes, scratch_root)
+    steps = plan_build(manifest, free_bytes, scratch_root, selected_slots)
+    manifest_slots = {model.slot_id for model in manifest.models}
+    if selected_slots is not None:
+        unknown_selected = sorted(selected_slots - manifest_slots)
+        if unknown_selected:
+            raise ValueError(f"unknown selected model slots: {unknown_selected}")
     initial_tags = run_remote(host, ("curl", "-fsS", "http://127.0.0.1:11434/api/tags"))
     existing = {_runtime_name(item) for item in _tags_payload(initial_tags)}
     completed_by_name = {receipt.runtime_name: receipt for receipt in completed_receipts}
@@ -682,10 +910,12 @@ def execute_remote(
             raise ValueError(
                 f"completed receipt digest does not match live Ollama model: {receipt.runtime_name}"
             )
-    collisions = sorted(
-        (existing & {model.runtime_name for model in manifest.models})
-        - set(completed_by_name)
-    )
+    selected_runtime_names = {
+        model.runtime_name
+        for model in manifest.models
+        if selected_slots is None or model.slot_id in selected_slots
+    }
+    collisions = sorted((existing & selected_runtime_names) - set(completed_by_name))
     if collisions:
         raise ValueError(f"target Ollama runtime names already exist: {collisions}")
 
@@ -775,6 +1005,7 @@ def execute_remote(
             run_remote=run_remote,
         ),
         completed_receipts=completed_receipts,
+        selected_slots=selected_slots,
     )
 
 
@@ -797,16 +1028,26 @@ def completed_manifest(
     )
 
 
-def _create_remote_scratch(host: str, scratch_parent: PurePosixPath) -> PurePosixPath:
+def _create_remote_scratch(
+    host: str,
+    scratch_parent: PurePosixPath,
+    panel_name: str = "evolution_1",
+) -> PurePosixPath:
     if not scratch_parent.is_absolute() or ".." in scratch_parent.parts:
         raise ValueError("scratch parent must be an absolute normalized path")
+    if panel_name not in PANEL_SCRATCH_PREFIXES:
+        raise ValueError(f"unsupported model panel: {panel_name}")
     _ssh(host, ("mkdir", "-p", str(scratch_parent)))
     output = _ssh(
         host,
-        ("mktemp", "-d", str(scratch_parent / "voices-lab-e1.XXXXXX")),
+        (
+            "mktemp",
+            "-d",
+            str(scratch_parent / f"{PANEL_SCRATCH_PREFIXES[panel_name]}XXXXXX"),
+        ),
     )
     scratch_root = PurePosixPath(output.strip())
-    _validate_scratch_root(scratch_root, scratch_parent)
+    _validate_scratch_root(scratch_root, scratch_parent, panel_name)
     return scratch_root
 
 
@@ -818,8 +1059,10 @@ def _cleanup_remote_child(
     *,
     run_remote: Callable[..., str] = _ssh,
 ) -> None:
-    _validate_scratch_root(scratch_root)
-    if target.parent != scratch_root or target.name not in OFFICIAL_SLOT_IDS:
+    panel_name = _validate_official_models(manifest)
+    _validate_scratch_root(scratch_root, panel_name=panel_name)
+    official_slot_ids = tuple(item["slot_id"] for item in PANELS[panel_name])
+    if target.parent != scratch_root or target.name not in official_slot_ids:
         raise ValueError("cleanup target is not an owned official model child")
     run_remote(
         host,
@@ -840,8 +1083,9 @@ def _cleanup_remote_root(
     scratch_parent: PurePosixPath,
     *,
     remote_python: str = REMOTE_PYTHON,
+    panel_name: str | None = None,
 ) -> None:
-    _validate_scratch_root(scratch_root, scratch_parent)
+    _validate_scratch_root(scratch_root, scratch_parent, panel_name)
     _ssh(
         host,
         (
@@ -916,12 +1160,13 @@ def _dry_run(
     manifest: ModelSourceManifest,
     host: str,
     free_bytes: int,
-    scratch_parent: PurePosixPath,
+    scratch_root: PurePosixPath,
 ) -> None:
-    root = scratch_parent / "voices-lab-e1.DRYRUN"
-    for command in _toolchain_commands(manifest, root):
+    panel_name = _validate_official_models(manifest)
+    _validate_scratch_root(scratch_root, panel_name=panel_name)
+    for command in _toolchain_commands(manifest, scratch_root):
         print("ssh", shlex.quote(host), shlex.join(command))
-    for step in plan_build(manifest, free_bytes, root):
+    for step in plan_build(manifest, free_bytes, scratch_root):
         print(f"# build {step.slot_id} sequentially")
         for command in step.commands:
             print("ssh", shlex.quote(host), shlex.join(command))
@@ -933,19 +1178,36 @@ def _parse_args(argv: Sequence[str]) -> argparse.Namespace:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     resolve = subparsers.add_parser("resolve")
-    resolve.add_argument("--output", type=Path, required=True)
+    resolve.add_argument(
+        "--panel",
+        choices=tuple(PANELS),
+        default="evolution_1",
+    )
+    resolve.add_argument("--experiment", type=Path)
+    resolve.add_argument("--output", "--manifest", dest="output", type=Path, required=True)
 
     dry_run = subparsers.add_parser("dry-run")
-    dry_run.add_argument("--manifest", type=Path, required=True)
-    dry_run.add_argument("--ssh-host", required=True)
-    dry_run.add_argument("--free-bytes", type=int)
     dry_run.add_argument(
+        "--panel",
+        choices=tuple(PANELS),
+        default="evolution_1",
+    )
+    dry_run.add_argument("--manifest", type=Path, required=True)
+    dry_run.add_argument("--ssh-host", default=os.environ.get("VOICES_LAB_SSH_TARGET"))
+    dry_run.add_argument("--free-bytes", type=int)
+    dry_scratch = dry_run.add_mutually_exclusive_group()
+    dry_scratch.add_argument("--scratch-root", type=PurePosixPath)
+    dry_scratch.add_argument(
         "--scratch-parent",
         type=PurePosixPath,
-        default=DEFAULT_REMOTE_SCRATCH_PARENT,
     )
 
     execute = subparsers.add_parser("execute")
+    execute.add_argument(
+        "--panel",
+        choices=tuple(PANELS),
+        default="evolution_1",
+    )
     execute.add_argument("--manifest", type=Path, required=True)
     execute.add_argument("--ssh-host", required=True)
     execute.add_argument("--receipts-dir", type=Path, required=True)
@@ -957,40 +1219,77 @@ def _parse_args(argv: Sequence[str]) -> argparse.Namespace:
     )
 
     resume = subparsers.add_parser("resume")
+    resume.add_argument(
+        "--panel",
+        choices=tuple(PANELS),
+        default="evolution_1",
+    )
     resume.add_argument("--manifest", type=Path, required=True)
     resume.add_argument("--ssh-host", required=True)
     resume.add_argument("--receipts-dir", type=Path, required=True)
     resume.add_argument("--completed-manifest", type=Path, required=True)
     resume.add_argument("--scratch-root", type=PurePosixPath, required=True)
+    resume.add_argument("--only-slot", dest="only_slots", action="append", default=[])
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parse_args(sys.argv[1:] if argv is None else argv)
     if args.command == "resolve":
-        write_manifest(args.output, resolve_manifest())
+        panel = load_panel(args.panel, args.experiment)
+        manifest = (
+            resolve_manifest()
+            if args.panel == "evolution_1"
+            else resolve_manifest_for_panel(panel)
+        )
+        write_manifest(args.output, manifest)
         return 0
     if args.command == "dry-run":
         manifest = read_manifest(args.manifest)
+        if _validate_official_models(manifest) != args.panel:
+            raise ValueError("manifest does not match the selected panel")
+        if not args.ssh_host:
+            raise ValueError(
+                "dry-run requires --ssh-host or VOICES_LAB_SSH_TARGET"
+            )
+        scratch_root = args.scratch_root
+        if scratch_root is None:
+            scratch_parent = args.scratch_parent or DEFAULT_REMOTE_SCRATCH_PARENT
+            scratch_root = (
+                scratch_parent / f"{PANEL_SCRATCH_PREFIXES[args.panel]}DRYRUN"
+            )
         free_bytes = (
             args.free_bytes
             if args.free_bytes is not None
-            else _remote_free_bytes(args.ssh_host, args.scratch_parent)
+            else _remote_free_bytes(args.ssh_host, scratch_root.parent)
         )
-        _dry_run(manifest, args.ssh_host, free_bytes, args.scratch_parent)
+        _dry_run(manifest, args.ssh_host, free_bytes, scratch_root)
         return 0
     if args.command in {"execute", "resume"}:
         manifest = read_manifest(args.manifest)
+        if _validate_official_models(manifest) != args.panel:
+            raise ValueError("manifest does not match the selected panel")
         scratch_parent = (
             args.scratch_parent if args.command == "execute" else args.scratch_root.parent
         )
         free_bytes = _remote_free_bytes(args.ssh_host, scratch_parent)
+        if args.command == "resume":
+            free_bytes += _remote_allocated_bytes(
+                args.ssh_host,
+                args.scratch_root,
+                args.panel,
+            )
         scratch_root = (
-            _create_remote_scratch(args.ssh_host, scratch_parent)
+            _create_remote_scratch(args.ssh_host, scratch_parent, args.panel)
             if args.command == "execute"
             else args.scratch_root
         )
-        _validate_scratch_root(scratch_root)
+        _validate_scratch_root(scratch_root, panel_name=args.panel)
+        selected_slots = (
+            frozenset(args.only_slots)
+            if args.command == "resume" and args.only_slots
+            else None
+        )
         try:
             inventory = execute_remote(
                 manifest,
@@ -1002,8 +1301,20 @@ def main(argv: Sequence[str] | None = None) -> int:
                 completed_receipts=(
                     _read_receipts(args.receipts_dir) if args.command == "resume" else ()
                 ),
+                selected_slots=selected_slots,
             )
-            write_manifest(args.completed_manifest, completed_manifest(manifest, inventory))
+            inventory_slots = {receipt.slot_id for receipt in inventory.receipts}
+            manifest_slots = {model.slot_id for model in manifest.models}
+            if inventory_slots == manifest_slots:
+                write_manifest(args.completed_manifest, completed_manifest(manifest, inventory))
+            elif selected_slots is not None:
+                print(
+                    f"partial receipts captured for {len(inventory_slots)} of "
+                    f"{len(manifest_slots)} models; scratch preserved at {scratch_root}"
+                )
+                return 0
+            else:
+                raise ValueError("model inventory did not cover the complete manifest")
         except Exception:
             print(f"build scratch preserved at {scratch_root}", file=sys.stderr)
             raise
@@ -1012,6 +1323,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             scratch_root,
             scratch_parent,
             remote_python=manifest.remote_python,
+            panel_name=args.panel,
         )
         return 0
     raise AssertionError(args.command)

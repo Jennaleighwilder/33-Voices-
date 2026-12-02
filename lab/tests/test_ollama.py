@@ -151,6 +151,23 @@ class OllamaClientTests(unittest.TestCase):
 
         self.assertNotIn("do-not-leak", str(captured.exception))
 
+    def test_repeat_guard_http_error_exposes_only_safe_classification_metadata(self):
+        state = ApiState()
+        state.responses["/api/version"] = (
+            500,
+            {"error": "prediction aborted, token repeat limit reached"},
+        )
+        with fake_server(state) as base_url:
+            with self.assertRaises(OllamaTransportError) as captured:
+                OllamaClient(base_url, timeout=1).version()
+
+        error = captured.exception
+        self.assertEqual("prediction_aborted_token_repeat_limit", error.safe_reason_code)
+        self.assertRegex(error.detail_sha256, r"^[0-9a-f]{64}$")
+        self.assertEqual(500, error.http_status)
+        self.assertEqual("/api/version", error.endpoint)
+        self.assertNotIn("token repeat", str(error))
+
     def test_malformed_json_and_missing_response_are_protocol_errors(self):
         state = ApiState()
         state.responses["/api/version"] = (200, b"not-json")

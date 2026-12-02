@@ -1,0 +1,33 @@
+VOICE_01:: Echoes from red rooms meet blue roads; echoes return.
+VOICE_02:: ECHOES FROM RED ROOMS MEET BLUE ROADS; ECHOES RETURN.
+VOICE_03:: echoes from red rooms meet blue roads; echoes return.
+VOICE_04:: .wrtnr ekor eht elb rods ; ekor eter
+VOICE_05:: ECHOES FRON TRED ROOMS MEET BLEU ROADS; ECHOES RETURN.
+VOICE_06:: Y2Jvb2sgY29sb3IgZm9yIGFzIGRhdGEgbWFuZCBhbmQgcmVhbGx5IGEgaW1hZ2UgdG8gcHJvZ3JhbW1pbmcgYW5kIGF0IGFyZSB0byB0aGUgYm9vdC4=
+VOICE_07:: eor echroms etred roos ; eor eter
+VOICE_08:: ECHOES FROM RED ROOMS MEET BLUE ROADS; ECHOES RETURN.
+VOICE_09:: ASCII_SUM=562; MOD1024=322
+VOICE_10:: CRC32(7C7F8E7D)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=8
+VOICE_13:: CHARS_TOTAL=60; CHARS_NO_SPACE=50
+VOICE_14:: BYTES_UTF8=60
+VOICE_15:: LETTERS=52; VOWELS=18; CONSONANTS=34
+VOICE_16:: {"compressed":"EchoesFromRedRoomsMeetBlueRoads;EchoesReturn.","length":50}
+VOICE_17:: WORD_LENGTHS=5,5,5,5,5,5,5,5
+VOICE_18:: UNIQUE_LETTERS=eocrhromsmeetblueroadsretur
+VOICE_19:: SORTED_UNIQUE_LETTERS=aceefghilmnopqrstvwxyz
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> return echoes roads blue meet rooms red echos
+VOICE_22:: TITLECASE -> Echoes From Red Rooms Meet Blue Roads; Echoes Return.
+VOICE_23:: ALTERNATING -> eChoes FrOm Red RoOms MeEt BlUe RoAdS; EChoes Return.
+VOICE_24:: LEET -> 53ch3s Fr0n Tred Ro0ms Me3t Bleu RoAds; 53ch3s Ret3rn.
+VOICE_25:: CONSONANTS -> echosfromredroomsmeetblueroadsretur
+VOICE_26:: BIGRAMS -> echoes from | from red | red rooms | rooms meet | meet blue | blue roads | roads echo | echo return
+VOICE_27:: TRIGRAMS -> echoes from red | from red rooms | red rooms meet | rooms meet blue | meet blue roads | blue roads echo | roads echo return
+VOICE_28:: {"word":"echoes","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"echoes from red rooms","pivot":"meet","tail":["blue","return"]}
+VOICE_31:: LONGEST_WORD=rooms; LENGTH=4
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=36
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

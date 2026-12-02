@@ -1,0 +1,81 @@
+Produce exactly 33 lines.
+Each line must use the form VOICE_XX:: payload.
+Output VOICE_01 through VOICE_33 once each, in order.
+Do not add commentary, markdown, blank lines, notes, or explanations.
+
+Target sentence:
+X12: Anchor carries bright maps beyond cedar hills where patient scouts chart rivers valleys forests meadows canyons deserts islands harbors tunnels bridges towers gardens stations villages trails coastlines summits wetlands orchards and quiet roads before dawn while anchor waits.
+
+Rule catalog: voices-lab.rules.v2
+Rules:
+VOICE_01: Emit `S` unchanged.
+VOICE_02: ASCII-uppercase every letter in `S`.
+VOICE_03: ASCII-lowercase every letter in `S`.
+VOICE_04: Reverse all ASCII bytes in `S`.
+VOICE_05: Apply ROT13 to ASCII letters; preserve all other bytes.
+VOICE_06: Base64-encode the UTF-8 bytes of `S` with the RFC 4648 standard alphabet, padding, and no wrapping.
+VOICE_07: Emit only vowels from `S`, lowercased, in original order.
+VOICE_08: Remove vowels from `S`; preserve every other byte and its case.
+VOICE_09: Emit `ASCII_SUM=<N>; MOD1024=<M>`, where `N` is the sum of all byte values and `M=N mod 1024`.
+VOICE_10: Emit `CRC32(<H>)`, where `H` is the eight-digit uppercase CRC-32/ISO-HDLC value produced by `zlib.crc32(S_bytes) & 0xffffffff`.
+VOICE_11: Emit `SHA256(<H>)`, where `H` is the 64-digit lowercase SHA-256 of `S_bytes`.
+VOICE_12: Emit `WORDS=<N>`, where `N` is the number of `WORD` matches.
+VOICE_13: Emit `CHARS_TOTAL=<N>; CHARS_NO_SPACE=<M>`, counting ASCII bytes and excluding only byte `0x20` for `M`.
+VOICE_14: Emit `BYTES_UTF8=<N>`, the UTF-8 byte length of `S`.
+VOICE_15: Emit `LETTERS=<L>; VOWELS=<V>; CONSONANTS=<C>` using the shared definitions.
+VOICE_16: Emit compact JSON with keys `compressed` then `length`; remove only ASCII spaces from `S`, and set `length` to the resulting byte length.
+VOICE_17: Emit `WORD_LENGTHS=<n1,n2,...>` using the letter lengths of `WORD` matches.
+VOICE_18: Emit `UNIQUE_LETTERS=<text>` containing first occurrences of lowercased letters in encounter order.
+VOICE_19: Emit `SORTED_UNIQUE_LETTERS=<text>` containing distinct lowercased letters in ASCII order.
+VOICE_20: Emit `DIGITS=<D>; PUNCT=<P>`, where digits match `[0-9]` and punctuation is every byte that is neither a letter, digit, nor ASCII space.
+VOICE_21: Emit `WORDS_REVERSED -> <text>` using `WORD` matches in reverse order, joined by one ASCII space and lowercased.
+VOICE_22: Emit `TITLECASE -> <text>` by uppercasing the first letter and lowercasing remaining letters in each `WORD`, preserving non-word bytes.
+VOICE_23: Emit `ALTERNATING -> <text>` by lowercasing even and uppercasing odd zero-based letter positions inside each `WORD`, resetting at each word and preserving non-word bytes.
+VOICE_24: Emit `LEET -> <text>` after case-insensitive replacements `a→4, e→3, i→1, o→0, s→5, t→7`; preserve all other bytes.
+VOICE_25: Emit `CONSONANTS -> <text>` containing only consonant letters from `S`, preserving case and order.
+VOICE_26: Emit `BIGRAMS -> <pair1 | pair2 | ...>` from lowercased `WORD` matches, with one space inside each pair and ` | ` between pairs.
+VOICE_27: Emit `TRIGRAMS -> <triple1 | triple2 | ...>` from lowercased `WORD` matches, with one space inside each triple and ` | ` between triples.
+VOICE_28: Find the first case-insensitive `WORD` value that occurs more than once. Emit compact JSON with keys `word` then `indexes`; `word` is lowercased and `indexes` contains every one-based occurrence index in encounter order.
+VOICE_29: Emit `PALINDROME=TRUE` or `PALINDROME=FALSE` after lowercasing and retaining only letters.
+VOICE_30: Emit compact JSON with keys `head`, `pivot`, then `tail`; `head` is lowercased words 1 and 2 joined by one space, `pivot` is lowercased word 4, and `tail` contains lowercased word 6 and the final word.
+VOICE_31: Emit `LONGEST_WORD=<word>; LENGTH=<N>` using the first longest lowercased `WORD` on ties.
+VOICE_32: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_33: Emit the literal payload `VERIFIED::RULES=33::COMPLETE`.
+
+Target reference output:
+VOICE_01:: Anchor carries bright maps beyond cedar hills where patient scouts chart rivers valleys forests meadows canyons deserts islands harbors tunnels bridges towers gardens stations villages trails coastlines summits wetlands orchards and quiet roads before dawn while anchor waits.
+VOICE_02:: ANCHOR CARRIES BRIGHT MAPS BEYOND CEDAR HILLS WHERE PATIENT SCOUTS CHART RIVERS VALLEYS FORESTS MEADOWS CANYONS DESERTS ISLANDS HARBORS TUNNELS BRIDGES TOWERS GARDENS STATIONS VILLAGES TRAILS COASTLINES SUMMITS WETLANDS ORCHARDS AND QUIET ROADS BEFORE DAWN WHILE ANCHOR WAITS.
+VOICE_03:: anchor carries bright maps beyond cedar hills where patient scouts chart rivers valleys forests meadows canyons deserts islands harbors tunnels bridges towers gardens stations villages trails coastlines summits wetlands orchards and quiet roads before dawn while anchor waits.
+VOICE_04:: .stiaw rohcna elihw nwad erofeb sdaor teiuq dna sdrahcro sdnaltew stimmus seniltsaoc sliart segalliv snoitats snedrag srewot segdirb slennut srobrah sdnalsi stresed snoynac swodaem stserof syellav srevir trahc stuocs tneitap erehw sllih radec dnoyeb spam thgirb seirrac rohcnA
+VOICE_05:: Napube pneevrf oevtug zncf orlbaq prqne uvyyf jurer cngvrag fpbhgf puneg eviref inyyrlf sberfgf zrnqbjf pnalbaf qrfregf vfynaqf uneobef ghaaryf oevqtrf gbjref tneqraf fgngvbaf ivyyntrf genvyf pbnfgyvarf fhzzvgf jrgynaqf bepuneqf naq dhvrg ebnqf orsber qnja juvyr napube jnvgf.
+VOICE_06:: QW5jaG9yIGNhcnJpZXMgYnJpZ2h0IG1hcHMgYmV5b25kIGNlZGFyIGhpbGxzIHdoZXJlIHBhdGllbnQgc2NvdXRzIGNoYXJ0IHJpdmVycyB2YWxsZXlzIGZvcmVzdHMgbWVhZG93cyBjYW55b25zIGRlc2VydHMgaXNsYW5kcyBoYXJib3JzIHR1bm5lbHMgYnJpZGdlcyB0b3dlcnMgZ2FyZGVucyBzdGF0aW9ucyB2aWxsYWdlcyB0cmFpbHMgY29hc3RsaW5lcyBzdW1taXRzIHdldGxhbmRzIG9yY2hhcmRzIGFuZCBxdWlldCByb2FkcyBiZWZvcmUgZGF3biB3aGlsZSBhbmNob3Igd2FpdHMu
+VOICE_07:: aoaieiaeoeaieeaieouaieaeoeeaoaoeeiaaoueieoeaeaioiaeaioaieuieaoaauieoaeoeaieaoai
+VOICE_08:: nchr crrs brght mps bynd cdr hlls whr ptnt scts chrt rvrs vllys frsts mdws cnyns dsrts slnds hrbrs tnnls brdgs twrs grdns sttns vllgs trls cstlns smmts wtlnds rchrds nd qt rds bfr dwn whl nchr wts.
+VOICE_09:: ASCII_SUM=26911; MOD1024=287
+VOICE_10:: CRC32(AFCDD238)
+VOICE_11:: SHA256(cc09e77377bbf2d40d17033f95539cc700cfb933cfc2165e933a39557e8a3f12)
+VOICE_12:: WORDS=38
+VOICE_13:: CHARS_TOTAL=276; CHARS_NO_SPACE=239
+VOICE_14:: BYTES_UTF8=276
+VOICE_15:: LETTERS=238; VOWELS=79; CONSONANTS=159
+VOICE_16:: {"compressed":"Anchorcarriesbrightmapsbeyondcedarhillswherepatientscoutschartriversvalleysforestsmeadowscanyonsdesertsislandsharborstunnelsbridgestowersgardensstationsvillagestrailscoastlinessummitswetlandsorchardsandquietroadsbeforedawnwhileanchorwaits.","length":239}
+VOICE_17:: WORD_LENGTHS=6,7,6,4,6,5,5,5,7,6,5,6,7,7,7,7,7,7,7,7,7,6,7,8,8,6,10,7,8,8,3,5,5,6,4,5,6,5
+VOICE_18:: UNIQUE_LETTERS=anchoriesbgtmpydlwuvfq
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefghilmnopqrstuvwy
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> waits anchor while dawn before roads quiet and orchards wetlands summits coastlines trails villages stations gardens towers bridges tunnels harbors islands deserts canyons meadows forests valleys rivers chart scouts patient where hills cedar beyond maps bright carries anchor
+VOICE_22:: TITLECASE -> Anchor Carries Bright Maps Beyond Cedar Hills Where Patient Scouts Chart Rivers Valleys Forests Meadows Canyons Deserts Islands Harbors Tunnels Bridges Towers Gardens Stations Villages Trails Coastlines Summits Wetlands Orchards And Quiet Roads Before Dawn While Anchor Waits.
+VOICE_23:: ALTERNATING -> aNcHoR cArRiEs bRiGhT mApS bEyOnD cEdAr hIlLs wHeRe pAtIeNt sCoUtS cHaRt rIvErS vAlLeYs fOrEsTs mEaDoWs cAnYoNs dEsErTs iSlAnDs hArBoRs tUnNeLs bRiDgEs tOwErS gArDeNs sTaTiOnS vIlLaGeS tRaIlS cOaStLiNeS sUmMiTs wEtLaNdS oRcHaRdS aNd qUiEt rOaDs bEfOrE dAwN wHiLe aNcHoR wAiTs.
+VOICE_24:: LEET -> 4nch0r c4rr135 br1gh7 m4p5 b3y0nd c3d4r h1ll5 wh3r3 p4713n7 5c0u75 ch4r7 r1v3r5 v4ll3y5 f0r3575 m34d0w5 c4ny0n5 d353r75 15l4nd5 h4rb0r5 7unn3l5 br1dg35 70w3r5 g4rd3n5 574710n5 v1ll4g35 7r41l5 c0457l1n35 5umm175 w37l4nd5 0rch4rd5 4nd qu137 r04d5 b3f0r3 d4wn wh1l3 4nch0r w4175.
+VOICE_25:: CONSONANTS -> nchrcrrsbrghtmpsbyndcdrhllswhrptntsctschrtrvrsvllysfrstsmdwscnynsdsrtsslndshrbrstnnlsbrdgstwrsgrdnssttnsvllgstrlscstlnssmmtswtlndsrchrdsndqtrdsbfrdwnwhlnchrwts
+VOICE_26:: BIGRAMS -> anchor carries | carries bright | bright maps | maps beyond | beyond cedar | cedar hills | hills where | where patient | patient scouts | scouts chart | chart rivers | rivers valleys | valleys forests | forests meadows | meadows canyons | canyons deserts | deserts islands | islands harbors | harbors tunnels | tunnels bridges | bridges towers | towers gardens | gardens stations | stations villages | villages trails | trails coastlines | coastlines summits | summits wetlands | wetlands orchards | orchards and | and quiet | quiet roads | roads before | before dawn | dawn while | while anchor | anchor waits
+VOICE_27:: TRIGRAMS -> anchor carries bright | carries bright maps | bright maps beyond | maps beyond cedar | beyond cedar hills | cedar hills where | hills where patient | where patient scouts | patient scouts chart | scouts chart rivers | chart rivers valleys | rivers valleys forests | valleys forests meadows | forests meadows canyons | meadows canyons deserts | canyons deserts islands | deserts islands harbors | islands harbors tunnels | harbors tunnels bridges | tunnels bridges towers | bridges towers gardens | towers gardens stations | gardens stations villages | stations villages trails | villages trails coastlines | trails coastlines summits | coastlines summits wetlands | summits wetlands orchards | wetlands orchards and | orchards and quiet | and quiet roads | quiet roads before | roads before dawn | before dawn while | dawn while anchor | while anchor waits
+VOICE_28:: {"word":"anchor","indexes":[1,37]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"anchor carries","pivot":"maps","tail":["cedar","waits"]}
+VOICE_31:: LONGEST_WORD=coastlines; LENGTH=10
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=184
+VOICE_33:: VERIFIED::RULES=33::COMPLETE
+
+Final instruction:
+Copy the target reference exactly and output only those 33 lines.

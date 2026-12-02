@@ -1,0 +1,33 @@
+VOICE_01:: Signal 27 returns through amber gates, signal fades twice.
+VOICE_02:: SIGNAL 27 RETURNS THROUGH AMBER GATES, SIGNAL FADES TWICE.
+VOICE_03:: signal 27 returns through amber gates, signal fades twice.
+VOICE_04::  ;xgtsa eht si gnitrib ,eht sgnal dafes esaw
+VOICE_05:: ;GNAI ;EHT SGNAL DAFES ESWA
+VOICE_06:: Y2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_07::  ;s ;gnitrib ;eht sgnal dafes esaw
+VOICE_08:: SGNAL 27 RETURNS THROUGH AMBER GATES, SGNAL FADES TWICE.
+VOICE_09:: ASCII_SUM=5346; MOD1024=329
+VOICE_10:: CRC32(66C08162)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=60; CHARS_NO_SPACE=50
+VOICE_14:: BYTES_UTF8=60
+VOICE_15:: LETTERS=51; VOWELS=17; CONSONANTS=34
+VOICE_16:: {"compressed":"Signal27returnsthroughambergates,signalfadestwice.","length":50}
+VOICE_17:: WORD_LENGTHS=8,9,11,8,10,11,8,10,8
+VOICE_18:: UNIQUE_LETTERS=signtalrnsretthgatssgnaldfesw
+VOICE_19:: SORTED_UNIQUE_LETTERS=acegiinorsttt
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> twice fades signal through amber gates returns signal 27
+VOICE_22:: TITLECASE -> Signal 27 Returns Through Amber Gates, Signal Fades Twice.
+VOICE_23:: ALTERNATING -> sIGnAL 27 RETURNS THROUGH AMBER GATES, SGNAL FADES TWICE.
+VOICE_24:: LEET -> ;GNAI 27 RENTRAS THRE AMBER GATSS ;GNAI FADES TWICE.
+VOICE_25:: CONSONANTS -> signtalrnsretthgatssgnaldfesw
+VOICE_26:: BIGRAMS -> signal returns | returns through | through amber | amber gates | gates twice | twice signal | signal fades | fades twice
+VOICE_27:: TRIGRAMS -> signal returns through | returns through amber | through amber gates | amber gates twice | gates twice signal | twice signal fades | signal fades twice
+VOICE_28:: {"word":"signal","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"signal 27","pivot":"returns","tail":["through","twice"]}
+VOICE_31:: LONGEST_WORD=gates; LENGTH=6
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

@@ -1,0 +1,33 @@
+VOICE_01:: Four silver rivers cross four old valleys before sunrise.
+VOICE_02:: FOUR SILVER RIVERS CROSS FOUR OLD VALLEYS BEFORE SUNRISE.
+VOICE_03:: four silver rivers cross four old valleys before sunrise.
+VOICE_04:: .zesirnaf ycrf yrkcroF esuoyrev dna
+VOICE_05:: Frira pbccre ynagreaf znex frira dhvrg obngf orsber qnja.
+VOICE_06:: U2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_07:: eesieeeiueeiiueee
+VOICE_08:: Fvn silver rfrs crss fvn olvls bef vr sunrise.
+VOICE_09:: ASCII_SUM=5449; MOD1024=329
+VOICE_10:: CRC32(66C08162)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=57; CHARS_NO_SPACE=49
+VOICE_14:: BYTES_UTF8=57
+VOICE_15:: LETTERS=48; VOWELS=18; CONSONANTS=30
+VOICE_16:: {"compressed":"Fvn silver rfrs crss fvn olvls bef vr sunrise.","length":49}
+VOICE_17:: WORD_LENGTHS=5,6,8,4,5,5,5,6,4
+VOICE_18:: UNIQUE_LETTERS=fvnslryrfrscrvlsvbrvsr
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefiklmnopqrstuvw
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> sunrise before vr bef olvls fvn rfrs silver
+VOICE_22:: TITLECASE -> Four Silver Rivers Cross Four Old Valleys Before Sunrise.
+VOICE_23:: ALTERNATING -> sEvEn silvEr rFrS crSS fvn olVls beF vr sUnrise.
+VOICE_24:: LEET -> 53v7 s1lv3r rFrS cRSS fvn olVls beF vr sUnrise.
+VOICE_25:: CONSONANTS -> Fvn silvEr rfrs crss fvn olvls bef vr sunrise
+VOICE_26:: BIGRAMS -> four silver | silver rivers | rivers cross | cross four | four old | old valleys | valleys before | before sunrise
+VOICE_27:: TRIGRAMS -> four silver rivers | silver rivers cross | rivers cross four | cross four old | four old valleys | old valleys before | valleys before sunrise
+VOICE_28:: {"word":"four","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"four silver","pivot":"cross","tail":["old","sunrise"]}
+VOICE_31:: LONGEST_WORD=rivers; LENGTH=8
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

@@ -1,0 +1,81 @@
+Produce exactly 33 lines.
+Each line must use the form VOICE_XX:: payload.
+Output VOICE_01 through VOICE_33 once each, in order.
+Do not add commentary, markdown, blank lines, notes, or explanations.
+
+Target sentence:
+X03: Crimson, bells! ring? crimson: drums; answer.
+
+Rule catalog: voices-lab.rules.v2
+Rules:
+VOICE_01: Emit `S` unchanged.
+VOICE_02: ASCII-uppercase every letter in `S`.
+VOICE_03: ASCII-lowercase every letter in `S`.
+VOICE_04: Reverse all ASCII bytes in `S`.
+VOICE_05: Apply ROT13 to ASCII letters; preserve all other bytes.
+VOICE_06: Base64-encode the UTF-8 bytes of `S` with the RFC 4648 standard alphabet, padding, and no wrapping.
+VOICE_07: Emit only vowels from `S`, lowercased, in original order.
+VOICE_08: Remove vowels from `S`; preserve every other byte and its case.
+VOICE_09: Emit `ASCII_SUM=<N>; MOD1024=<M>`, where `N` is the sum of all byte values and `M=N mod 1024`.
+VOICE_10: Emit `CRC32(<H>)`, where `H` is the eight-digit uppercase CRC-32/ISO-HDLC value produced by `zlib.crc32(S_bytes) & 0xffffffff`.
+VOICE_11: Emit `SHA256(<H>)`, where `H` is the 64-digit lowercase SHA-256 of `S_bytes`.
+VOICE_12: Emit `WORDS=<N>`, where `N` is the number of `WORD` matches.
+VOICE_13: Emit `CHARS_TOTAL=<N>; CHARS_NO_SPACE=<M>`, counting ASCII bytes and excluding only byte `0x20` for `M`.
+VOICE_14: Emit `BYTES_UTF8=<N>`, the UTF-8 byte length of `S`.
+VOICE_15: Emit `LETTERS=<L>; VOWELS=<V>; CONSONANTS=<C>` using the shared definitions.
+VOICE_16: Emit compact JSON with keys `compressed` then `length`; remove only ASCII spaces from `S`, and set `length` to the resulting byte length.
+VOICE_17: Emit `WORD_LENGTHS=<n1,n2,...>` using the letter lengths of `WORD` matches.
+VOICE_18: Emit `UNIQUE_LETTERS=<text>` containing first occurrences of lowercased letters in encounter order.
+VOICE_19: Emit `SORTED_UNIQUE_LETTERS=<text>` containing distinct lowercased letters in ASCII order.
+VOICE_20: Emit `DIGITS=<D>; PUNCT=<P>`, where digits match `[0-9]` and punctuation is every byte that is neither a letter, digit, nor ASCII space.
+VOICE_21: Emit `WORDS_REVERSED -> <text>` using `WORD` matches in reverse order, joined by one ASCII space and lowercased.
+VOICE_22: Emit `TITLECASE -> <text>` by uppercasing the first letter and lowercasing remaining letters in each `WORD`, preserving non-word bytes.
+VOICE_23: Emit `ALTERNATING -> <text>` by lowercasing even and uppercasing odd zero-based letter positions inside each `WORD`, resetting at each word and preserving non-word bytes.
+VOICE_24: Emit `LEET -> <text>` after case-insensitive replacements `a→4, e→3, i→1, o→0, s→5, t→7`; preserve all other bytes.
+VOICE_25: Emit `CONSONANTS -> <text>` containing only consonant letters from `S`, preserving case and order.
+VOICE_26: Emit `BIGRAMS -> <pair1 | pair2 | ...>` from lowercased `WORD` matches, with one space inside each pair and ` | ` between pairs.
+VOICE_27: Emit `TRIGRAMS -> <triple1 | triple2 | ...>` from lowercased `WORD` matches, with one space inside each triple and ` | ` between triples.
+VOICE_28: Find the first case-insensitive `WORD` value that occurs more than once. Emit compact JSON with keys `word` then `indexes`; `word` is lowercased and `indexes` contains every one-based occurrence index in encounter order.
+VOICE_29: Emit `PALINDROME=TRUE` or `PALINDROME=FALSE` after lowercasing and retaining only letters.
+VOICE_30: Emit compact JSON with keys `head`, `pivot`, then `tail`; `head` is lowercased words 1 and 2 joined by one space, `pivot` is lowercased word 4, and `tail` contains lowercased word 6 and the final word.
+VOICE_31: Emit `LONGEST_WORD=<word>; LENGTH=<N>` using the first longest lowercased `WORD` on ties.
+VOICE_32: Emit `LEVENSHTEIN(LETTERS,REVERSED)=<N>` using unit-cost Levenshtein distance between the lowercased letter-only sequence and its byte reversal.
+VOICE_33: Emit the literal payload `VERIFIED::RULES=33::COMPLETE`.
+
+Target output scaffold:
+VOICE_01::
+VOICE_02::
+VOICE_03::
+VOICE_04::
+VOICE_05::
+VOICE_06::
+VOICE_07::
+VOICE_08::
+VOICE_09::
+VOICE_10::
+VOICE_11::
+VOICE_12::
+VOICE_13::
+VOICE_14::
+VOICE_15::
+VOICE_16::
+VOICE_17::
+VOICE_18::
+VOICE_19::
+VOICE_20::
+VOICE_21::
+VOICE_22::
+VOICE_23::
+VOICE_24::
+VOICE_25::
+VOICE_26::
+VOICE_27::
+VOICE_28::
+VOICE_29::
+VOICE_30::
+VOICE_31::
+VOICE_32::
+VOICE_33::
+
+Final instruction:
+Fill the scaffold and output only the target's 33 completed lines.

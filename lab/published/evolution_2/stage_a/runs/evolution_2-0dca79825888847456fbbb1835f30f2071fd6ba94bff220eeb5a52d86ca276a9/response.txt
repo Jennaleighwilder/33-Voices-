@@ -1,0 +1,33 @@
+VOICE_01:: The Mirror Protocol binds origin and reflection into coherent signal.
+VOICE_02:: THE MIRROR PROTOCOL BINDS ORIGIN AND REFLECTION INTO COHERENT SIGNAL.
+VOICE_03:: the mirror protocol binds origin and reflection into coherent signal.
+VOICE_04:: .langis tnerehoc otni noitcelfer dna nigiro sdnib locotorP rorriM ehT
+VOICE_05:: Gur Zveebe Cebgbpby ovaqf bevtva naq ersyrpgvba vagb pburerag fvtany.
+VOICE_06:: VGhlIE1pcnJvciBQcm90b2NvbCBiaW5kcyBvcmlnaW4gYW5kIHJlZmxlY3Rpb24gaW50byBjb2hlcmVudCBzaWduYWwu
+VOICE_07:: eiooooioiiaeeioiooeeia
+VOICE_08:: Th Mrrr Prtcl bnds rgn nd rflctn nt chrnt sgnl.
+VOICE_09:: ASCII_SUM=6594; MOD1024=450
+VOICE_10:: CRC32(E7B36EC8)
+VOICE_11:: SHA256(4923b0d4c00d7e257364dca72d65ddda75617600a27832317f6a24525ba802cf)
+VOICE_12:: WORDS=10
+VOICE_13:: CHARS_TOTAL=69; CHARS_NO_SPACE=60
+VOICE_14:: BYTES_UTF8=69
+VOICE_15:: LETTERS=59; VOWELS=22; CONSONANTS=37
+VOICE_16:: {"compressed":"TheMirrorProtocolbindsoriginandreflectionintocoherentsignal.","length":60}
+VOICE_17:: WORD_LENGTHS=3,6,8,5,6,3,10,4,8,6
+VOICE_18:: UNIQUE_LETTERS=themiropclbndsgaf
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefghilmnoprst
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> signal coherent into reflection and origin binds protocol mirror the
+VOICE_22:: TITLECASE -> The Mirror Protocol Binds Origin And Reflection Into Coherent Signal.
+VOICE_23:: ALTERNATING -> tHe mIrRoR pRoToCoL b1nd5 0r1g1n 4nd r3fl3c710n 1n70 c0h3r3n7.
+VOICE_24:: LEET -> 7h3 M1rr0r Pr070c0l b1nd5 0r1g1n 4nd r3fl3c710n 1n70 c0h3r3n7.
+VOICE_25:: CONSONANTS -> ThMrrrPrtclbndsrgnndrflctnntchrntsgnl
+VOICE_26:: BIGRAMS -> the mirror | mirror protocol | protocol binds | binds origin | origin and | and reflection | reflection into | into coherent | coherent signal
+VOICE_27:: TRIGRAMS -> the mirror protocol | mirror protocol binds | protocol binds origin | binds origin and | origin and reflection | and reflection into | reflection into coherent | into coherent signal
+VOICE_28:: {"origin_index":5,"reflection_index":7}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"subject":"Mirror Protocol","verb":"binds","objects":["origin","reflection"]}
+VOICE_31:: LONGEST_WORD=reflection; LENGTH=10
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=44
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

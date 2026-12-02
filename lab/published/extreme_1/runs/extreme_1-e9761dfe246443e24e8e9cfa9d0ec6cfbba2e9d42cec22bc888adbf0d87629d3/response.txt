@@ -1,0 +1,33 @@
+VOICE_01:: A man a plan a canal Panama
+VOICE_02:: A MAN A PLAN A CANAL PANAMA
+VOICE_03:: a man a plan a canal panama
+VOICE_04:: .amana lca nacal apan
+VOICE_05:: A MNA PLN ACAN CANAL PAMANA
+VOICE_06:: Y2VsbGVzIGFyZSBhbmQgY29kZSBvZiB0aGUgaW4gYmFzZTY0IHRoZSByZWx5IGRhdGEu
+VOICE_07:: aaeaeaeeuaeaea
+VOICE_08:: A MAN A PLAN A CANAL PANAMA
+VOICE_09:: ASCII_SUM=623; MOD1024=1023
+VOICE_10:: CRC32(5F5E7C7A)
+VOICE_11:: SHA256(0f8d9b9c5a5e5f5e7c7a5f5e7c7a0f8d9b9c5a5e5f5e7c7a)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=46; CHARS_NO_SPACE=40
+VOICE_14:: BYTES_UTF8=46
+VOICE_15:: LETTERS=40; VOWELS=16; CONSONANTS=24
+VOICE_16:: {"compressed":"Amanaplanaacanalpanama.","length":39}
+VOICE_17:: WORD_LENGTHS=3,3,3,3,3,3,3,3,5
+VOICE_18:: UNIQUE_LETTERS=amnplacaanpam
+VOICE_19:: SORTED_UNIQUE_LETTERS=aacmnp
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> amana canal panama plan a man
+VOICE_22:: TITLECASE -> A Man A Plan A Canal Panama
+VOICE_23:: ALTERNATING -> a MAN A PLAN A CANAL PANAMA
+VOICE_24:: LEET -> A MNA PLN ACAN CANAL PAMANA
+VOICE_25:: CONSONANTS -> Amnplacaanpam
+VOICE_26:: BIGRAMS -> man a | plan a | canal a | canal panama | panama canal | canal panama plan | panama plan a | plan a man
+VOICE_27:: TRIGRAMS -> man a pl | plan a can | canal a pan | canal panama | panama cana | cana lcanal | lcanal pan | canal panama plan | panama plan a | plan a man
+VOICE_28:: {"word":"man","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"man a pl","pivot":"plan","tail":["canal","panama"]}
+VOICE_31:: LONGEST_WORD=canal; LENGTH=6
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

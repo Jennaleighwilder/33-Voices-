@@ -1,0 +1,34 @@
+{
+  "capture_method": "authenticated server-key fingerprint and Ollama loopback API",
+  "engine_version": "0.40.19",
+  "execution_fingerprint": "sha256:e6bae25ba7dc951d148d844c9096456bb14c388dfd4cdc142e7f9a20c75ecff4",
+  "model_digests": [
+    {
+      "ollama_digest": "92e2d009487fe8e2e5d8e7d2d1f370a91cee574c31081a9bbed70826c4ddcb79",
+      "slot_id": "llama-3.2-1b-instruct-q8_0"
+    },
+    {
+      "ollama_digest": "1100b6bdba89555d957b3445ab44a64e05b4afb83f21b6d1a631bf891eb44e00",
+      "slot_id": "llama-3.2-3b-instruct-q8_0"
+    },
+    {
+      "ollama_digest": "2c74072cad29ea0dda4bddec2439c78b6e2d5febdba4ad3754dc0a0a5884e028",
+      "slot_id": "qwen2.5-1.5b-instruct-q8_0"
+    },
+    {
+      "ollama_digest": "8b21f392781323fb1c14bce2ea7118cac5dd8048bb61cdf61dc98b3ae6e72c0d",
+      "slot_id": "qwen2.5-3b-instruct-q8_0"
+    },
+    {
+      "ollama_digest": "79cbfb000564f57d16e9e7b0b6e3a446589011842105ea789afaf2b0e6642515",
+      "slot_id": "gemma-3-1b-it-q8_0"
+    },
+    {
+      "ollama_digest": "6d719d5b8de89eef9d2a25d4f2fa220ec3635ebdb11fb774b6800ad5c5fa9ee7",
+      "slot_id": "gemma-3-4b-it-q8_0"
+    }
+  ],
+  "model_sources_sha256": "566b25aaec2cdb304f3181bdbb9f3b18322c43dff9fa3e8f402c83f0baaf8fe9",
+  "observed_at": "2026-12-02T05:32:28.213328Z",
+  "schema": "voices-lab.execution-identity.v2"
+}

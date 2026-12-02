@@ -1,0 +1,214 @@
+{
+  "schema": "wren.github-public-code-name-atlas.v1",
+  "receipt_kind": "connected-github-public-name-crosscheck",
+  "status": "VERIFIED",
+  "observed_at": "2026-12-02T15:05:01Z",
+  "source": {
+    "provider": "connected GitHub account",
+    "owner": "Jennaleighwilder",
+    "operation": "list repositories accessible to the authenticated user, filtered by owner",
+    "page_size": 100,
+    "page_offsets_checked": [0, 100]
+  },
+  "repository_inventory": {
+    "repository_count": 100,
+    "public_repository_count": 66,
+    "private_repository_count": 34,
+    "pagination_complete": true,
+    "private_repository_names_published": false
+  },
+  "matching_method": {
+    "candidate_source_sha256": "0dfba2ab942135a642cdc6c7efe25d9a632a23b08e0b07528df18b1c48c994eb",
+    "catalog_candidate_labels": 227,
+    "public_atlas_source": "evidence/receipts/wren-code-name-atlas.receipt.json",
+    "public_atlas_display_labels": 78,
+    "normalization": "uppercase each value, replace each non-alphanumeric run with one underscore, then strip leading and trailing underscores",
+    "match_rule": "exact normalized equality between a catalog candidate label and a public repository name",
+    "exact_public_candidate_match_count": 64,
+    "published_exact_public_match_count": 22
+  },
+  "privacy_boundary": {
+    "withheld_public_match_count": 42,
+    "withheld_names_published": false,
+    "basis": "Only exact matches whose labels were already admitted to the 78-label privacy-filtered public atlas are published. Additional exact public repository-name matches outside that display set remain omitted."
+  },
+  "published_exact_public_matches": [
+    {
+      "atlas_label": "VOICELOCK",
+      "repository_full_name": "Jennaleighwilder/voicelock",
+      "url": "https://github.com/Jennaleighwilder/voicelock",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "THE_MIRROR_PROTOCOL",
+      "repository_full_name": "Jennaleighwilder/The-Mirror-Protocol-",
+      "url": "https://github.com/Jennaleighwilder/The-Mirror-Protocol-",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "PANDORAS_CODE",
+      "repository_full_name": "Jennaleighwilder/Pandoras-Code",
+      "url": "https://github.com/Jennaleighwilder/Pandoras-Code",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "THE_MACHINE_HAS_HINGES",
+      "repository_full_name": "Jennaleighwilder/the-machine-has-hinges",
+      "url": "https://github.com/Jennaleighwilder/the-machine-has-hinges",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "CODEAWAKE",
+      "repository_full_name": "Jennaleighwilder/codeawake",
+      "url": "https://github.com/Jennaleighwilder/codeawake",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "CRYPTO_VERIFICATION",
+      "repository_full_name": "Jennaleighwilder/crypto-verification",
+      "url": "https://github.com/Jennaleighwilder/crypto-verification",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "QUANTUM_GODEL_MACHINE",
+      "repository_full_name": "Jennaleighwilder/quantum-godel-machine",
+      "url": "https://github.com/Jennaleighwilder/quantum-godel-machine",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "WEST_OS_BENCHMARK",
+      "repository_full_name": "Jennaleighwilder/west-os-benchmark",
+      "url": "https://github.com/Jennaleighwilder/west-os-benchmark",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "CEREBRO_APP",
+      "repository_full_name": "Jennaleighwilder/cerebro-app",
+      "url": "https://github.com/Jennaleighwilder/cerebro-app",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "PERSEPHONE",
+      "repository_full_name": "Jennaleighwilder/Persephone-",
+      "url": "https://github.com/Jennaleighwilder/Persephone-",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "GAIA",
+      "repository_full_name": "Jennaleighwilder/gaia",
+      "url": "https://github.com/Jennaleighwilder/gaia",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "ASTEREA",
+      "repository_full_name": "Jennaleighwilder/Asterea-",
+      "url": "https://github.com/Jennaleighwilder/Asterea-",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "THE_THREE_FATES",
+      "repository_full_name": "Jennaleighwilder/The-Three-Fates-",
+      "url": "https://github.com/Jennaleighwilder/The-Three-Fates-",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "SOLARA_RESONANCE_ENGINE",
+      "repository_full_name": "Jennaleighwilder/solara-resonance-engine",
+      "url": "https://github.com/Jennaleighwilder/solara-resonance-engine",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "LEMNISCATE_PRINCIPLE",
+      "repository_full_name": "Jennaleighwilder/lemniscate-principle",
+      "url": "https://github.com/Jennaleighwilder/lemniscate-principle",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "DOOM_CURVE",
+      "repository_full_name": "Jennaleighwilder/DOOM-CURVE",
+      "url": "https://github.com/Jennaleighwilder/DOOM-CURVE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "SOLARPUNK_ASHEVILLE",
+      "repository_full_name": "Jennaleighwilder/solarpunk-asheville",
+      "url": "https://github.com/Jennaleighwilder/solarpunk-asheville",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "AIRMED",
+      "repository_full_name": "Jennaleighwilder/Airmed",
+      "url": "https://github.com/Jennaleighwilder/Airmed",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "OPIOID_TRACKER",
+      "repository_full_name": "Jennaleighwilder/opioid-tracker",
+      "url": "https://github.com/Jennaleighwilder/opioid-tracker",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "FUNDING_FINDER",
+      "repository_full_name": "Jennaleighwilder/funding-finder",
+      "url": "https://github.com/Jennaleighwilder/funding-finder",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "FORGOTTEN_CODE_APP",
+      "repository_full_name": "Jennaleighwilder/forgotten-code-app",
+      "url": "https://github.com/Jennaleighwilder/forgotten-code-app",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "atlas_label": "THEFORGOTTENCODE_SITE",
+      "repository_full_name": "Jennaleighwilder/theforgottencode-site",
+      "url": "https://github.com/Jennaleighwilder/theforgottencode-site",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    }
+  ],
+  "scope_limit": "An exact normalized public repository-name match verifies current public repository presence for that catalog label. It does not establish that the repository is complete, deployed, related to 33 Voices, or technically connected to any other atlas label. Private repository names and the 42 additional public matches outside the prior public-display filter are not published in this receipt."
+}

@@ -1,0 +1,120 @@
+{
+  "probe": {
+    "brief": "Archive and extend 33 Voices cross-AI stress test with chat-model control arm, small-model threshold, media lyric extraction, and SHA-256 exhibit receipts",
+    "check_exit_codes": {
+      "doctor": 0,
+      "library_status": 0,
+      "library_verify": 0,
+      "project_list": 0,
+      "route": 0,
+      "version": 0
+    },
+    "commands_ok": true,
+    "library_verified": true,
+    "required_systems": [
+      "MAAT",
+      "SAINT_JUDE",
+      "WEST_OS",
+      "ALEXANDRIA"
+    ],
+    "systems_present": {
+      "ALEXANDRIA": true,
+      "MAAT": true,
+      "SAINT_JUDE": true,
+      "WEST_OS": true
+    },
+    "transduce_version": "transduce 4.2.0 (5527338)"
+  },
+  "route": {
+    "artifacts": [
+      {
+        "artifact_id": "4c863c0a1224283caf4b29f36399194ab39031912aceaf12dac060c57437268c",
+        "artifact_kind": "documentation",
+        "content_sha256": "5e9a2dd84f58d141ad091dbd815ecc7fdc33023c714875baa2efbb8a1b09d822",
+        "project_kind": "VOICE33",
+        "relative_path": "33-Voices-.md"
+      },
+      {
+        "artifact_id": "7014bed156d2a11ec3c6d458c9eae041189121de63c175158f1ccab744f1a720",
+        "artifact_kind": "source",
+        "content_sha256": "30ad6547c1f1cd6e86a453be4b35e517330f450c2b0b0f07fb9bfef38b5e5181",
+        "project_kind": "VOICE33",
+        "relative_path": "voices33/core_utils.py"
+      },
+      {
+        "artifact_id": "6d8c0e3a5190e13a5b4224d740fa6b8040ce9758f858ca42e3bd3622d214f468",
+        "artifact_kind": "test",
+        "content_sha256": "fc8e8e5db10149861565fead8ff5c96f01f7636b41ebf8b5366c80997f722ffd",
+        "project_kind": "VOICE33",
+        "relative_path": "tests/test_hardening.py"
+      },
+      {
+        "artifact_id": "210d9ab396af640b08459b2388bbf5f9527218873e01b12473447f458197a889",
+        "artifact_kind": "configuration",
+        "content_sha256": "3aa1fda1f14c3525da176c1bd32f1dd3f788e7a49e943db619b0149531fb4225",
+        "project_kind": "VOICE33",
+        "relative_path": "Dockerfile"
+      },
+      {
+        "artifact_id": "d5ce157b4fb683523039c2df0308751745a1c259f425e5519c08ab920226d306",
+        "artifact_kind": "source",
+        "content_sha256": "282584e2c02809ea75235ede63a50c18a0ca13568010442910c8b149de6098a6",
+        "project_kind": "33_VOICES",
+        "relative_path": "index.html"
+      },
+      {
+        "artifact_id": "2b1014a13b1d870e4ad810e13af8e84ade22c3cdfadda8105817ec82fca6913c",
+        "artifact_kind": "source",
+        "content_sha256": "ff53043cb7f156b1052e32b93aba383deff3c52e3535258c7c9388b260c9eac1",
+        "project_kind": "VOICE33",
+        "relative_path": "voices33/seal.py"
+      },
+      {
+        "artifact_id": "ebfc92db447bd63f01b89cd95a6ecb8e48e4f35559738e96112847adbbab1e81",
+        "artifact_kind": "source",
+        "content_sha256": "c3e010d0af02247bba0618029e10a457deeb4f06710b9c93443a05be32ebb3fb",
+        "project_kind": "VOICE33",
+        "relative_path": "voices33/verify.py"
+      },
+      {
+        "artifact_id": "cee15cff5494bda8d8d0840ebdf9c9f83cadf1a1bdc4cd57a5223d1becba0b7d",
+        "artifact_kind": "test",
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "project_kind": "VOICE33",
+        "relative_path": "tests/__init__.py"
+      }
+    ],
+    "candidate_scores": [
+      {"project_kind": "VOICE33", "score": 1143.375, "selected": true},
+      {"project_kind": "VOICELOCK", "score": 291.125, "selected": false},
+      {"project_kind": "TRANSDUCE", "score": 273.5, "selected": false},
+      {"project_kind": "FIVE_ELEMENT_QUIZ", "score": 272.25, "selected": false},
+      {"project_kind": "THE_BLOOD_CODEX_MODULE_ONE", "score": 269.875, "selected": false},
+      {"project_kind": "CRYPTO_VERIFICATION", "score": 246.0, "selected": false},
+      {"project_kind": "MAAT", "score": 212.75, "selected": false},
+      {"project_kind": "WEST_OS_BENCHMARK", "score": 202.125, "selected": false},
+      {"project_kind": "WREN", "score": 183.5, "selected": false},
+      {"project_kind": "WREN_TECHNICAL_EVIDENCE", "score": 165.375, "selected": false},
+      {"project_kind": "HYPERINTELLIGENCE", "score": 164.125, "selected": false},
+      {"project_kind": "WEST_OS", "score": 95.125, "selected": false},
+      {"project_kind": "HOLLOW", "score": 62.875, "selected": false},
+      {"project_kind": "MURDERLOCK", "score": 55.875, "selected": false},
+      {"project_kind": "WAMM", "score": 54.25, "selected": false}
+    ],
+    "catalog_artifacts": 9685,
+    "catalog_root": "9891e80198c15a54a62a11e188695a6743181029337037ff42b707fa1fa26768",
+    "omitted_artifacts": 9677,
+    "project_kinds": ["VOICE33"],
+    "selected_artifacts": 8
+  },
+  "schema": "33-voices.wren-probe-receipt.v1",
+  "scope_limit": "This receipt verifies the archived Wren Systems probe and its library-routing result. It does not independently score model outputs or establish a causal mechanism for 33 Voices behavior.",
+  "source": {
+    "filename": "wren_probe_33_voices.json",
+    "generated_at_utc": "2026-11-30T07:42:47.764093+00:00",
+    "schema": "wrentech.wren-systems.probe.v1",
+    "sha256": "775504642aa0ac205b39a84069d2df577a53f5e7554d52d7da9a45c5f24dedb8",
+    "size": 216870
+  },
+  "status": "VERIFIED"
+}

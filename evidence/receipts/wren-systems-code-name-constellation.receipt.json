@@ -1,0 +1,147 @@
+{
+  "schema": "33-voices.wren-constellation-receipt.v1",
+  "status": "VERIFIED",
+  "receipt_kind": "post-hoc sanitized catalog-route receipt",
+  "source": {
+    "name": "wren_probe_33_voices_constellation.json",
+    "sha256": "4bf48378a7538c39278a8372f02c7d218eae9e5d14084616503fd3f70e0d2ceb",
+    "size": 222536,
+    "generated_at_utc": "2026-12-02T14:24:40.965158+00:00",
+    "source_schema": "wrentech.wren-systems.probe.v1"
+  },
+  "brief": "Audit Jennifer's named code systems for direct, partial, or excluded relationships to the 33 Voices public evidence lab; preserve a sanitized route receipt without claiming causal model mechanisms",
+  "probe": {
+    "commands_ok": true,
+    "library_verified": true,
+    "transduce_version": "4.2.0",
+    "transduce_build": "5527338",
+    "required_systems": [
+      "MAAT",
+      "SAINT_JUDE",
+      "WEST_OS",
+      "ALEXANDRIA"
+    ],
+    "systems_present": {
+      "MAAT": true,
+      "SAINT_JUDE": true,
+      "WEST_OS": true,
+      "ALEXANDRIA": true
+    },
+    "check_exit_codes": {
+      "version": 0,
+      "doctor": 0,
+      "library_status": 0,
+      "library_verify": 0,
+      "project_list": 0,
+      "route": 0
+    }
+  },
+  "route": {
+    "catalog_artifacts": 9699,
+    "catalog_root": "293705518cccb3493b4629126daeac50598ea67779135875998f078b493c32b8",
+    "selected_artifacts": 9,
+    "omitted_artifacts": 9690,
+    "project_kinds": [
+      "VOICE33",
+      "PUBLIC"
+    ],
+    "artifacts": [
+      {
+        "project_kind": "VOICE33",
+        "relative_path": "33-Voices-.md",
+        "artifact_kind": "documentation",
+        "content_sha256": "5e9a2dd84f58d141ad091dbd815ecc7fdc33023c714875baa2efbb8a1b09d822",
+        "size_bytes": 476,
+        "relevance": 82.0
+      },
+      {
+        "project_kind": "PUBLIC",
+        "relative_path": "public.json",
+        "artifact_kind": "source",
+        "content_sha256": "7d21b21269c3cd9868161ad2bdc448a95ad1d0dde887fd9a4880c779fe15993b",
+        "size_bytes": 1009,
+        "relevance": 45.0
+      },
+      {
+        "project_kind": "33_VOICES",
+        "relative_path": "index.html",
+        "artifact_kind": "source",
+        "content_sha256": "282584e2c02809ea75235ede63a50c18a0ca13568010442910c8b149de6098a6",
+        "size_bytes": 14419,
+        "relevance": 49.0
+      },
+      {
+        "project_kind": "VOICE33",
+        "relative_path": "tests/test_hardening.py",
+        "artifact_kind": "test",
+        "content_sha256": "fc8e8e5db10149861565fead8ff5c96f01f7636b41ebf8b5366c80997f722ffd",
+        "size_bytes": 4262,
+        "relevance": 43.5
+      },
+      {
+        "project_kind": "VOICE33",
+        "relative_path": "Dockerfile",
+        "artifact_kind": "configuration",
+        "content_sha256": "3aa1fda1f14c3525da176c1bd32f1dd3f788e7a49e943db619b0149531fb4225",
+        "size_bytes": 403,
+        "relevance": 42.0
+      },
+      {
+        "project_kind": "VOICE33",
+        "relative_path": "voices33/core_utils.py",
+        "artifact_kind": "source",
+        "content_sha256": "30ad6547c1f1cd6e86a453be4b35e517330f450c2b0b0f07fb9bfef38b5e5181",
+        "size_bytes": 19552,
+        "relevance": 47.0
+      },
+      {
+        "project_kind": "VOICE33",
+        "relative_path": "voices33/seal.py",
+        "artifact_kind": "source",
+        "content_sha256": "ff53043cb7f156b1052e32b93aba383deff3c52e3535258c7c9388b260c9eac1",
+        "size_bytes": 1739,
+        "relevance": 43.0
+      },
+      {
+        "project_kind": "VOICE33",
+        "relative_path": "voices33/verify.py",
+        "artifact_kind": "source",
+        "content_sha256": "c3e010d0af02247bba0618029e10a457deeb4f06710b9c93443a05be32ebb3fb",
+        "size_bytes": 3896,
+        "relevance": 43.0
+      },
+      {
+        "project_kind": "VOICE33",
+        "relative_path": "tests/__init__.py",
+        "artifact_kind": "test",
+        "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "relevance": 31.5
+      }
+    ],
+    "candidate_scores": [
+      {"project_kind": "VOICE33", "score": 1140.625, "selected": true},
+      {"project_kind": "PUBLIC", "score": 1045.0, "selected": true},
+      {"project_kind": "GUERRILLA_WEALTH", "score": 300.125, "selected": false},
+      {"project_kind": "VOICELOCK", "score": 297.125, "selected": false},
+      {"project_kind": "CRYPTO_VERIFICATION", "score": 278.625, "selected": false},
+      {"project_kind": "BLOOD_IS_CODE", "score": 275.625, "selected": false},
+      {"project_kind": "ELEV8TEK_WORTH_ENGINE", "score": 275.625, "selected": false},
+      {"project_kind": "QUANTUM_GODEL_MACHINE", "score": 269.625, "selected": false},
+      {"project_kind": "QUANTUM_ANTHOLOGY_ENGINE", "score": 269.25, "selected": false},
+      {"project_kind": "GRIT_ENGINE", "score": 239.875, "selected": false},
+      {"project_kind": "IMO_2025_PROOF_ENGINE", "score": 236.75, "selected": false},
+      {"project_kind": "OPIOID_TRACKER", "score": 200.875, "selected": false},
+      {"project_kind": "WEST_OS_BENCHMARK", "score": 167.75, "selected": false},
+      {"project_kind": "HYPERINTELLIGENCE", "score": 165.875, "selected": false},
+      {"project_kind": "LOOM", "score": 157.125, "selected": false},
+      {"project_kind": "JAYNES_FLOORING", "score": 151.375, "selected": false},
+      {"project_kind": "WRENTECH_GUIDE", "score": 141.5, "selected": false},
+      {"project_kind": "WEST_OS", "score": 110.75, "selected": false},
+      {"project_kind": "PARADISE_RUN", "score": 109.5, "selected": false},
+      {"project_kind": "MURDERERS_LOCK_DEMO", "score": 98.0, "selected": false}
+    ]
+  },
+  "interpretation": "The route selected nine stored artifacts under VOICE33, 33_VOICES, and PUBLIC for this public-evidence brief. Candidate scores record retrieval proximity only. An unselected code name is not evidence of a technical dependency or direct relationship to 33 Voices.",
+  "scope_limit": "This current catalog audit verifies system presence, library integrity, and the named-project route for the public evidence task. It does not execute every named system, prove that unselected projects are technically connected, independently score model outputs, or establish a causal mechanism."
+}

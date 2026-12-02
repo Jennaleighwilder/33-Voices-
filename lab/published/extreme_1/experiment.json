@@ -1,0 +1,42 @@
+{
+  "schema": "voices-lab.extreme.v1",
+  "experiment_id": "extreme_1",
+  "study_type": "exploratory",
+  "files": {
+    "rules": "../rules/voices_v2.json",
+    "sentences": "sentences.json",
+    "example": "../published/evolution_2/sentences.json"
+  },
+  "example": {
+    "sentence_id": "W01",
+    "source_experiment": "evolution_2"
+  },
+  "factors": {
+    "sentence_ids": ["X01", "X02", "X03", "X04", "X05", "X06", "X07", "X08", "X09", "X10", "X11", "X12"],
+    "prompt_modes": ["copy_control", "direct_compute", "label_scaffold", "one_shot_transfer"],
+    "replicates": 3
+  },
+  "decoding": {
+    "temperature": 0,
+    "seed": 33,
+    "num_predict": 2048,
+    "num_ctx": 16384,
+    "stream": false,
+    "stop": []
+  },
+  "runtime": {
+    "engine_version": "0.40.19",
+    "execution_fingerprint": "sha256:e6bae25ba7dc951d148d844c9096456bb14c388dfd4cdc142e7f9a20c75ecff4"
+  },
+  "model": {
+    "slot_id": "qwen2.5-3b-instruct-q8_0",
+    "repository_id": "Qwen/Qwen2.5-3B-Instruct",
+    "runtime_name": "voices-lab/e2-qwen2.5-3b-instruct-q8_0",
+    "weight_type": "instruct",
+    "quantization": "Q8_0",
+    "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "gguf_sha256": "6efb7f15ab94026e50617a11231fc2ef94b0eaeaf374e92eaa5cb7bfca0431f3",
+    "ollama_digest": "8b21f392781323fb1c14bce2ea7118cac5dd8048bb61cdf61dc98b3ae6e72c0d",
+    "native_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  }
+}

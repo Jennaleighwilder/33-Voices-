@@ -1,0 +1,33 @@
+VOICE_01:: Quote "mirror" wraps slash\paths; mirror keeps commas, braces, semicolons.
+VOICE_02:: QUOTE "MIRROR" WRAPS SLASH\PATHS; MIRROR KEEPS COMMAS, BRACES, SEMICOLONS.
+VOICE_03:: quote "mirror" wraps slash\paths; mirror keeps commas, braces, semicolons.
+VOICE_04:: .snolocimes ,secarb ,sammoc speek rorrim ;shtap\hsals sparw "rorrim" etouQ
+VOICE_05:: Dhbgr "zveebe" jencf fynfu\cnguf; zveebe xrrcf pbzznf, oenprf, frzvpbybaf.
+VOICE_06:: UXVvdGUgIm1pcnJvciIgd3JhcHMgc2xhc2hccGF0aHM7IG1pcnJvciBrZWVwcyBjb21tYXMsIGJyYWNlcywgc2VtaWNvbG9ucy4=
+VOICE_07:: uoeioaaaioeeoaaeeioo
+VOICE_08:: Qt "mrrr" wrps slsh\pths; mrrr kps cmms, brcs, smclns.
+VOICE_09:: ASCII_SUM=6993; MOD1024=849
+VOICE_10:: CRC32(A9CB920A)
+VOICE_11:: SHA256(156aef019d98b3c90e01b5c975a90afa9bb9f85520159affe68bf6374e99bbd6)
+VOICE_12:: WORDS=10
+VOICE_13:: CHARS_TOTAL=74; CHARS_NO_SPACE=66
+VOICE_14:: BYTES_UTF8=74
+VOICE_15:: LETTERS=59; VOWELS=20; CONSONANTS=39
+VOICE_16:: {"compressed":"Quote\"mirror\"wrapsslash\\paths;mirrorkeepscommas,braces,semicolons.","length":66}
+VOICE_17:: WORD_LENGTHS=5,6,5,5,5,6,5,6,6,10
+VOICE_18:: UNIQUE_LETTERS=quotemirwapslhkcbn
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcehiklmnopqrstuw
+VOICE_20:: DIGITS=0; PUNCT=7
+VOICE_21:: WORDS_REVERSED -> semicolons braces commas keeps mirror paths slash wraps mirror quote
+VOICE_22:: TITLECASE -> Quote "Mirror" Wraps Slash\Paths; Mirror Keeps Commas, Braces, Semicolons.
+VOICE_23:: ALTERNATING -> qUoTe "mIrRoR" wRaPs sLaSh\pAtHs; mIrRoR kEePs cOmMaS, bRaCeS, sEmIcOlOnS.
+VOICE_24:: LEET -> Qu073 "m1rr0r" wr4p5 5l45h\p47h5; m1rr0r k33p5 c0mm45, br4c35, 53m1c0l0n5.
+VOICE_25:: CONSONANTS -> Qtmrrrwrpsslshpthsmrrrkpscmmsbrcssmclns
+VOICE_26:: BIGRAMS -> quote mirror | mirror wraps | wraps slash | slash paths | paths mirror | mirror keeps | keeps commas | commas braces | braces semicolons
+VOICE_27:: TRIGRAMS -> quote mirror wraps | mirror wraps slash | wraps slash paths | slash paths mirror | paths mirror keeps | mirror keeps commas | keeps commas braces | commas braces semicolons
+VOICE_28:: {"word":"mirror","indexes":[2,6]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"quote mirror","pivot":"slash","tail":["mirror","semicolons"]}
+VOICE_31:: LONGEST_WORD=semicolons; LENGTH=10
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=48
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

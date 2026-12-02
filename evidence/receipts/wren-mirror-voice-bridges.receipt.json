@@ -1,0 +1,96 @@
+{
+  "schema": "wren.mirror-voice-bridge-ledger.v1",
+  "status": "VERIFIED",
+  "receipt_kind": "post-hoc sanitized relationship-probe receipt",
+  "source": {
+    "name": "wren_probe_mirror_voice_bridges.json",
+    "sha256": "7d4995ce1e751b68cf82eddcdd83dbbe41b2bfd19c07df5bc1547461d0563ff6",
+    "size": 726450,
+    "generated_at_utc": "2026-12-02T14:33:36.916468+00:00",
+    "source_schema": "wrentech.wren-systems.probe.v1"
+  },
+  "brief": "Find stored artifact evidence for direct, partial, or excluded relationships between 33 Voices or VOICE33 and MIRROR_PROTOCOL, THE_MIRROR_PROTOCOL, MIRROR_PROTOCOL_EMERGENCE_ENGINE, VOICELOCK, ECHO, HOLLOW, and LOOM; report shared artifacts or explicit references only and do not infer relationships from names",
+  "probe": {
+    "commands_ok": true,
+    "library_verified": true,
+    "required_systems_present": true,
+    "check_exit_codes": {
+      "version": 0,
+      "doctor": 0,
+      "library_status": 0,
+      "library_verify": 0,
+      "project_list": 0,
+      "route": 0
+    }
+  },
+  "route": {
+    "catalog_artifacts": 9699,
+    "catalog_root": "293705518cccb3493b4629126daeac50598ea67779135875998f078b493c32b8",
+    "selected_artifacts": 41,
+    "omitted_artifacts": 9658,
+    "selected_project_kinds": [
+      "VOICELOCK",
+      "MIRROR_PROTOCOL_EMERGENCE_ENGINE",
+      "LOOM",
+      "MIRROR_PROTOCOL"
+    ],
+    "not_selected_named_candidates": [
+      {"project_kind": "HOLLOW", "score": 1178.125},
+      {"project_kind": "VOICE33", "score": 1146.0},
+      {"project_kind": "ECHO", "score": 1137.625},
+      {"project_kind": "THE_MIRROR_PROTOCOL", "score": 1092.5}
+    ]
+  },
+  "bridge_ledger": [
+    {
+      "project_kind": "VOICELOCK",
+      "classification": "direct_documented_bridge",
+      "selected_artifacts": 13,
+      "selected_excerpts_with_33_voices": 10,
+      "selected_excerpts_with_mirror_protocol": 12,
+      "selected_excerpts_with_voicelock": 12,
+      "basis": "Selected source and documentation identify VoiceLock as a 33 Voices engine under the Mirror Protocol name. The canonical server source embeds the 33-line signature beginning with the Mirror Protocol target sentence."
+    },
+    {
+      "project_kind": "MIRROR_PROTOCOL",
+      "classification": "documented_project_continuity_without_33_token",
+      "selected_artifacts": 11,
+      "selected_excerpts_with_33_voices": 0,
+      "selected_excerpts_with_mirror_protocol": 6,
+      "selected_excerpts_with_voicelock": 0,
+      "basis": "Selected artifacts document Mirror Protocol projects and archives, but the selected search excerpts did not contain a 33 Voices token."
+    },
+    {
+      "project_kind": "MIRROR_PROTOCOL_EMERGENCE_ENGINE",
+      "classification": "name_and_project_continuity_only",
+      "selected_artifacts": 4,
+      "selected_excerpts_with_33_voices": 0,
+      "selected_excerpts_with_mirror_protocol": 3,
+      "selected_excerpts_with_voicelock": 0,
+      "basis": "Selected artifacts establish an Emergence Engine project using the Mirror Protocol name; they do not provide a 33 Voices reference in the selected search excerpts."
+    },
+    {
+      "project_kind": "LOOM",
+      "classification": "no_documented_bridge_in_selected_excerpts",
+      "selected_artifacts": 13,
+      "selected_excerpts_with_33_voices": 0,
+      "selected_excerpts_with_mirror_protocol": 0,
+      "selected_excerpts_with_voicelock": 0,
+      "basis": "LOOM was retained by the semantic route, but none of its selected search excerpts contained the tested 33 Voices, Mirror Protocol, or VoiceLock tokens."
+    }
+  ],
+  "direct_reference_artifacts": [
+    {"project_kind": "VOICELOCK", "relative_path": "voicelock.md", "content_sha256": "dfbb4333247bc4a2ab848a3392abd95e10a07ad28a61a52f04c48d9c1fef7d9c"},
+    {"project_kind": "VOICELOCK", "relative_path": "server/voices.js", "content_sha256": "7adab429c517128222cad95d9c65f0dcd860c7156fda643fb4e22ed51b284e23"},
+    {"project_kind": "VOICELOCK", "relative_path": "README.md", "content_sha256": "0c87d1cb3f7c06fdeab32f08ef2da80f9b75a69b62a275d89d5d2212999e27bf"},
+    {"project_kind": "VOICELOCK", "relative_path": "docs/COMPLIANCE-ROADMAP.md", "content_sha256": "27292f9283575a2116180b840d2cf0af1804d9fe7b0d53b137d4451c24ede2e1"},
+    {"project_kind": "VOICELOCK", "relative_path": "docs/VOICELOCK-DESIGN-COMPARISON.md", "content_sha256": "82cfb5bf28f9ee387324a37fbed69eeacdd90a8c975d4c51d17bdb65e64bab08"},
+    {"project_kind": "VOICELOCK", "relative_path": "public/index.html", "content_sha256": "7e33e7faa86b56bbb3790053db9f9863496eeda61721a6003fa2fcfb8462ac19"},
+    {"project_kind": "VOICELOCK", "relative_path": "public/signup.html", "content_sha256": "ad37f3da74f36a2a2b415adc3aa36a3727f169174719293df95ac4a46f4dc246"},
+    {"project_kind": "VOICELOCK", "relative_path": "public/style.css", "content_sha256": "d1d5ed97dff573fe5a74bd20b71602f89a9514a22a1b152d7a1fc5795c7fb2cf"},
+    {"project_kind": "VOICELOCK", "relative_path": "public/verify.html", "content_sha256": "2f0b9207bdee9fab02964ff61fea423c3759def094dca43b2cce1e3420785a88"},
+    {"project_kind": "VOICELOCK", "relative_path": "server/server.js", "content_sha256": "cdb5f4837c6a328cf19193303f8a209ae970d35ec3a5a4d8011e7d0c5d0c8c0b"}
+  ],
+  "interpretation": "VoiceLock is the only direct documented bridge in the selected evidence because its stored source and documentation explicitly join the 33 Voices engine, the canonical 33-line signature, and the Mirror Protocol name. Other classifications preserve project continuity or route proximity without converting those facts into a dependency claim.",
+  "scope_limit": "Counts are keyword incidence in the 41 selected search excerpts preserved by the verified route, not a full-text claim about every catalog artifact. This receipt does not prove runtime dependency, shared execution, current deployment readiness, performance claims, legal status, or a causal model mechanism."
+}

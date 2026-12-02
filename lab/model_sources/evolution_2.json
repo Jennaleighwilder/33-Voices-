@@ -1,0 +1,134 @@
+{
+  "cmake_version": "3.31.10",
+  "converter_revision": "08dc1cea9e96f2f6fab5ba0dcb29d5f2b802090d",
+  "converter_url": "https://github.com/ggml-org/llama.cpp.git",
+  "huggingface_hub_version": "0.36.0",
+  "models": [
+    {
+      "gguf_sha256": "3596fd87264297253e1af17880e2436ecce139ad51b2d805f0619124491798e7",
+      "ollama_digest": "92e2d009487fe8e2e5d8e7d2d1f370a91cee574c31081a9bbed70826c4ddcb79",
+      "quantization": "Q8_0",
+      "repo_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "runtime_name": "voices-lab/e2-llama-3.2-1b-instruct-q8_0",
+      "size": "1b",
+      "slot_id": "llama-3.2-1b-instruct-q8_0",
+      "source_files": [
+        {
+          "path": "model.safetensors",
+          "sha256": "1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f",
+          "size": 2471645608
+        }
+      ],
+      "source_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+      "weight_type": "instruct"
+    },
+    {
+      "gguf_sha256": "34499a52614e5e35aaeb4b52fb8451475d7ebd02e190997759d1f692116924ed",
+      "ollama_digest": "1100b6bdba89555d957b3445ab44a64e05b4afb83f21b6d1a631bf891eb44e00",
+      "quantization": "Q8_0",
+      "repo_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "runtime_name": "voices-lab/e2-llama-3.2-3b-instruct-q8_0",
+      "size": "3b",
+      "slot_id": "llama-3.2-3b-instruct-q8_0",
+      "source_files": [
+        {
+          "path": "model-00001-of-00002.safetensors",
+          "sha256": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+          "size": 4965799096
+        },
+        {
+          "path": "model-00002-of-00002.safetensors",
+          "sha256": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c",
+          "size": 1459729952
+        }
+      ],
+      "source_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "weight_type": "instruct"
+    },
+    {
+      "gguf_sha256": "8ba1315277cb6b3e0fb5901c921b9c9f58523667a5df7b85cdefbe28a6b6c8fc",
+      "ollama_digest": "2c74072cad29ea0dda4bddec2439c78b6e2d5febdba4ad3754dc0a0a5884e028",
+      "quantization": "Q8_0",
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "runtime_name": "voices-lab/e2-qwen2.5-1.5b-instruct-q8_0",
+      "size": "1.5b",
+      "slot_id": "qwen2.5-1.5b-instruct-q8_0",
+      "source_files": [
+        {
+          "path": "model.safetensors",
+          "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+          "size": 3087467144
+        }
+      ],
+      "source_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "weight_type": "instruct"
+    },
+    {
+      "gguf_sha256": "6efb7f15ab94026e50617a11231fc2ef94b0eaeaf374e92eaa5cb7bfca0431f3",
+      "ollama_digest": "8b21f392781323fb1c14bce2ea7118cac5dd8048bb61cdf61dc98b3ae6e72c0d",
+      "quantization": "Q8_0",
+      "repo_id": "Qwen/Qwen2.5-3B-Instruct",
+      "runtime_name": "voices-lab/e2-qwen2.5-3b-instruct-q8_0",
+      "size": "3b",
+      "slot_id": "qwen2.5-3b-instruct-q8_0",
+      "source_files": [
+        {
+          "path": "model-00001-of-00002.safetensors",
+          "sha256": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+          "size": 3968658944
+        },
+        {
+          "path": "model-00002-of-00002.safetensors",
+          "sha256": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+          "size": 2203268048
+        }
+      ],
+      "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "weight_type": "instruct"
+    },
+    {
+      "gguf_sha256": "a36bdeb686132d307a425b3519b7d8edeb629d537d3d8e026080bb5158c3128d",
+      "ollama_digest": "79cbfb000564f57d16e9e7b0b6e3a446589011842105ea789afaf2b0e6642515",
+      "quantization": "Q8_0",
+      "repo_id": "google/gemma-3-1b-it",
+      "runtime_name": "voices-lab/e2-gemma-3-1b-it-q8_0",
+      "size": "1b",
+      "slot_id": "gemma-3-1b-it-q8_0",
+      "source_files": [
+        {
+          "path": "model.safetensors",
+          "sha256": "3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6",
+          "size": 1999811208
+        }
+      ],
+      "source_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "weight_type": "instruct"
+    },
+    {
+      "gguf_sha256": "49dd57e734b5a824d568872a1a18e096582f903e8b00e24ec79e10af83466321",
+      "ollama_digest": "6d719d5b8de89eef9d2a25d4f2fa220ec3635ebdb11fb774b6800ad5c5fa9ee7",
+      "quantization": "Q8_0",
+      "repo_id": "google/gemma-3-4b-it",
+      "runtime_name": "voices-lab/e2-gemma-3-4b-it-q8_0",
+      "size": "4b",
+      "slot_id": "gemma-3-4b-it-q8_0",
+      "source_files": [
+        {
+          "path": "model-00001-of-00002.safetensors",
+          "sha256": "eb5fd5e97ddd07b56778733e9653c07312529cb00980a318fc3e1c4e3b5a8f1f",
+          "size": 4961251752
+        },
+        {
+          "path": "model-00002-of-00002.safetensors",
+          "sha256": "fdde0e5aa5ced0fa203b3d50f4ab78168b7e3a3e08c6349f5cc9326666e1bb13",
+          "size": 3639026128
+        }
+      ],
+      "source_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "weight_type": "instruct"
+    }
+  ],
+  "remote_python": "/opt/homebrew/bin/python3",
+  "remote_python_version": "3.14.3",
+  "schema": "voices-lab.model-sources.v1"
+}

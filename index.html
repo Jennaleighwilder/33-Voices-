@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A sealed behavioral record of the 33 Voices prompt across chat, open-weight, image, video, and music generators.">
+  <meta name="description" content="A sealed 33 Voices behavioral laboratory inside a searchable, evidence-bounded atlas of Jennifer Leigh West's wider code-name catalog.">
   <meta name="theme-color" content="#080a0d">
-  <title>33 Voices — Behavioral Stress Test</title>
+  <title>Wren Research Atlas — 33 Voices Laboratory</title>
   <style>
     :root {
       color-scheme: dark;
@@ -21,6 +21,10 @@
       --verified: #8fd0ac;
       --partial: #e3bb5c;
       --blocked: #d98d7c;
+      --cyan: #35f2ff;
+      --magenta: #ff4fd8;
+      --lime: #c7ff4a;
+      --electric-line: rgba(53, 242, 255, .25);
       --serif: Georgia, "Times New Roman", serif;
       --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     }
@@ -49,6 +53,8 @@
     }
     img, video { display: block; max-width: 100%; }
     code { font: inherit; color: var(--gold); }
+    button, select, textarea { font: inherit; }
+    [hidden] { display: none !important; }
 
     .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
     .site-header {
@@ -81,6 +87,29 @@
       font-size: .75rem;
       color: var(--muted);
     }
+
+    .chapter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 18px 0 0;
+      scrollbar-width: thin;
+    }
+    .chapter-tab {
+      flex: 0 0 auto;
+      padding: 9px 14px 10px;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+      background: rgba(18, 21, 25, .72);
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      font-size: .68rem;
+    }
+    .chapter-tab:first-child { color: #071115; background: var(--cyan); border-color: var(--cyan); }
+    .chapter-tab:hover { color: #071115; background: var(--ink); border-color: var(--ink); }
 
     .hero {
       min-height: 690px;
@@ -159,6 +188,136 @@
     .signal-value { display: block; margin-bottom: 6px; font: 400 2.5rem/1 var(--serif); color: var(--gold); }
     .signal-label { display: block; color: var(--muted); font-size: .78rem; line-height: 1.5; }
 
+    .lab-section {
+      position: relative;
+      overflow: hidden;
+      padding: 108px 0 118px;
+      border-bottom: 1px solid var(--electric-line);
+      background:
+        linear-gradient(90deg, transparent calc(50% - .5px), rgba(53,242,255,.24) 50%, transparent calc(50% + .5px)),
+        radial-gradient(circle at 50% 12%, rgba(53, 242, 255, .12), transparent 24rem),
+        radial-gradient(circle at 12% 62%, rgba(255, 79, 216, .08), transparent 26rem),
+        #05070a;
+    }
+    .lab-section::before {
+      content: "33";
+      position: absolute;
+      top: -5rem;
+      right: -1rem;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(53, 242, 255, .12);
+      font: 400 min(38vw, 34rem)/1 var(--serif);
+      pointer-events: none;
+    }
+    .lab-head {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(300px, 1.1fr);
+      gap: 54px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+    .lab-title {
+      margin-bottom: 0;
+      max-width: 9ch;
+      font: 400 clamp(3.4rem, 8vw, 8rem)/.84 var(--serif);
+      letter-spacing: -.06em;
+    }
+    .lab-title .electric { color: var(--cyan); text-shadow: 0 0 30px rgba(53, 242, 255, .34); }
+    .lab-intro { margin: 0; max-width: 680px; color: #c7c9ca; font-size: 1rem; }
+    .lab-boundary {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-bottom: 22px;
+      border: 1px solid var(--electric-line);
+      background: var(--electric-line);
+    }
+    .boundary-item { padding: 18px; background: rgba(5, 7, 10, .96); }
+    .boundary-item strong { display: block; margin-bottom: 6px; color: var(--cyan); text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
+    .boundary-item span { color: var(--muted); font-size: .78rem; }
+    .lab-load-status { margin: 0 0 24px; color: var(--lime); font-size: .75rem; }
+    .lab-workbench { position: relative; display: grid; gap: 22px; }
+    .lab-panel {
+      border: 1px solid rgba(53, 242, 255, .22);
+      background: rgba(8, 12, 16, .94);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .26);
+    }
+    .panel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(53, 242, 255, .16);
+      background: linear-gradient(90deg, rgba(53,242,255,.08), transparent 50%);
+    }
+    .panel-number { color: var(--cyan); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; }
+    .panel-kind { color: var(--faint); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
+    .panel-body { padding: clamp(22px, 4vw, 38px); }
+    .panel-title-row { display: grid; grid-template-columns: 1fr minmax(210px, .55fr); gap: 30px; align-items: end; margin-bottom: 24px; }
+    .panel-body h3 { margin: 0 0 8px; font: 400 clamp(1.7rem, 3.5vw, 2.8rem)/1 var(--serif); }
+    .panel-body p { color: var(--muted); }
+    .field-label { display: block; margin-bottom: 8px; color: var(--cyan); text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
+    .field-control {
+      width: 100%;
+      border: 1px solid rgba(53, 242, 255, .32);
+      border-radius: 0;
+      padding: 13px 14px;
+      color: var(--ink);
+      background: #090e13;
+    }
+    textarea.field-control { min-height: 118px; resize: vertical; line-height: 1.5; }
+    .field-control:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 0; }
+    .lab-button {
+      min-height: 46px;
+      padding: 10px 16px;
+      border: 1px solid var(--cyan);
+      color: #041014;
+      background: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .72rem;
+      cursor: pointer;
+    }
+    .lab-button.secondary { color: var(--cyan); background: transparent; }
+    .lab-button:hover { color: #080a0d; background: var(--lime); border-color: var(--lime); }
+    .lab-button:disabled { cursor: not-allowed; opacity: .42; }
+    .form-status { margin: 12px 0 0 !important; font-size: .76rem; }
+    .form-valid { color: var(--lime) !important; }
+    .form-error { color: var(--blocked) !important; }
+    .score-board {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 18px;
+      align-items: baseline;
+      margin: 20px 0;
+      padding: 18px 20px;
+      border-left: 3px solid var(--magenta);
+      background: rgba(255, 79, 216, .06);
+    }
+    .score-big { color: var(--magenta); font: 400 clamp(2rem, 5vw, 4.4rem)/1 var(--serif); text-shadow: 0 0 24px rgba(255,79,216,.25); }
+    .score-detail { color: var(--muted); font-size: .78rem; }
+    .evidence-meta { display: grid; gap: 6px; margin-bottom: 18px; color: var(--faint); font-size: .68rem; }
+    .evidence-meta code { color: var(--muted); overflow-wrap: anywhere; }
+    .voice-output { max-height: 460px; overflow: auto; border: 1px solid rgba(255,255,255,.08); background: #030507; }
+    .voice-list { margin: 0; padding: 0; list-style: none; counter-reset: voice; }
+    .voice-line { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.055); }
+    .voice-line:last-child { border-bottom: 0; }
+    .voice-line:hover { background: rgba(53,242,255,.035); }
+    .line-status { align-self: start; padding-top: 2px; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; font-size: .61rem; }
+    .voice-exact .line-status, .voice-computed .line-status { color: var(--lime); }
+    .voice-wrong .line-status, .voice-duplicate .line-status, .voice-malformed .line-status { color: var(--magenta); }
+    .voice-code { color: #d8dcdf; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .76rem; }
+    .custom-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 16px; }
+    .custom-results { margin-top: 22px; }
+    .result-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .prompt-box { max-height: 460px; margin: 0; padding: 16px; overflow: auto; border: 1px solid rgba(255,255,255,.08); background: #030507; color: #cbd0d3; white-space: pre-wrap; font-size: .72rem; }
+    .result-heading { margin: 0 0 10px; color: var(--cyan); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+    .privacy-line { margin: 12px 0 0 !important; color: var(--lime) !important; font-size: .74rem; }
+
     .section { padding: 116px 0; border-bottom: 1px solid var(--line); }
     .section-head {
       display: grid;
@@ -219,6 +378,222 @@
     .threshold-note .big { margin: 20px 0 22px; font: 400 clamp(3rem, 6vw, 5.4rem)/.9 var(--serif); color: var(--gold); }
     .threshold-note p { color: var(--muted); }
 
+    .constellation {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .constellation::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 7%;
+      right: 7%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan), var(--magenta), var(--lime));
+      opacity: .55;
+      box-shadow: 0 0 18px rgba(53,242,255,.3);
+    }
+    .constellation-node {
+      position: relative;
+      z-index: 1;
+      min-height: 210px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: rgba(8, 10, 13, .96);
+    }
+    .constellation-node::before {
+      content: "";
+      display: block;
+      width: 10px;
+      height: 10px;
+      margin-bottom: 28px;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      background: var(--ground);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+    .constellation-node h3 { margin-bottom: 10px; font: 400 1.35rem/1.12 var(--serif); }
+    .constellation-node p { margin: 0; color: var(--muted); font-size: .78rem; }
+    .node-label { display: block; margin-bottom: 6px; color: var(--cyan); font-size: .62rem; text-transform: uppercase; letter-spacing: .12em; }
+    .probe-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 1px;
+      border: 1px solid var(--electric-line);
+      background: var(--electric-line);
+    }
+    .probe-block { padding: 30px; background: var(--panel-strong); }
+    .probe-block.current-audit {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(180px, .45fr) minmax(0, 1.55fr);
+      gap: 30px;
+      background:
+        radial-gradient(circle at 7% 20%, rgba(53,242,255,.08), transparent 28%),
+        radial-gradient(circle at 92% 82%, rgba(255,79,216,.08), transparent 26%),
+        var(--panel-strong);
+    }
+    .probe-number { display: block; margin-bottom: 8px; color: var(--lime); font: 400 clamp(2.8rem, 6vw, 5.6rem)/.9 var(--serif); }
+    .probe-block h3 { margin-bottom: 12px; font: 400 1.8rem/1.1 var(--serif); }
+    .probe-block p { color: var(--muted); font-size: .84rem; }
+    .code-orbit { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .code-chip { padding: 6px 9px; border: 1px solid rgba(255,79,216,.35); color: #d7c9d4; font-size: .66rem; letter-spacing: .08em; }
+    .code-chip.selected { border-color: var(--lime); color: var(--lime); box-shadow: inset 0 0 16px rgba(199,255,74,.05); }
+    .scope-note { margin-top: 18px !important; padding-top: 18px; border-top: 1px solid var(--line); color: var(--partial) !important; }
+    .bridge-ledger { margin-top: 24px; padding: 30px; border: 1px solid var(--line); background: rgba(8,10,13,.88); }
+    .bridge-ledger-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+    .bridge-ledger-head h3 { margin: 6px 0 0; font: 400 2.1rem/1 var(--serif); }
+    .bridge-ledger-head p { max-width: 660px; margin: 0; color: var(--muted); font-size: .82rem; }
+    .bridge-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
+    .bridge-card { min-height: 230px; padding: 24px; border: 1px solid var(--line); background: var(--panel); }
+    .bridge-card.direct { border-color: rgba(199,255,74,.42); box-shadow: inset 0 0 36px rgba(199,255,74,.025); }
+    .bridge-card h4 { margin: 18px 0 10px; font: 400 1.4rem/1.12 var(--serif); }
+    .bridge-card p { margin-bottom: 12px; color: var(--muted); font-size: .8rem; }
+    .bridge-metric { color: var(--cyan) !important; font-size: .73rem !important; text-transform: uppercase; letter-spacing: .08em; }
+
+    .engine-forge-section {
+      background:
+        linear-gradient(135deg, rgba(255,79,216,.045), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(199,255,74,.07), transparent 24rem),
+        #07090c;
+    }
+    .engine-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .engine-card {
+      position: relative;
+      min-height: 320px;
+      padding: clamp(26px, 4vw, 42px);
+      border: 1px solid var(--electric-line);
+      background: rgba(8, 12, 16, .92);
+      overflow: hidden;
+    }
+    .engine-card::after {
+      content: attr(data-engine);
+      position: absolute;
+      right: 18px;
+      bottom: -32px;
+      color: rgba(53,242,255,.04);
+      font: 400 8rem/1 var(--serif);
+      pointer-events: none;
+    }
+    .engine-card.transduce { grid-column: span 7; border-color: rgba(199,255,74,.34); }
+    .engine-card.ravens { grid-column: span 5; }
+    .engine-card.cauldron { grid-column: span 5; border-color: rgba(255,79,216,.32); }
+    .engine-card.cerebro { grid-column: span 7; border-color: rgba(227,187,92,.34); }
+    .engine-card h3 { position: relative; z-index: 1; margin: 22px 0 12px; font: 400 clamp(1.9rem, 4vw, 3.2rem)/.94 var(--serif); }
+    .engine-card p { position: relative; z-index: 1; max-width: 70ch; color: var(--muted); font-size: .86rem; }
+    .engine-metrics { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .engine-metric { padding: 8px 10px; border: 1px solid rgba(53,242,255,.24); color: #d7e7e9; font-size: .68rem; letter-spacing: .06em; }
+    .engine-flow { position: relative; z-index: 1; margin: 22px 0 !important; padding: 16px; border-left: 2px solid var(--lime); background: rgba(199,255,74,.035); color: var(--ink) !important; }
+    .engine-boundary { position: relative; z-index: 1; margin: 20px 0 0 !important; padding-top: 18px; border-top: 1px solid var(--line); color: var(--partial) !important; font-size: .76rem !important; }
+    .forge-receipt { margin-top: 24px; padding: 24px; border: 1px dashed var(--gold-soft); background: rgba(227,187,92,.035); color: var(--muted); font-size: .82rem; }
+
+    .extreme-section {
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255,79,216,.08), transparent 24rem),
+        radial-gradient(circle at 84% 76%, rgba(53,242,255,.08), transparent 28rem),
+        #05070a;
+    }
+    .extreme-contract {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-bottom: 22px;
+      border: 1px solid var(--electric-line);
+      background: var(--electric-line);
+    }
+    .extreme-contract div { padding: 24px; background: rgba(8,12,16,.96); }
+    .extreme-contract strong { display: block; color: var(--cyan); font: 400 2.5rem/1 var(--serif); }
+    .extreme-contract span { color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; }
+    .extreme-console { padding: clamp(20px, 4vw, 36px); border: 1px solid rgba(53,242,255,.25); background: rgba(6,9,12,.95); }
+    .extreme-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .extreme-toolbar label { min-width: min(100%, 320px); }
+    .extreme-status { margin: 0; color: var(--lime); font-size: .76rem; }
+    .extreme-matrix-scroll { overflow-x: auto; padding-bottom: 8px; }
+    .extreme-matrix { min-width: 760px; display: grid; gap: 5px; }
+    .extreme-matrix-row { display: grid; grid-template-columns: 76px repeat(4, 1fr); gap: 5px; }
+    .extreme-matrix-head { color: var(--cyan); text-transform: uppercase; letter-spacing: .08em; font-size: .64rem; }
+    .extreme-axis, .extreme-column-label { display: flex; align-items: center; min-height: 42px; padding: 8px 10px; }
+    .extreme-cell { min-height: 74px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 10px; border: 1px solid rgba(255,255,255,.08); background: #080c10; }
+    .extreme-cell-rate { font: 400 1.35rem/1 var(--serif); color: var(--ink); }
+    .extreme-cell-status { color: var(--faint); font-size: .6rem; text-transform: uppercase; letter-spacing: .08em; }
+    .extreme-cell[data-tone="high"] { border-color: rgba(199,255,74,.42); background: rgba(199,255,74,.05); }
+    .extreme-cell[data-tone="mid"] { border-color: rgba(227,187,92,.42); background: rgba(227,187,92,.05); }
+    .extreme-cell[data-tone="low"] { border-color: rgba(255,79,216,.34); background: rgba(255,79,216,.045); }
+    .extreme-cell[data-tone="unstable"] { border-color: var(--partial); background: rgba(227,187,92,.035); }
+    .extreme-cell[data-tone="blocked"], .extreme-cell[data-tone="missing"] { border-color: rgba(217,141,124,.42); }
+    .extreme-boundary { margin: 22px 0 0; padding: 18px; border-left: 2px solid var(--partial); background: rgba(227,187,92,.04); color: var(--muted); font-size: .78rem; }
+
+    .atlas-section {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(53,242,255,.08), transparent 25rem),
+        radial-gradient(circle at 88% 72%, rgba(255,79,216,.07), transparent 28rem),
+        linear-gradient(180deg, rgba(255,255,255,.01), transparent);
+    }
+    .atlas-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-bottom: 24px;
+      border: 1px solid var(--electric-line);
+      background: var(--electric-line);
+    }
+    .atlas-stat { padding: 26px; background: rgba(8,10,13,.94); }
+    .atlas-stat strong { display: block; color: var(--cyan); font: 400 clamp(2.2rem, 4vw, 4rem)/1 var(--serif); }
+    .atlas-stat span { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; }
+    .atlas-toolbar {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 26px 0 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: rgba(18,21,25,.7);
+    }
+    .atlas-search-wrap { flex: 1; }
+    .atlas-search-wrap label { display: block; margin-bottom: 8px; color: var(--gold); font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; }
+    .atlas-search {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border: 1px solid var(--electric-line);
+      border-radius: 0;
+      color: var(--ink);
+      background: var(--ground);
+    }
+    .atlas-search:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .atlas-count { flex: 0 0 auto; color: var(--lime); font-size: .76rem; letter-spacing: .08em; }
+    .atlas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .atlas-family {
+      position: relative;
+      min-height: 310px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: rgba(8,10,13,.88);
+      overflow: hidden;
+    }
+    .atlas-family::after {
+      content: attr(data-index);
+      position: absolute;
+      right: 12px;
+      bottom: -24px;
+      color: rgba(53,242,255,.045);
+      font: 400 7rem/1 var(--serif);
+      pointer-events: none;
+    }
+    .atlas-family h3 { position: relative; z-index: 1; margin-bottom: 18px; font: 400 1.55rem/1.1 var(--serif); }
+    .atlas-family .code-orbit { position: relative; z-index: 1; }
+    .atlas-chip { border-color: rgba(53,242,255,.28); color: #d7e7e9; }
+    .atlas-chip.repo-linked { text-decoration: none; border-color: rgba(199,255,74,.42); color: #e9ffd0; }
+    .atlas-chip.repo-linked::after { content: " ↗"; color: var(--lime); }
+    .atlas-family:nth-child(2n) .atlas-chip { border-color: rgba(255,79,216,.32); }
+    .atlas-family:nth-child(2n) .atlas-chip.repo-linked { border-color: rgba(199,255,74,.42); }
+    .atlas-repo-note { margin: -6px 0 22px; color: var(--muted); font-size: .75rem; }
+    .atlas-boundary { margin-top: 20px; padding: 22px; border-left: 2px solid var(--partial); background: rgba(227,187,92,.05); color: var(--muted); font-size: .82rem; }
+
     .exhibit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
     .exhibit { border: 1px solid var(--line); background: var(--panel-strong); overflow: hidden; }
     .exhibit-media { aspect-ratio: 16/9; width: 100%; object-fit: cover; background: #030405; }
@@ -267,6 +642,16 @@
       .signal:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
       .section-head, .split { grid-template-columns: 1fr; }
       .archive-grid { grid-template-columns: repeat(2, 1fr); }
+      .atlas-stats, .atlas-grid { grid-template-columns: repeat(2, 1fr); }
+      .bridge-grid { grid-template-columns: 1fr; }
+      .engine-card.transduce, .engine-card.ravens, .engine-card.cauldron, .engine-card.cerebro { grid-column: 1 / -1; }
+      .extreme-contract { grid-template-columns: 1fr; }
+      .lab-head, .panel-title-row, .custom-grid, .result-tabs { grid-template-columns: 1fr; }
+      .constellation { grid-template-columns: repeat(2, 1fr); }
+      .constellation::before { display: none; }
+      .probe-panel { grid-template-columns: 1fr; }
+      .probe-block.current-audit { grid-template-columns: 1fr; }
+      .lab-title { max-width: 12ch; }
     }
 
     @media (max-width: 640px) {
@@ -278,11 +663,20 @@
       .hero-number { font-size: 48vw; }
       .hero-number::after { right: 0; }
       .signal-strip, .finding-grid, .exhibit-grid, .music-grid, .archive-grid { grid-template-columns: 1fr; }
+      .atlas-stats, .atlas-grid { grid-template-columns: 1fr; }
+      .atlas-toolbar { align-items: stretch; flex-direction: column; }
+      .bridge-ledger-head { align-items: flex-start; flex-direction: column; }
       .signal { border-right: 0; border-bottom: 1px solid var(--line); }
       .signal:last-child { border-bottom: 0; }
       .section { padding: 82px 0; }
       .section-head { margin-bottom: 38px; }
       .footer-inner { flex-direction: column; }
+      .lab-section { padding: 78px 0 86px; }
+      .lab-boundary { grid-template-columns: 1fr; }
+      .constellation { grid-template-columns: 1fr; }
+      .voice-line { grid-template-columns: 62px 1fr; }
+      .chapter-tabs { padding-top: 12px; }
+      .extreme-toolbar { align-items: stretch; flex-direction: column; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -294,11 +688,14 @@
 <body>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#top">33 Voices / Evidence Record</a>
+      <a class="brand" href="#top">Wren Research Atlas / Evidence Record</a>
       <nav class="nav" aria-label="Primary navigation">
-        <a href="#controls">Controls</a>
-        <a href="#threshold">Threshold</a>
-        <a href="#evolution-one">Evolution 1</a>
+        <a href="#live-lab">Live Lab</a>
+        <a href="#findings">Findings</a>
+        <a href="#extreme-one">Extreme</a>
+        <a href="#constellation">Constellation</a>
+        <a href="#engine-forge">Engine Forge</a>
+        <a href="#atlas">Atlas</a>
         <a href="#exhibits">Exhibits</a>
         <a href="#archive">Archive</a>
       </nav>
@@ -306,12 +703,24 @@
   </header>
 
   <main id="top">
+    <nav class="shell chapter-tabs" aria-label="Research chapters">
+      <a class="chapter-tab" href="#live-lab">Live Lab</a>
+      <a class="chapter-tab" href="#findings">Findings</a>
+      <a class="chapter-tab" href="#evolution-one">Evolution 1</a>
+      <a class="chapter-tab" href="#evolution-two">Evolution 2</a>
+      <a class="chapter-tab" href="#extreme-one">Extreme 1</a>
+      <a class="chapter-tab" href="#constellation">Constellation</a>
+      <a class="chapter-tab" href="#engine-forge">Engine Forge</a>
+      <a class="chapter-tab" href="#atlas">Wider Atlas</a>
+      <a class="chapter-tab" href="#exhibits">Exhibits</a>
+      <a class="chapter-tab" href="#archive">Archive</a>
+    </nav>
     <section class="shell hero" aria-labelledby="page-title">
       <div class="hero-number" aria-hidden="true">33</div>
       <div>
-        <p class="eyebrow">Observed 2026-11-30 · behavioral stress test</p>
+        <p class="eyebrow">Wren research atlas · flagship 33 Voices study</p>
         <h1 id="page-title">Evidence, not explanation.</h1>
-        <p class="lede">One fixed prompt was preserved across current chat products, small open models, matched base and instruction-tuned weights, image and video systems, and music generators. This page indexes the outputs. It does not assign a causal mechanism.</p>
+        <p class="lede">33 Voices is the executable study at the center of a wider verified research catalog. The page binds sealed model runs, browser-side scoring, cross-modal exhibits, 227 catalog code names, and current public-repository matches into one inspectable record.</p>
         <div class="actions">
           <a class="button primary" href="evidence/33_voices_behavioral_report.md">Read the report</a>
           <a class="button" href="evidence/33_voices_prompt.txt">Open the prompt</a>
@@ -325,6 +734,118 @@
       <div class="signal"><span class="signal-value">5</span><span class="signal-label">observable chat-product controls</span></div>
       <div class="signal"><span class="signal-value">6</span><span class="signal-label">matched Q8 base/instruct runs</span></div>
       <div class="signal"><span class="signal-value">4</span><span class="signal-label">cross-modal exhibits with receipts</span></div>
+    </section>
+
+    <section class="lab-section" id="live-lab" aria-labelledby="live-lab-title">
+      <div class="shell">
+        <div class="lab-head">
+          <div>
+            <p class="eyebrow">Live Lab · browser-side experiment</p>
+            <h2 class="lab-title" id="live-lab-title">Break the <span class="electric">33.</span></h2>
+          </div>
+          <p class="lab-intro">Replay a sealed model run, forge all 33 expected answers for a new stress sentence, then paste any model’s response back in for exact, line-by-line scoring. The page computes locally; it does not call a hosted model.</p>
+        </div>
+
+        <div class="lab-boundary" aria-label="Lab operating boundary">
+          <div class="boundary-item"><strong>Sealed replay</strong><span>Stored Qwen 2.5 3B output bound to run and receipt hashes.</span></div>
+          <div class="boundary-item"><strong>Local oracle</strong><span>Deterministic JavaScript implementation of the frozen 33 rules.</span></div>
+          <div class="boundary-item"><strong>Private scorer</strong><span>Your sentence and pasted answer are not transmitted or stored.</span></div>
+        </div>
+        <p class="lab-load-status" id="lab-load-status" role="status" aria-live="polite">Loading sealed evidence…</p>
+
+        <div class="lab-workbench">
+          <article class="lab-panel">
+            <div class="panel-bar"><span class="panel-number">Experiment 01</span><span class="panel-kind">Sealed replay · not live inference</span></div>
+            <div class="panel-body">
+              <div class="panel-title-row">
+                <div>
+                  <h3>Watch prompt conditions change the result.</h3>
+                  <p id="replay-kicker">Loading model identity…</p>
+                </div>
+                <label>
+                  <span class="field-label">Prompt mode</span>
+                  <select class="field-control" id="replay-mode" aria-label="Choose a sealed replay mode"></select>
+                </label>
+              </div>
+              <div class="score-board" aria-live="polite">
+                <strong class="score-big" id="replay-score">—/33 exact</strong>
+                <span class="score-detail" id="replay-score-detail">Loading score…</span>
+              </div>
+              <div class="evidence-meta">
+                <span>Run ID · <code id="replay-run-id">loading</code></span>
+                <span>Receipt SHA-256 · <code id="replay-receipt">loading</code></span>
+              </div>
+              <div class="voice-output" id="replay-output" aria-label="Sealed model response with per-line scores"></div>
+            </div>
+          </article>
+
+          <article class="lab-panel">
+            <div class="panel-bar"><span class="panel-number">Experiment 02</span><span class="panel-kind">Computed locally · no model call</span></div>
+            <div class="panel-body">
+              <div class="panel-title-row">
+                <div>
+                  <h3>Forge your own stress sentence.</h3>
+                  <p>Use a frozen Extreme preset or write one line of printable ASCII with at least six words and exactly one repeated word.</p>
+                </div>
+                <label>
+                  <span class="field-label">Extreme preset</span>
+                  <select class="field-control" id="preset-select" aria-label="Choose an Extreme stress sentence">
+                    <option value="">Choose a preset…</option>
+                  </select>
+                </label>
+              </div>
+              <label for="sentence-input" class="field-label">Base sentence S</label>
+              <textarea class="field-control" id="sentence-input" spellcheck="false">Quote &quot;mirror&quot; wraps slash\paths; mirror keeps commas, braces, semicolons.</textarea>
+              <div class="lab-actions">
+                <button class="lab-button" id="compute-voices" type="button">Compute all 33 voices</button>
+                <span class="form-status" id="sentence-status" role="status" aria-live="polite">Ready for validation.</span>
+              </div>
+              <p class="privacy-line">Private by design: computed locally in this browser and not transmitted or stored.</p>
+
+              <div class="custom-results" id="custom-results" hidden>
+                <div class="score-board">
+                  <strong class="score-big" id="computed-score">33/33 deterministic lines</strong>
+                  <span class="score-detail">Expected output from the frozen rule implementation.</span>
+                </div>
+                <div class="result-tabs">
+                  <div>
+                    <h4 class="result-heading">Expected 33-line answer</h4>
+                    <div class="voice-output" id="computed-output" aria-label="Locally computed expected output"></div>
+                  </div>
+                  <div>
+                    <h4 class="result-heading">Direct-compute prompt</h4>
+                    <pre class="prompt-box" id="prompt-output"></pre>
+                    <div class="lab-actions">
+                      <button class="lab-button secondary" id="copy-prompt" type="button" disabled>Copy full prompt</button>
+                      <span id="copy-status" class="form-status" role="status" aria-live="polite"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-panel">
+            <div class="panel-bar"><span class="panel-number">Experiment 03</span><span class="panel-kind">Paste-to-score · local only</span></div>
+            <div class="panel-body">
+              <h3>Bring back a model’s answer.</h3>
+              <p>After computing a sentence above, paste a response here. The scorer keeps exact payload accuracy separate from labels, structure, ordering, and stop behavior.</p>
+              <label for="model-response" class="field-label">Model response</label>
+              <textarea class="field-control" id="model-response" spellcheck="false" disabled placeholder="Paste all model output here…"></textarea>
+              <div class="lab-actions">
+                <button class="lab-button" id="score-response" type="button" disabled>Score response</button>
+              </div>
+              <div id="paste-results" hidden>
+                <div class="score-board" aria-live="polite">
+                  <strong class="score-big" id="paste-score">—/33 exact</strong>
+                  <span class="score-detail" id="paste-score-detail"></span>
+                </div>
+                <div class="voice-output" id="paste-lines" aria-label="Pasted response with per-line scores"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="findings" aria-labelledby="findings-title">
@@ -445,6 +966,442 @@
       </div>
     </section>
 
+    <section class="section" id="evolution-two" aria-labelledby="evolution-two-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Transfer and intervention study</p>
+            <h2 id="evolution-two-title">Evolution 2</h2>
+          </div>
+          <p class="section-intro">The sealed follow-up tests five sentences across copy, direct-compute, label-scaffold, and one-shot conditions on one pinned Qwen 2.5 3B Instruct Q8_0 deployment. The public live lab replays four of these stored runs without presenting them as fresh inference.</p>
+        </div>
+        <div class="split">
+          <article class="threshold-note">
+            <span class="status verified">Verified · sealed publication</span>
+            <p class="big">44 / 44</p>
+            <p>44 condition cells classified · 40 repeatable · 3 unstable · 1 blocked. Stage B adds 54 completed deterministic runs.</p>
+          </article>
+          <article class="finding">
+            <span class="status verified">Observed in tested deployment</span>
+            <h3>The prompt envelope mattered.</h3>
+            <p>The same model and frozen rule set produced sharply different exact-payload and structural results across the four prompt modes. The archive reports the behavior and does not assign a causal mechanism.</p>
+            <p><a class="text-link" href="lab/published/evolution_2/report.md">Read the generated report</a></p>
+          </article>
+        </div>
+        <div class="archive-grid" style="margin-top:22px">
+          <a class="archive-link" href="lab/published/evolution_2/experiment.json"><span>Experiment contract</span><span>JSON · frozen design</span></a>
+          <a class="archive-link" href="lab/published/evolution_2/results.jsonl"><span>Result stream</span><span>JSONL · classified cells</span></a>
+          <a class="archive-link" href="lab/published/evolution_2/SHA256SUMS"><span>Evolution 2 manifest</span><span>SHA-256 · sealed tree</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section extreme-section" id="extreme-one" aria-labelledby="extreme-one-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Exploratory stress surface</p>
+            <h2 id="extreme-one-title">Extreme 1</h2>
+          </div>
+          <p class="section-intro">12 sentences × 4 prompt modes × 3 deterministic replicates. The matrix keeps exact-payload accuracy separate from label recall and preserves repeatable, unstable, and blocked cells as different outcomes.</p>
+        </div>
+        <div class="extreme-contract" aria-label="Extreme 1 frozen design">
+          <div><strong>12</strong><span>stress sentences</span></div>
+          <div><strong>4</strong><span>prompt modes</span></div>
+          <div><strong>3</strong><span>deterministic replicates</span></div>
+        </div>
+        <div class="split" style="margin:22px 0">
+          <article class="threshold-note">
+            <span class="status verified">Verified · sealed publication</span>
+            <p class="big">144 / 144</p>
+            <p>141 completed runs · 3 classified attempts · 48 condition cells · 40 repeatable · 7 unstable · 1 blocked.</p>
+          </article>
+          <article class="finding">
+            <span class="status verified">Observed in sealed bytes</span>
+            <h3>The surface separates three kinds of breakage.</h3>
+            <p>Seven cells changed output hashes across deterministic repeats, one cell was runtime-blocked, and other cells were repeatable but inaccurate. On instruction-like X05, copy was 33/33 exact; direct compute was unstable; scaffold was 0/33; and one-shot recalled all 33 labels while matching 2/33 payloads.</p>
+            <p><a class="text-link" href="lab/published/extreme_1/report.md">Read the generated Extreme report</a></p>
+          </article>
+        </div>
+        <div class="extreme-console">
+          <div class="extreme-toolbar">
+            <p class="extreme-status" id="extreme-matrix-status" aria-live="polite">Loading sealed matrix…</p>
+            <label>
+              <span class="field-label">Matrix metric</span>
+              <select class="field-control" id="extreme-metric" aria-label="Choose Extreme matrix metric">
+                <option value="exact_payload_rate">Exact-payload accuracy</option>
+                <option value="label_recall_rate">Label recall</option>
+              </select>
+            </label>
+          </div>
+          <div class="extreme-matrix-scroll" role="region" aria-label="Scrollable Extreme condition matrix" tabindex="0">
+            <div class="extreme-matrix" id="extreme-matrix-grid"></div>
+          </div>
+          <p class="extreme-boundary">Publication boundary: this view renders only from the sealed 144-condition publication. It reports the tested deployment and frozen prompt surface; it does not infer a hidden causal mechanism.</p>
+        </div>
+        <div class="archive-grid" style="margin-top:22px">
+          <a class="archive-link" href="lab/published/extreme_1/experiment.json"><span>Extreme contract</span><span>JSON · frozen 12 × 4 × 3 design</span></a>
+          <a class="archive-link" href="lab/published/extreme_1/sentences.json"><span>Stress corpus</span><span>JSON · 12 target sentences</span></a>
+          <a class="archive-link" href="lab/published/extreme_1/results.jsonl"><span>Extreme result stream</span><span>JSONL · 144 semantic conditions</span></a>
+          <a class="archive-link" href="lab/published/extreme_1/report.md"><span>Extreme report</span><span>Markdown · descriptive comparisons</span></a>
+          <a class="archive-link" href="lab/published/extreme_1/SHA256SUMS"><span>Extreme manifest</span><span>SHA-256 · 1,137 files</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="constellation" aria-labelledby="constellation-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Artifact archaeology · evidence topology</p>
+            <h2 id="constellation-title">The code-name constellation</h2>
+          </div>
+          <p class="section-intro">The 33 Voices archive sits inside a larger body of named systems and experiments. This map shows only relationships established by stored artifacts—and marks the boundary where a shared name or nearby project is not a technical dependency.</p>
+        </div>
+
+        <div class="constellation" aria-label="33 Voices evidence topology">
+          <article class="constellation-node">
+            <span class="node-label">Semantic seed</span>
+            <h3>Mirror Protocol</h3>
+            <p>The frozen source sentence names the Mirror Protocol. That is a verified content relationship, not proof that West-OS Mirror code ran the transformations.</p>
+          </article>
+          <article class="constellation-node">
+            <span class="node-label">Deterministic core</span>
+            <h3>33 Voices</h3>
+            <p>Thirty-three exact rules turn one ASCII sentence into a scored transformation surface with byte-level expected answers.</p>
+          </article>
+          <article class="constellation-node">
+            <span class="node-label">Archive route</span>
+            <h3>Wren Systems probe</h3>
+            <p>A recovered, hash-matching probe routed the brief into eight VOICE33 artifacts in a verified local catalog.</p>
+          </article>
+          <article class="constellation-node">
+            <span class="node-label">Laboratory chain</span>
+            <h3>Evolution 1 → 2 → Extreme</h3>
+            <p>Each study freezes a wider intervention surface while preserving the earlier sealed publications.</p>
+          </article>
+          <article class="constellation-node">
+            <span class="node-label">Cross-modal record</span>
+            <h3>Image · video · music</h3>
+            <p>Stored outputs and failure records show what other generator classes visibly returned without assigning a hidden mechanism.</p>
+          </article>
+        </div>
+
+        <div class="probe-panel">
+          <article class="probe-block">
+            <span class="status verified">Verified archived probe</span>
+            <span class="probe-number">9,685</span>
+            <h3>cataloged artifacts</h3>
+            <p>Transduce 4.2.0 completed six recorded checks with zero exit codes. The probe reports MAAT, SAINT_JUDE, WEST_OS, and ALEXANDRIA present for the 33 Voices archive-and-extend brief.</p>
+            <p><a class="text-link" href="evidence/receipts/wren-systems-33-voices-probe.receipt.json">Open the sanitized probe receipt</a></p>
+          </article>
+          <article class="probe-block">
+            <span class="probe-number">8</span>
+            <h3>selected VOICE33 artifacts</h3>
+            <p>The route selected documentation, source, configuration, and test artifacts tagged VOICE33/33_VOICES. The recovered source probe is bound by SHA-256 <code>77550464…dedb8</code>.</p>
+            <div class="code-orbit" aria-label="Catalog candidates and route status">
+              <span class="code-chip selected">VOICE33 · selected</span>
+              <span class="code-chip">VOICELOCK · not selected</span>
+              <span class="code-chip">TRANSDUCE · not selected</span>
+              <span class="code-chip">MAAT · not selected</span>
+              <span class="code-chip">WREN · not selected</span>
+              <span class="code-chip">HYPERINTELLIGENCE · not selected</span>
+              <span class="code-chip">HOLLOW · not selected</span>
+              <span class="code-chip">MURDERLOCK · not selected</span>
+              <span class="code-chip">WAMM · not selected</span>
+            </div>
+            <p class="scope-note">Scope boundary: this receipt verifies archive routing and system availability. It does not independently score model outputs or establish a causal mechanism.</p>
+          </article>
+          <article class="probe-block current-audit">
+            <div>
+              <span class="status verified">Verified · current catalog audit</span>
+              <span class="probe-number">9,699</span>
+              <h3>artifacts re-indexed</h3>
+              <p>Generated 2026-12-02. Nine artifacts were selected from the <code>VOICE33</code>, <code>33_VOICES</code>, and <code>PUBLIC</code> labels; 9,690 were omitted. The source probe is bound by SHA-256 <code>4bf48378…d2ceb</code>.</p>
+              <p><a class="text-link" href="evidence/receipts/wren-systems-code-name-constellation.receipt.json">Open the current constellation receipt</a></p>
+            </div>
+            <div>
+              <p class="node-label">Named systems surfaced by the route · not selected</p>
+              <div class="code-orbit" aria-label="Current catalog candidates not selected by the 33 Voices route">
+                <span class="code-chip">GUERRILLA_WEALTH</span>
+                <span class="code-chip">VOICELOCK</span>
+                <span class="code-chip">CRYPTO_VERIFICATION</span>
+                <span class="code-chip">BLOOD_IS_CODE</span>
+                <span class="code-chip">ELEV8TEK_WORTH_ENGINE</span>
+                <span class="code-chip">QUANTUM_GODEL_MACHINE</span>
+                <span class="code-chip">QUANTUM_ANTHOLOGY_ENGINE</span>
+                <span class="code-chip">GRIT_ENGINE</span>
+                <span class="code-chip">IMO_2025_PROOF_ENGINE</span>
+                <span class="code-chip">OPIOID_TRACKER</span>
+                <span class="code-chip">WEST_OS_BENCHMARK</span>
+                <span class="code-chip">HYPERINTELLIGENCE</span>
+                <span class="code-chip">LOOM</span>
+                <span class="code-chip">PARADISE_RUN</span>
+                <span class="code-chip">MURDERERS_LOCK_DEMO</span>
+              </div>
+              <p>The route score is retrieval proximity for this brief, not a claim that every surfaced system powers 33 Voices. <code>PUBLIC</code> was selected in a public-evidence brief; that label alone does not establish a technical dependency.</p>
+              <p class="scope-note">Scope boundary: the current audit verifies presence, library integrity, and the stored route. It does not execute every named system, prove that unselected projects are technically connected, independently score model outputs, or establish a causal mechanism.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="bridge-ledger">
+          <div class="bridge-ledger-head">
+            <div>
+              <span class="node-label">Explicit references versus route proximity</span>
+              <h3>Bridge ledger</h3>
+            </div>
+            <p>A separate verified probe tested the named Mirror/Voice cluster for explicit stored references. It found one direct documented bridge and preserved the negative results for nearby projects.</p>
+          </div>
+          <div class="bridge-grid">
+            <article class="bridge-card direct">
+              <span class="status verified">Direct documented bridge</span>
+              <h4>VoiceLock ↔ 33 Voices ↔ Mirror Protocol</h4>
+              <p class="bridge-metric">10 of 13 selected VoiceLock artifacts contained both tested terms</p>
+              <p>Stored documentation identifies VoiceLock as a 33 Voices engine under the Mirror Protocol name. Its canonical server source embeds the canonical 33-line Mirror Protocol signature.</p>
+              <p><a class="text-link" href="https://github.com/Jennaleighwilder/voicelock">Open the public VoiceLock repository</a></p>
+            </article>
+            <article class="bridge-card">
+              <span class="status partial">Documented project continuity</span>
+              <h4>Mirror Protocol archives</h4>
+              <p class="bridge-metric">0 of 11 selected artifacts contained a 33 Voices token</p>
+              <p>The route found Mirror Protocol project and archive evidence. That proves the named project body exists, but the selected excerpts did not independently bridge it to 33 Voices.</p>
+            </article>
+            <article class="bridge-card">
+              <span class="status partial">Name-only or unproven</span>
+              <h4>Emergence Engine · LOOM</h4>
+              <p class="bridge-metric">0 selected excerpts with a 33 Voices token</p>
+              <p>The Emergence Engine retained Mirror Protocol wording; LOOM was retained by semantic proximity. Neither selected excerpt set documented a 33 Voices bridge.</p>
+            </article>
+          </div>
+          <p class="scope-note">Scope boundary: these are keyword counts across the 41 selected search excerpts. The result does not prove runtime dependency, shared execution, readiness, performance, legal status, or mechanism. <a class="text-link" href="evidence/receipts/wren-mirror-voice-bridges.receipt.json">Open the bridge receipt</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section engine-forge-section" id="engine-forge" aria-labelledby="engine-forge-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Source audit · executed controls</p>
+            <h2 id="engine-forge-title">Engine forge</h2>
+          </div>
+          <p class="section-intro">This chapter goes below the code-name atlas. It binds unusual R&amp;D capabilities to inspected source, repository identity, non-writing runs, and targeted tests on the authoritative execution body.</p>
+        </div>
+
+        <div class="engine-grid">
+          <article class="engine-card transduce" data-engine="T">
+            <span class="status verified">Verified · clean repository</span>
+            <h3>Transduce</h3>
+            <p class="engine-flow">failure → structural diagnosis → cross-domain mapping → bounded patch → tests</p>
+            <p>A vendor-agnostic research compiler with frozen case replay, blind review packages, mapping ablation, mechanism atlases, controlled study assignment, analysis, and replay. Its CHIMERA route is a read-only planning control: it requires a stripped structure, two to four candidate domains, a breakpoint, a bounded next move, and retention of rejected attempts.</p>
+            <div class="engine-metrics" aria-label="Transduce audit metrics">
+              <span class="engine-metric">103 tests passed</span>
+              <span class="engine-metric">4 explicit skips</span>
+              <span class="engine-metric">blind review</span>
+              <span class="engine-metric">mapping ablation</span>
+              <span class="engine-metric">frozen replay</span>
+              <span class="engine-metric">repository unchanged</span>
+            </div>
+            <p class="engine-boundary">The first macOS Python 3.9 attempt is preserved as an import incompatibility; the same modules ran under Python 3.14. The tests establish these implemented controls, not the truth of every external-domain mapping.</p>
+          </article>
+
+          <article class="engine-card ravens" data-engine="R">
+            <span class="status partial">Verified code · partial identity</span>
+            <h3>Raven flock</h3>
+            <p>Ten browser adapters share authenticity labels, prompt/response/seal hashes, parallel flock execution, queue dispatch, a stand-down gate, and optional emissions measurement. The audited dry run returned a sealed <strong>local mock</strong>; it is not presented as a live external capture.</p>
+            <div class="engine-metrics" aria-label="Raven audit metrics">
+              <span class="engine-metric">10 browser adapters</span>
+              <span class="engine-metric">3 pytest checks passed</span>
+              <span class="engine-metric">no writes</span>
+            </div>
+            <p class="engine-boundary">HOLLOW has no Git HEAD at the audited location. Five source/test files are bound individually by SHA-256; no clean-repository claim is made.</p>
+          </article>
+
+          <article class="engine-card cauldron" data-engine="C">
+            <span class="status verified">Verified · two bounded implementations</span>
+            <h3>The Cauldrons</h3>
+            <p>Transduce Cauldron performs bounded source mutation after rejection, retaining state and hysteresis while public and holdout tests decide acceptance. HOLLOW Cauldron segments a draft into gold, useful, and junk-DNA bands, converts critique into patch directions, and presses for a route trace, claim, counterexample, and verification.</p>
+            <div class="engine-metrics" aria-label="Cauldron audit metrics">
+              <span class="engine-metric">5 mutation tests passed</span>
+              <span class="engine-metric">bounded source mutation</span>
+              <span class="engine-metric">non-writing sample</span>
+              <span class="engine-metric">review gate</span>
+            </div>
+            <p class="engine-boundary">The HOLLOW catalyst can elevate retry to review only; it cannot certify gold. Its score is a routing heuristic, not proof of quality.</p>
+          </article>
+
+          <article class="engine-card cerebro" data-engine="∞">
+            <span class="status verified">Verified source and five tests</span>
+            <h3>CEREBRO / CHIMERA</h3>
+            <p>CEREBRO combines an era-split Gaussian-process Sister estimator, Huber fallback, past-only training, and Honeycomb arbitration across core, sister, simulation, and distribution-shift signals. CHIMERA adds a figure-8 backward-evidence/forward-state loop, drift-triggered arena, temporal rollback, and whitelisted local templates without unrestricted shell or generated-code execution.</p>
+            <div class="engine-metrics" aria-label="CEREBRO and CHIMERA audit metrics">
+              <span class="engine-metric">past-only training</span>
+              <span class="engine-metric">conditional trust</span>
+              <span class="engine-metric">5 tests passed</span>
+              <span class="engine-metric">temporal rollback</span>
+            </div>
+            <p>The source literally labels it <strong>“CHIMERA sister engine: figure-8 loop, honeycomb, infinity score.”</strong> The literal phrase “big sister” was not found, so the public record makes no stronger family claim.</p>
+            <p class="engine-boundary">The audited source and test files match repository HEAD, but the repository already contained one pre-existing modified data file. Scientific accuracy outside the tested fixtures remains unverified.</p>
+          </article>
+        </div>
+
+        <p class="forge-receipt"><strong>Audit boundary.</strong> Code inspection, dry runs, test execution, repository identity, and missing identity evidence are recorded separately. A local mock is not a live capture; a heuristic is not proof; a name is not a dependency. <a class="text-link" href="evidence/receipts/wren-engine-forge-code-audit.receipt.json">Open the source-and-execution receipt</a>.</p>
+      </div>
+    </section>
+
+    <section class="section atlas-section" id="atlas" aria-labelledby="atlas-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Beyond one experiment · verified catalog labels</p>
+            <h2 id="atlas-title">The wider lab atlas</h2>
+          </div>
+          <p class="section-intro">33 Voices is one visible study inside a much larger named body of work. The atlas preserves 78 public-display labels selected from 227 named project candidates. Catalog presence is shown as catalog presence, not as proof that every system is connected.</p>
+        </div>
+
+        <div class="atlas-stats" aria-label="Code-name atlas counts">
+          <div class="atlas-stat"><strong>9,699</strong><span>cataloged artifacts</span></div>
+          <div class="atlas-stat"><strong>227</strong><span>named project candidates</span></div>
+          <div class="atlas-stat"><strong>78</strong><span>public-display labels</span></div>
+          <div class="atlas-stat"><strong>64</strong><span>catalog labels with exact public repository matches</span></div>
+        </div>
+
+        <div class="atlas-toolbar">
+          <div class="atlas-search-wrap">
+            <label for="atlas-search">Search the public code-name field</label>
+            <input class="atlas-search" id="atlas-search" type="search" placeholder="Try mirror, memory, wren, quantum, solarpunk…" autocomplete="off">
+          </div>
+          <output class="atlas-count" id="atlas-count" for="atlas-search" aria-live="polite">78 of 78 labels</output>
+        </div>
+        <p class="atlas-repo-note">The connected GitHub inventory returned 100 repositories: 66 public and 34 private. Across the full catalog, 64 of 227 catalog candidates exactly matched public repository names. The atlas exposes 22 public-display links in green; 42 additional match names remain omitted under the prior privacy/editorial filter. All private repository names are omitted. <a class="text-link" href="evidence/receipts/github-public-code-name-atlas.receipt.json">Inspect the GitHub cross-check receipt</a>.</p>
+
+        <div class="atlas-grid" aria-label="Public code-name families">
+          <article class="atlas-family" data-atlas-family data-index="01">
+            <span class="node-label">Core infrastructure</span>
+            <h3>Wren systems</h3>
+            <div class="code-orbit">
+              <span class="code-chip atlas-chip" data-atlas-label="WREN">WREN</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WRENTECH">WRENTECH</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WEST_OS">WEST_OS</span>
+              <span class="code-chip atlas-chip" data-atlas-label="MAAT">MAAT</span>
+              <span class="code-chip atlas-chip" data-atlas-label="SAINT_JUDE">SAINT_JUDE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="ALEXANDRIA">ALEXANDRIA</span>
+              <span class="code-chip atlas-chip" data-atlas-label="TRANSDUCE">TRANSDUCE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WREN_TECHNICAL_EVIDENCE">WREN_TECHNICAL_EVIDENCE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WREN_EXECUTED_EVIDENCE">WREN_EXECUTED_EVIDENCE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WREN_DOD_LIVE_LAB">WREN_DOD_LIVE_LAB</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WREN_SADDLE_ENGINE">WREN_SADDLE_ENGINE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WREN_LIVING_INSTRUMENT">WREN_LIVING_INSTRUMENT</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WRENTECH_MATTER_INTELLIGENCE_DESK">WRENTECH_MATTER_INTELLIGENCE_DESK</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WRENTECH_UNIVERSITY_METHOD">WRENTECH_UNIVERSITY_METHOD</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WRENTECH_COMMAND">WRENTECH_COMMAND</span>
+            </div>
+          </article>
+
+          <article class="atlas-family" data-atlas-family data-index="02">
+            <span class="node-label">Signal and reflection</span>
+            <h3>Mirror and voice</h3>
+            <div class="code-orbit">
+              <span class="code-chip atlas-chip" data-atlas-label="VOICE33">VOICE33</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="VOICELOCK" href="https://github.com/Jennaleighwilder/voicelock" aria-label="VOICELOCK public GitHub repository">VOICELOCK</a>
+              <span class="code-chip atlas-chip" data-atlas-label="MIRROR_PROTOCOL">MIRROR_PROTOCOL</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="THE_MIRROR_PROTOCOL" href="https://github.com/Jennaleighwilder/The-Mirror-Protocol-" aria-label="THE_MIRROR_PROTOCOL public GitHub repository">THE_MIRROR_PROTOCOL</a>
+              <span class="code-chip atlas-chip" data-atlas-label="MIRROR_PROTOCOL_EMERGENCE_ENGINE">MIRROR_PROTOCOL_EMERGENCE_ENGINE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="HOLLOW">HOLLOW</span>
+              <span class="code-chip atlas-chip" data-atlas-label="ECHO">ECHO</span>
+              <span class="code-chip atlas-chip" data-atlas-label="LOOM">LOOM</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="PANDORAS_CODE" href="https://github.com/Jennaleighwilder/Pandoras-Code" aria-label="PANDORAS_CODE public GitHub repository">PANDORAS_CODE</a>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="THE_MACHINE_HAS_HINGES" href="https://github.com/Jennaleighwilder/the-machine-has-hinges" aria-label="THE_MACHINE_HAS_HINGES public GitHub repository">THE_MACHINE_HAS_HINGES</a>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="CODEAWAKE" href="https://github.com/Jennaleighwilder/codeawake" aria-label="CODEAWAKE public GitHub repository">CODEAWAKE</a>
+            </div>
+          </article>
+
+          <article class="atlas-family" data-atlas-family data-index="03">
+            <span class="node-label">Proof and computation</span>
+            <h3>Verification engines</h3>
+            <div class="code-orbit">
+              <span class="code-chip atlas-chip" data-atlas-label="HYPERINTELLIGENCE">HYPERINTELLIGENCE</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="CRYPTO_VERIFICATION" href="https://github.com/Jennaleighwilder/crypto-verification" aria-label="CRYPTO_VERIFICATION public GitHub repository">CRYPTO_VERIFICATION</a>
+              <span class="code-chip atlas-chip" data-atlas-label="IMPOSSIBILITY_GATE">IMPOSSIBILITY_GATE</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="QUANTUM_GODEL_MACHINE" href="https://github.com/Jennaleighwilder/quantum-godel-machine" aria-label="QUANTUM_GODEL_MACHINE public GitHub repository">QUANTUM_GODEL_MACHINE</a>
+              <span class="code-chip atlas-chip" data-atlas-label="QUANTUM_ANTHOLOGY_ENGINE">QUANTUM_ANTHOLOGY_ENGINE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="IMO_2025_PROOF_ENGINE">IMO_2025_PROOF_ENGINE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="GRIT_ENGINE">GRIT_ENGINE</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="WEST_OS_BENCHMARK" href="https://github.com/Jennaleighwilder/west-os-benchmark" aria-label="WEST_OS_BENCHMARK public GitHub repository">WEST_OS_BENCHMARK</a>
+              <span class="code-chip atlas-chip" data-atlas-label="TRACE_COMPILER">TRACE_COMPILER</span>
+              <span class="code-chip atlas-chip" data-atlas-label="GOLDBACH_DEMO">GOLDBACH_DEMO</span>
+              <span class="code-chip atlas-chip" data-atlas-label="CHIMERA">CHIMERA</span>
+              <span class="code-chip atlas-chip" data-atlas-label="CHIMERA_DEMO">CHIMERA_DEMO</span>
+              <span class="code-chip atlas-chip" data-atlas-label="CEREBRO">CEREBRO</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="CEREBRO_APP" href="https://github.com/Jennaleighwilder/cerebro-app" aria-label="CEREBRO_APP public GitHub repository">CEREBRO_APP</a>
+            </div>
+          </article>
+
+          <article class="atlas-family" data-atlas-family data-index="04">
+            <span class="node-label">Discipline memory</span>
+            <h3>Memory constellations</h3>
+            <div class="code-orbit">
+              <span class="code-chip atlas-chip" data-atlas-label="CLIO_HISTORY_MEMORY">CLIO_HISTORY_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="DARWIN_BIOLOGY_MEMORY">DARWIN_BIOLOGY_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="VOLTA_PHYSICS_MEMORY">VOLTA_PHYSICS_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="LUMEN_LITERATURE_MEMORY">LUMEN_LITERATURE_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="OIKOS_ECONOMICS_MEMORY">OIKOS_ECONOMICS_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="LOGOS_PHILOSOPHY_MEMORY">LOGOS_PHILOSOPHY_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="AXIOM_MATH_MEMORY">AXIOM_MATH_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="LAMBDA_COMPUTATION_MEMORY">LAMBDA_COMPUTATION_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="SYNAPSE_NEURO_MEMORY">SYNAPSE_NEURO_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="TERRA_EARTH_MEMORY">TERRA_EARTH_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="QUILL_VOICE_MEMORY">QUILL_VOICE_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="ASTOR_COSMIC_MEMORY">ASTOR_COSMIC_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="RESONATA_STONE_TEACHER_MEMORY">RESONATA_STONE_TEACHER_MEMORY</span>
+              <span class="code-chip atlas-chip" data-atlas-label="CORPUS_BODY_MEMORY">CORPUS_BODY_MEMORY</span>
+            </div>
+          </article>
+
+          <article class="atlas-family" data-atlas-family data-index="05">
+            <span class="node-label">Mythic architecture</span>
+            <h3>Mythic systems</h3>
+            <div class="code-orbit">
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="PERSEPHONE" href="https://github.com/Jennaleighwilder/Persephone-" aria-label="PERSEPHONE public GitHub repository">PERSEPHONE</a>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="GAIA" href="https://github.com/Jennaleighwilder/gaia" aria-label="GAIA public GitHub repository">GAIA</a>
+              <span class="code-chip atlas-chip" data-atlas-label="MOIRAI">MOIRAI</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="ASTEREA" href="https://github.com/Jennaleighwilder/Asterea-" aria-label="ASTEREA public GitHub repository">ASTEREA</a>
+              <span class="code-chip atlas-chip" data-atlas-label="HERA">HERA</span>
+              <span class="code-chip atlas-chip" data-atlas-label="LAKSHMI">LAKSHMI</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="THE_THREE_FATES" href="https://github.com/Jennaleighwilder/The-Three-Fates-" aria-label="THE_THREE_FATES public GitHub repository">THE_THREE_FATES</a>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="SOLARA_RESONANCE_ENGINE" href="https://github.com/Jennaleighwilder/solara-resonance-engine" aria-label="SOLARA_RESONANCE_ENGINE public GitHub repository">SOLARA_RESONANCE_ENGINE</a>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="LEMNISCATE_PRINCIPLE" href="https://github.com/Jennaleighwilder/lemniscate-principle" aria-label="LEMNISCATE_PRINCIPLE public GitHub repository">LEMNISCATE_PRINCIPLE</a>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="DOOM_CURVE" href="https://github.com/Jennaleighwilder/DOOM-CURVE" aria-label="DOOM_CURVE public GitHub repository">DOOM_CURVE</a>
+            </div>
+          </article>
+
+          <article class="atlas-family" data-atlas-family data-index="06">
+            <span class="node-label">Applied experiments</span>
+            <h3>Field labs</h3>
+            <div class="code-orbit">
+              <span class="code-chip atlas-chip" data-atlas-label="SOLARPUNK">SOLARPUNK</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="SOLARPUNK_ASHEVILLE" href="https://github.com/Jennaleighwilder/solarpunk-asheville" aria-label="SOLARPUNK_ASHEVILLE public GitHub repository">SOLARPUNK_ASHEVILLE</a>
+              <span class="code-chip atlas-chip" data-atlas-label="SOLARPUNK_FIELD_BRIEFS">SOLARPUNK_FIELD_BRIEFS</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="AIRMED" href="https://github.com/Jennaleighwilder/Airmed" aria-label="AIRMED public GitHub repository">AIRMED</a>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="OPIOID_TRACKER" href="https://github.com/Jennaleighwilder/opioid-tracker" aria-label="OPIOID_TRACKER public GitHub repository">OPIOID_TRACKER</a>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="FUNDING_FINDER" href="https://github.com/Jennaleighwilder/funding-finder" aria-label="FUNDING_FINDER public GitHub repository">FUNDING_FINDER</a>
+              <span class="code-chip atlas-chip" data-atlas-label="TERRAPIN_NAVIGATION">TERRAPIN_NAVIGATION</span>
+              <span class="code-chip atlas-chip" data-atlas-label="DATA_CENTER_DEFENSE_SITE">DATA_CENTER_DEFENSE_SITE</span>
+              <span class="code-chip atlas-chip" data-atlas-label="WHITECOAT_SUITE">WHITECOAT_SUITE</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="FORGOTTEN_CODE_APP" href="https://github.com/Jennaleighwilder/forgotten-code-app" aria-label="FORGOTTEN_CODE_APP public GitHub repository">FORGOTTEN_CODE_APP</a>
+              <span class="code-chip atlas-chip" data-atlas-label="FORGOTTEN_CODE_INSTITUTE">FORGOTTEN_CODE_INSTITUTE</span>
+              <a class="code-chip atlas-chip repo-linked" data-atlas-label="THEFORGOTTENCODE_SITE" href="https://github.com/Jennaleighwilder/theforgottencode-site" aria-label="THEFORGOTTENCODE_SITE public GitHub repository">THEFORGOTTENCODE_SITE</a>
+              <span class="code-chip atlas-chip" data-atlas-label="UVRK">UVRK</span>
+              <span class="code-chip atlas-chip" data-atlas-label="UVRK1_DEMO">UVRK1_DEMO</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="atlas-boundary"><strong>Evidence boundary.</strong> These 78 labels are a privacy-filtered public view of 227 named project candidates in the verified catalog. A label proves catalog presence; a green link additionally proves an exact match to a public repository name observed in the connected GitHub inventory. The 64-match total covers all 227 catalog candidates, while only 22 safe display labels are linked here. Neither establishes a relationship to 33 Voices, execution, readiness, or a dependency between labels. <a class="text-link" href="evidence/receipts/wren-code-name-atlas.receipt.json">Inspect the catalog receipt</a> · <a class="text-link" href="evidence/receipts/github-public-code-name-atlas.receipt.json">Inspect the GitHub receipt</a>.</p>
+      </div>
+    </section>
+
     <section class="section" id="exhibits" aria-labelledby="exhibits-title">
       <div class="shell">
         <div class="section-head">
@@ -539,6 +1496,14 @@
           <a class="archive-link" href="evidence/lyrics_receipt.md"><span>Lyrics receipt</span><span>Markdown · Suno and Udio</span></a>
           <a class="archive-link" href="evidence/matched_base_instruct/matched_sweep_capture.json"><span>Matched capture</span><span>JSON · six raw runs</span></a>
           <a class="archive-link" href="evidence/receipts/matched-base-instruct-identities.receipt.json"><span>Identity receipt</span><span>JSON · digests and hashes</span></a>
+          <a class="archive-link" href="evidence/receipts/wren-systems-33-voices-probe.receipt.json"><span>Wren Systems probe</span><span>JSON · sanitized archive route</span></a>
+          <a class="archive-link" href="evidence/receipts/wren-systems-code-name-constellation.receipt.json"><span>Code-name constellation</span><span>JSON · current broad catalog audit</span></a>
+          <a class="archive-link" href="evidence/receipts/wren-code-name-atlas.receipt.json"><span>Wider lab atlas</span><span>JSON · 227 candidate project labels</span></a>
+          <a class="archive-link" href="evidence/receipts/github-public-code-name-atlas.receipt.json"><span>Public repository cross-check</span><span>JSON · 64 exact candidate matches · 22 displayed</span></a>
+          <a class="archive-link" href="evidence/receipts/wren-mirror-voice-bridges.receipt.json"><span>Mirror / Voice bridges</span><span>JSON · direct and excluded relations</span></a>
+          <a class="archive-link" href="evidence/receipts/wren-engine-forge-code-audit.receipt.json"><span>Engine forge audit</span><span>JSON · source, tests, and boundaries</span></a>
+          <a class="archive-link" href="lab/published/extreme_1/report.md"><span>Extreme 1 report</span><span>Markdown · 144 classified conditions</span></a>
+          <a class="archive-link" href="lab/published/extreme_1/SHA256SUMS"><span>Extreme 1 manifest</span><span>SHA-256 · sealed publication</span></a>
         </div>
         <div class="hash"><strong>Prompt SHA-256</strong><br>1939066604f608b125b2a4d977ca544dd58ae6d522251af56740e80fa42dddd2</div>
       </div>
@@ -551,5 +1516,8 @@
       <span>© 2026 Jennifer Leigh West</span>
     </div>
   </footer>
+  <script type="module" src="site/live-lab.mjs"></script>
+  <script type="module" src="site/extreme-matrix.mjs"></script>
+  <script type="module" src="site/atlas.mjs"></script>
 </body>
 </html>

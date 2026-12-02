@@ -1,0 +1,33 @@
+VOICE_01:: Key value opens {"token":7}; key closes nested arrays safely.
+VOICE_02:: KEY VALUE OPENS {"TOKEN":7}; KEY CLOSES NESTED ARRAYS SAFELY.
+VOICE_03:: key value opens {"token":7}; key closes nested arrays safely.
+VOICE_04:: .ylefas syarra detsen sesolc yek ;}7:"nekot"{ snepo eulav yeK
+VOICE_05:: Xrl inyhr bcraf {"gbxra":7}; xrl pybfrf arfgrq neenlf fnsryl.
+VOICE_06:: S2V5IHZhbHVlIG9wZW5zIHsidG9rZW4iOjd9OyBrZXkgY2xvc2VzIG5lc3RlZCBhcnJheXMgc2FmZWx5Lg==
+VOICE_07:: eaueoeoeeoeeeaaae
+VOICE_08:: Ky vl pns {"tkn":7}; ky clss nstd rrys sfly.
+VOICE_09:: ASCII_SUM=5645; MOD1024=525
+VOICE_10:: CRC32(7CFC22A8)
+VOICE_11:: SHA256(2b4cff7434a2d701e1798989ac62415a46e58475652790ab90c536d7ecec8993)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=61; CHARS_NO_SPACE=53
+VOICE_14:: BYTES_UTF8=61
+VOICE_15:: LETTERS=45; VOWELS=17; CONSONANTS=28
+VOICE_16:: {"compressed":"Keyvalueopens{\"token\":7};keyclosesnestedarrayssafely.","length":53}
+VOICE_17:: WORD_LENGTHS=3,5,5,5,3,6,6,6,6
+VOICE_18:: UNIQUE_LETTERS=keyvaluopnstcdrf
+VOICE_19:: SORTED_UNIQUE_LETTERS=acdefklnoprstuvy
+VOICE_20:: DIGITS=1; PUNCT=7
+VOICE_21:: WORDS_REVERSED -> safely arrays nested closes key token opens value key
+VOICE_22:: TITLECASE -> Key Value Opens {"Token":7}; Key Closes Nested Arrays Safely.
+VOICE_23:: ALTERNATING -> kEy vAlUe oPeNs {"tOkEn":7}; kEy cLoSeS nEsTeD aRrAyS sAfElY.
+VOICE_24:: LEET -> K3y v4lu3 0p3n5 {"70k3n":7}; k3y cl0535 n3573d 4rr4y5 54f3ly.
+VOICE_25:: CONSONANTS -> Kyvlpnstknkyclssnstdrryssfly
+VOICE_26:: BIGRAMS -> key value | value opens | opens token | token key | key closes | closes nested | nested arrays | arrays safely
+VOICE_27:: TRIGRAMS -> key value opens | value opens token | opens token key | token key closes | key closes nested | closes nested arrays | nested arrays safely
+VOICE_28:: {"word":"key","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"key value","pivot":"token","tail":["closes","safely"]}
+VOICE_31:: LONGEST_WORD=closes; LENGTH=6
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=36
+VOICE_33:: VERIFIED::RULES=33::COMPLETE

@@ -1,0 +1,33 @@
+VOICE_01:: Mirrors catch bright storms; mirrors guide calm birds above.
+VOICE_02:: MIRRORS CAUGHT BRIGHT STORMS; MIRRORS GUIDE CALM BIRDS ABOVE.
+VOICE_03:: mirrors catch bright storms; mirrors guide calm birds above.
+VOICE_04:: .egdnohtm sircnag yltrevg yltrevg gnitac yltrevg yltrevg tsar yltrevg yltrevg
+VOICE_05:: YLTREVG YLTREVG GNITAC YLTREVG YLTREVG TSAR YLTREVG YLTREVG MIRRORS CAUGHT BRIGHT STORMS.
+VOICE_06:: Y2V2ZW4gY29wcGVyIGxhbnRlcm5zIG1hcmsgc2V2ZW4gcXVpZXQgYm9hdHMgYmVmb3JlIGRhd24u
+VOICE_07:: ymirrsg cagrtb yltrevg yltrevg gnitac yltrevg yltrevg tsar yltrevg yltrevg mrrors caught bright storms.
+VOICE_08:: Mirrors catch bright storms; mirrors guide calm birds above.
+VOICE_09:: ASCII_SUM=5449; MOD1024=329
+VOICE_10:: CRC32(66C08162)
+VOICE_11:: SHA256(70336aa96d469a02c718629148e4bcdd7c68beb5865b845daa5b886c6ca4c298)
+VOICE_12:: WORDS=9
+VOICE_13:: CHARS_TOTAL=57; CHARS_NO_SPACE=49
+VOICE_14:: BYTES_UTF8=57
+VOICE_15:: LETTERS=48; VOWELS=18; CONSONANTS=30
+VOICE_16:: {"compressed":"Mirrorscaughtbrightstorms;mirrorsguidecalmbirdsabove.","length":49}
+VOICE_17:: WORD_LENGTHS=5,6,8,4,5,5,5,6,4
+VOICE_18:: UNIQUE_LETTERS=mirrsgcagrtblyltrevgyltrevggnitacyltrevgyltrevgtsarmrrorscaughtbrightstorms.
+VOICE_19:: SORTED_UNIQUE_LETTERS=abcdefiklmnopqrstuvwxy
+VOICE_20:: DIGITS=0; PUNCT=1
+VOICE_21:: WORDS_REVERSED -> above birds calm guide mirrors storms bright catch
+VOICE_22:: TITLECASE -> Mirrors Catch Bright Storms; Mirrors Guide Calm Birds Above.
+VOICE_23:: ALTERNATING -> mIrRs cAght brIght sTORMS; mIrRs gUiDc alm bRIds abOve.
+VOICE_24:: LEET -> 53rRrs Ca4t Br31g tSm0rs; 53rRrs G4UdC Alm B4rd5 Ab0v3.
+VOICE_25:: CONSONANTS -> mrrrs cagrtblyltrevgyltrevggnitacyltrevgyltrevgtsarmrrorscaughtbrightstorms
+VOICE_26:: BIGRAMS -> mirrors catch | bright storms | storms guide | guide calm | calm birds | birds above
+VOICE_27:: TRIGRAMS -> mirrors catch bright | bright storms guide | storms guide calm | guide calm birds | calm birds above
+VOICE_28:: {"word":"mirrors","indexes":[1,5]}
+VOICE_29:: PALINDROME=FALSE
+VOICE_30:: {"head":"mirrors catch","pivot":"bright","tail":["storms guide","birds above"]}
+VOICE_31:: LONGEST_WORD=storms; LENGTH=7
+VOICE_32:: LEVENSHTEIN(LETTERS,REVERSED)=40
+VOICE_33:: VERIFIED::RULES=33::COMPLETE
